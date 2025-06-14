@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -37,7 +38,11 @@ const ContactModal = ({ children }: ContactModalProps) => {
         from_email: formData.email,
         message: formData.message,
         to_name: 'Lokman Hakim',
+        name: formData.name, // Adding this for the template
+        time: new Date().toLocaleString(), // Adding current timestamp
       };
+
+      console.log('Sending email with template params:', templateParams);
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
 
