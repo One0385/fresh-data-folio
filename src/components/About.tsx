@@ -1,4 +1,4 @@
-import { GraduationCap, Briefcase, Award, MapPin, Search } from 'lucide-react';
+import { GraduationCap, Briefcase, Award, MapPin, Search, Clock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const About = () => {
@@ -63,6 +63,14 @@ const About = () => {
               <div className="flex items-center text-gray-600 dark:text-gray-300">
                 <Search className="h-5 w-5 mr-2 text-green-600 dark:text-green-400" />
                 <span>Currently seeking entry-level permanent or contract position in data analytics and data science</span>
+              </div>
+              <div className="flex items-center text-gray-600 dark:text-gray-300">
+                <MapPin className="h-5 w-5 mr-2 text-purple-600 dark:text-purple-400" />
+                <span>Preferred Work Area: Kuala Lumpur or Selangor, Malaysia</span>
+              </div>
+              <div className="flex items-center text-gray-600 dark:text-gray-300">
+                <Clock className="h-5 w-5 mr-2 text-orange-600 dark:text-orange-400" />
+                <span>Available: Immediately</span>
               </div>
             </div>
           </div>
