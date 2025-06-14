@@ -1,3 +1,4 @@
+
 import { GraduationCap, ExternalLink, Award, BookOpen, TrendingUp, Wrench, Coffee } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -125,7 +126,7 @@ const TrainingPage = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed space-y-4">
-              <p>
+              <p className="mb-8">
                 In the rapidly evolving field of data science and analytics, staying current with new technologies, 
                 methodologies, and best practices is not just beneficial—it's essential. My commitment to continuous 
                 learning stems from several key beliefs:
