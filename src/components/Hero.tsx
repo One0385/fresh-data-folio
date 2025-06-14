@@ -1,8 +1,14 @@
 
 import { ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
+import ContactModal from './ContactModal';
 
 const Hero = () => {
+  const scrollToProjects = () => {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden">
       {/* Background decoration */}
@@ -29,23 +35,40 @@ const Hero = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
-              <Mail className="mr-2 h-5 w-5" />
-              Get In Touch
-            </Button>
-            <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 transition-all duration-300">
-              View My Work
-            </Button>
+            <ContactModal>
+              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+                <Mail className="mr-2 h-5 w-5" />
+                Get In Touch
+              </Button>
+            </ContactModal>
+            <Link to="/projects">
+              <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 transition-all duration-300">
+                View My Work
+              </Button>
+            </Link>
           </div>
           
           <div className="flex justify-center space-x-6">
-            <a href="https://github.com" className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110">
+            <a 
+              href="https://github.com/yourusername" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+            >
               <Github className="h-6 w-6 text-gray-700" />
             </a>
-            <a href="https://linkedin.com" className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110">
+            <a 
+              href="https://linkedin.com/in/yourusername" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+            >
               <Linkedin className="h-6 w-6 text-blue-600" />
             </a>
-            <a href="mailto:alex@example.com" className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110">
+            <a 
+              href="mailto:alex.chen@email.com?subject=Let's Connect&body=Hi Alex, I'd like to connect with you regarding..." 
+              className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+            >
               <Mail className="h-6 w-6 text-teal-600" />
             </a>
           </div>

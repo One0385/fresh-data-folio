@@ -2,6 +2,7 @@
 import { ExternalLink, Github, Database, BarChart3, Zap } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 
 const Projects = () => {
   const projects = [
@@ -11,7 +12,9 @@ const Projects = () => {
       tech: ["Apache Kafka", "Spark", "AWS", "Python", "Docker"],
       icon: Zap,
       gradient: "from-yellow-400 to-orange-500",
-      image: "photo-1461749280684-dccba630e2f6"
+      image: "photo-1461749280684-dccba630e2f6",
+      githubUrl: "https://github.com/yourusername/data-pipeline", // Replace with your actual repo
+      demoUrl: "https://your-demo-url.com" // Replace with your actual demo
     },
     {
       title: "Customer Analytics Platform",
@@ -19,7 +22,9 @@ const Projects = () => {
       tech: ["Python", "TensorFlow", "PostgreSQL", "React", "D3.js"],
       icon: BarChart3,
       gradient: "from-blue-500 to-teal-500",
-      image: "photo-1487058792275-0ad4aaf24ca7"
+      image: "photo-1487058792275-0ad4aaf24ca7",
+      githubUrl: "https://github.com/yourusername/customer-analytics", // Replace with your actual repo
+      demoUrl: "https://your-demo-url.com" // Replace with your actual demo
     },
     {
       title: "Distributed Data Warehouse",
@@ -27,20 +32,27 @@ const Projects = () => {
       tech: ["Hadoop", "Hive", "Spark SQL", "Airflow", "MongoDB"],
       icon: Database,
       gradient: "from-purple-500 to-indigo-500",
-      image: "photo-1498050108023-c5249f4df085"
+      image: "photo-1498050108023-c5249f4df085",
+      githubUrl: "https://github.com/yourusername/data-warehouse", // Replace with your actual repo
+      demoUrl: "" // Leave empty if no demo available
     }
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <section id="projects" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Projects</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
             Real-world applications showcasing big data expertise and problem-solving skills
           </p>
+          <Link to="/projects">
+            <Button variant="outline" className="hover:bg-gray-50">
+              View All Projects
+            </Button>
+          </Link>
         </div>
         
         <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
@@ -83,14 +95,25 @@ const Projects = () => {
                 </div>
                 
                 <div className="flex space-x-3">
-                  <Button variant="outline" size="sm" className="flex-1 hover:bg-gray-50">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex-1 hover:bg-gray-50"
+                    onClick={() => window.open(project.githubUrl, '_blank')}
+                  >
                     <Github className="mr-2 h-4 w-4" />
                     Code
                   </Button>
-                  <Button size="sm" className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700">
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    Demo
-                  </Button>
+                  {project.demoUrl && (
+                    <Button 
+                      size="sm" 
+                      className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                      onClick={() => window.open(project.demoUrl, '_blank')}
+                    >
+                      <ExternalLink className="mr-2 h-4 w-4" />
+                      Demo
+                    </Button>
+                  )}
                 </div>
               </CardContent>
             </Card>

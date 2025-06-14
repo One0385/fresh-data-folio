@@ -1,7 +1,8 @@
 
-import { Mail, MapPin, Phone, Github, Linkedin } from 'lucide-react';
+import { Mail, MapPin, Github, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import ContactModal from './ContactModal';
 
 const Contact = () => {
   const contactInfo = [
@@ -9,15 +10,8 @@ const Contact = () => {
       icon: Mail,
       title: "Email",
       value: "alex.chen@email.com",
-      link: "mailto:alex.chen@email.com",
+      link: "mailto:alex.chen@email.com?subject=Let's Connect&body=Hi Alex, I'd like to connect with you regarding...",
       color: "from-blue-500 to-blue-600"
-    },
-    {
-      icon: Phone,
-      title: "Phone",
-      value: "+1 (555) 123-4567",
-      link: "tel:+15551234567",
-      color: "from-teal-500 to-teal-600"
     },
     {
       icon: MapPin,
@@ -31,13 +25,13 @@ const Contact = () => {
     {
       icon: Github,
       name: "GitHub",
-      url: "https://github.com",
+      url: "https://github.com/yourusername", // Replace with your actual GitHub
       color: "hover:text-gray-900"
     },
     {
       icon: Linkedin,
       name: "LinkedIn",
-      url: "https://linkedin.com",
+      url: "https://linkedin.com/in/yourusername", // Replace with your actual LinkedIn
       color: "hover:text-blue-600"
     }
   ];
@@ -55,7 +49,7 @@ const Contact = () => {
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
             {contactInfo.map((info, index) => (
               <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg">
                 <CardContent className="p-8 text-center">
@@ -82,13 +76,15 @@ const Contact = () => {
                 Whether you're looking for a fresh perspective on data analytics or want to discuss potential opportunities, 
                 I'd love to hear from you.
               </p>
-              <Button 
-                size="lg" 
-                className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                <Mail className="mr-2 h-5 w-5" />
-                Send Message
-              </Button>
+              <ContactModal>
+                <Button 
+                  size="lg" 
+                  className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  <Mail className="mr-2 h-5 w-5" />
+                  Send Message
+                </Button>
+              </ContactModal>
             </div>
 
             <div className="flex justify-center space-x-6">
@@ -96,6 +92,8 @@ const Contact = () => {
                 <a
                   key={index}
                   href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`p-4 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-gray-600 ${social.color}`}
                   aria-label={social.name}
                 >
