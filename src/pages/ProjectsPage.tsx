@@ -3,6 +3,7 @@ import { ArrowRight, ExternalLink, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 const ProjectsPage = () => {
   const projects = [
@@ -40,6 +41,8 @@ const ProjectsPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
+      <ThemeToggle />
+      
       {/* Header */}
       <section className="py-20">
         <div className="container mx-auto px-6">
