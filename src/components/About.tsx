@@ -52,7 +52,7 @@ const About = () => {
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
               My academic journey includes achieving Dean's List recognition for 4 semesters and developing 
               innovative projects like a cultural-sensitive speech emotion recognition system. I'm passionate 
-              about leveraging data science and machine learning to create meaningful business impact.
+              about leveraging data science and machine learning to create meaningful business impact. Oh, and I'm a lasagna expert too!
             </p>
             
             <div className="space-y-3">
