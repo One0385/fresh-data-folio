@@ -9,8 +9,8 @@ const Contact = () => {
     {
       icon: Mail,
       title: "Email",
-      value: "lokmanhakim@email.com",
-      link: "mailto:lokmanhakim@email.com?subject=Let's Connect&body=Hi Lokman, I'd like to connect with you regarding...",
+      value: "lokman.hakim0385@gmail.com",
+      link: "mailto:lokman.hakim0385@gmail.com?subject=Let's Connect&body=Hi Lokman, I'd like to connect with you regarding...",
       color: "from-blue-500 to-blue-600"
     },
     {
