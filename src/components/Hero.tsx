@@ -1,5 +1,5 @@
 
-import { ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ChevronDown, Github, Linkedin, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
@@ -66,10 +66,12 @@ const Hero = () => {
               <Linkedin className="h-6 w-6 text-blue-600" />
             </a>
             <a 
-              href="mailto:lokmanhakim@email.com?subject=Let's Connect&body=Hi Lokman, I'd like to connect with you regarding..." 
+              href="https://drive.google.com/file/d/1-vEUJhzdhAVDU6qEx-FyoL6GN_aV133b/view?usp=sharing" 
+              target="_blank" 
+              rel="noopener noreferrer"
               className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
             >
-              <Mail className="h-6 w-6 text-teal-600" />
+              <FileText className="h-6 w-6 text-purple-600" />
             </a>
           </div>
         </div>
