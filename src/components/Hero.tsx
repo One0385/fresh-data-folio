@@ -37,7 +37,7 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <ContactModal>
               <Button size="lg" className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
-                <Mail className="mr-2 h-5 w-5" />
+                <FileText className="mr-2 h-5 w-5" />
                 Get In Touch
               </Button>
             </ContactModal>
