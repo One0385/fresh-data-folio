@@ -7,49 +7,49 @@ import { Link } from 'react-router-dom';
 const Projects = () => {
   const projects = [
     {
-      title: "Real-time Data Pipeline",
-      description: "Built a scalable data pipeline processing 1M+ events per hour using Apache Kafka, Spark Streaming, and AWS. Implemented real-time analytics dashboard with sub-second latency.",
-      tech: ["Apache Kafka", "Spark", "AWS", "Python", "Docker"],
+      title: "Cultural-Sensitive Speech Emotion Recognition",
+      description: "Developed cross-cultural speech emotion recognition system analyzing audio features (MFCCs) from Malaysian, USA, and German datasets using machine learning models (MLP, KNN, SVM) to address cultural bias in AI systems.",
+      tech: ["Python", "Scikit-learn", "Librosa", "MLP", "KNN", "SVM"],
       icon: Zap,
       gradient: "from-yellow-400 to-orange-500",
-      image: "photo-1461749280684-dccba630e2f6",
-      githubUrl: "https://github.com/yourusername/data-pipeline", // Replace with your actual repo
-      demoUrl: "https://your-demo-url.com" // Replace with your actual demo
+      image: "photo-1507003211169-0a1dd7228f2d",
+      githubUrl: "https://github.com/yourusername/speech-emotion-recognition", // Replace with your actual repo
+      demoUrl: "" // Leave empty if no demo available
     },
     {
-      title: "Customer Analytics Platform",
-      description: "Developed a comprehensive analytics platform analyzing customer behavior patterns. Used machine learning to predict churn with 87% accuracy, resulting in 23% reduction in customer attrition.",
-      tech: ["Python", "TensorFlow", "PostgreSQL", "React", "D3.js"],
+      title: "E-commerce Gaming Mouse Sentiment Analysis",
+      description: "Scraped and analyzed 1,000 gaming mouse reviews from Amazon using web scraping techniques. Implemented comparative sentiment analysis using VADER lexicon-based approach and DistilBERT transformer model, achieving 85% accuracy.",
+      tech: ["Python", "Transformer", "Selenium", "VADER", "DistilBERT"],
       icon: BarChart3,
       gradient: "from-blue-500 to-teal-500",
-      image: "photo-1487058792275-0ad4aaf24ca7",
-      githubUrl: "https://github.com/yourusername/customer-analytics", // Replace with your actual repo
-      demoUrl: "https://your-demo-url.com" // Replace with your actual demo
+      image: "photo-1460925895917-afdab827c52f",
+      githubUrl: "https://github.com/yourusername/sentiment-analysis", // Replace with your actual repo
+      demoUrl: "" // Leave empty if no demo available
     },
     {
-      title: "Distributed Data Warehouse",
-      description: "Designed and implemented a distributed data warehouse handling 500GB+ daily data ingestion. Optimized query performance by 60% using partitioning and indexing strategies.",
-      tech: ["Hadoop", "Hive", "Spark SQL", "Airflow", "MongoDB"],
+      title: "IT Budget Management Dashboard",
+      description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities.",
+      tech: ["Power BI", "Excel VBA", "Data Visualization", "Business Intelligence"],
       icon: Database,
       gradient: "from-purple-500 to-indigo-500",
-      image: "photo-1498050108023-c5249f4df085",
-      githubUrl: "https://github.com/yourusername/data-warehouse", // Replace with your actual repo
+      image: "photo-1551288049-bebda4e38f71",
+      githubUrl: "", // Leave empty if not available
       demoUrl: "" // Leave empty if no demo available
     }
   ];
 
   return (
-    <section id="projects" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <section id="projects" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Projects</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
-            Real-world applications showcasing big data expertise and problem-solving skills
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+            Real-world applications showcasing data science expertise and problem-solving skills
           </p>
           <Link to="/projects">
-            <Button variant="outline" className="hover:bg-gray-50">
+            <Button variant="outline" className="hover:bg-gray-50 dark:hover:bg-gray-800">
               View All Projects
             </Button>
           </Link>
@@ -57,7 +57,7 @@ const Projects = () => {
         
         <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {projects.map((project, index) => (
-            <Card key={index} className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden">
+            <Card key={index} className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20">
               <div className="relative h-48 overflow-hidden">
                 <img 
                   src={`https://images.unsplash.com/${project.image}?w=400&h=200&fit=crop`} 
@@ -73,13 +73,13 @@ const Projects = () => {
               </div>
               
               <CardHeader className="pb-4">
-                <h3 className="text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
                   {project.title}
                 </h3>
               </CardHeader>
               
               <CardContent className="pt-0">
-                <p className="text-gray-600 mb-6 leading-relaxed">
+                <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
                   {project.description}
                 </p>
                 
@@ -87,7 +87,7 @@ const Projects = () => {
                   {project.tech.map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
+                      className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium"
                     >
                       {tech}
                     </span>
@@ -95,15 +95,17 @@ const Projects = () => {
                 </div>
                 
                 <div className="flex space-x-3">
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="flex-1 hover:bg-gray-50"
-                    onClick={() => window.open(project.githubUrl, '_blank')}
-                  >
-                    <Github className="mr-2 h-4 w-4" />
-                    Code
-                  </Button>
+                  {project.githubUrl && (
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex-1 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      onClick={() => window.open(project.githubUrl, '_blank')}
+                    >
+                      <Github className="mr-2 h-4 w-4" />
+                      Code
+                    </Button>
+                  )}
                   {project.demoUrl && (
                     <Button 
                       size="sm" 
