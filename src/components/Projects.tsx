@@ -1,5 +1,5 @@
 
-import { ExternalLink, Github, Database, BarChart3, Zap } from 'lucide-react';
+import { ExternalLink, BarChart3, Zap, Database } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -13,7 +13,6 @@ const Projects = () => {
       icon: Zap,
       gradient: "from-yellow-400 to-orange-500",
       image: "photo-1507003211169-0a1dd7228f2d",
-      githubUrl: "https://github.com/yourusername/speech-emotion-recognition", // Replace with your actual repo
       demoUrl: "" // Leave empty if no demo available
     },
     {
@@ -23,7 +22,6 @@ const Projects = () => {
       icon: BarChart3,
       gradient: "from-blue-500 to-teal-500",
       image: "photo-1460925895917-afdab827c52f",
-      githubUrl: "https://github.com/yourusername/sentiment-analysis", // Replace with your actual repo
       demoUrl: "" // Leave empty if no demo available
     },
     {
@@ -33,7 +31,6 @@ const Projects = () => {
       icon: Database,
       gradient: "from-purple-500 to-indigo-500",
       image: "photo-1551288049-bebda4e38f71",
-      githubUrl: "", // Leave empty if not available
       demoUrl: "" // Leave empty if no demo available
     }
   ];
@@ -94,19 +91,8 @@ const Projects = () => {
                   ))}
                 </div>
                 
-                <div className="flex space-x-3">
-                  {project.githubUrl && (
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="flex-1 hover:bg-gray-50 dark:hover:bg-gray-700"
-                      onClick={() => window.open(project.githubUrl, '_blank')}
-                    >
-                      <Github className="mr-2 h-4 w-4" />
-                      Code
-                    </Button>
-                  )}
-                  {project.demoUrl && (
+                {project.demoUrl && (
+                  <div className="flex">
                     <Button 
                       size="sm" 
                       className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
@@ -115,8 +101,8 @@ const Projects = () => {
                       <ExternalLink className="mr-2 h-4 w-4" />
                       Demo
                     </Button>
-                  )}
-                </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           ))}

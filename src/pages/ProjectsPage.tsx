@@ -1,4 +1,5 @@
-import { ArrowRight, ExternalLink, Github } from 'lucide-react';
+
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -11,7 +12,6 @@ const ProjectsPage = () => {
       description: "Developed cross-cultural speech emotion recognition system analyzing audio features (MFCCs) from Malaysian, USA, and German datasets using machine learning models (MLP, KNN, SVM) to address cultural bias in AI systems. Achieved optimal performance with KNN model: 82% accuracy (USA), 79% (Malaysia), demonstrating cultural adaptation capabilities, while MLP excelled for German dataset (69% accuracy). Analyzed 4,000+ MFCCs and identified key cultural linguistic patterns affecting emotion detection.",
       tech: ["Python", "Scikit-learn", "Librosa", "MLP", "KNN", "SVM"],
       image: "photo-1507003211169-0a1dd7228f2d",
-      githubUrl: "https://github.com/yourusername/speech-emotion-recognition", // Replace with your actual repo
       demoUrl: "", // Leave empty if no demo available
       status: "Completed",
       type: "Final Year Project"
@@ -21,7 +21,6 @@ const ProjectsPage = () => {
       description: "Scraped and analyzed 1,000 gaming mouse reviews from Amazon using web scraping techniques, creating balanced dataset (35% negative, 30% neutral, 35% positive ratings). Implemented comparative sentiment analysis using VADER lexicon-based approach and DistilBERT transformer model, achieving 85% accuracy in sentiment classification. Identified key product features driving customer satisfaction and gained actionable insights for product improvement and marketing strategies.",
       tech: ["Python", "Transformer", "Selenium", "VADER", "DistilBERT"],
       image: "photo-1460925895917-afdab827c52f",
-      githubUrl: "https://github.com/yourusername/sentiment-analysis", // Replace with your actual repo
       demoUrl: "", // Leave empty if no demo available
       status: "Completed",
       type: "Data Science Project"
@@ -31,7 +30,6 @@ const ProjectsPage = () => {
       description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities. Implemented automated dashboard refresh processes, reducing report generation time by 94% (from 4 hours to 15 minutes) and ensuring real-time data accuracy for executive decision-making. Developed Excel VBA automation to verify Flexera software installation across company infrastructure.",
       tech: ["Power BI", "Excel VBA", "Data Visualization", "Business Intelligence"],
       image: "photo-1551288049-bebda4e38f71",
-      githubUrl: "", // Leave empty if not available
       demoUrl: "", // Leave empty if no demo available
       status: "Completed",
       type: "Professional Project"
@@ -108,19 +106,8 @@ const ProjectsPage = () => {
                     ))}
                   </div>
                   
-                  <div className="flex space-x-3">
-                    {project.githubUrl && (
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="flex-1 hover:bg-gray-50 dark:hover:bg-gray-700"
-                        onClick={() => window.open(project.githubUrl, '_blank')}
-                      >
-                        <Github className="mr-2 h-4 w-4" />
-                        Code
-                      </Button>
-                    )}
-                    {project.demoUrl && (
+                  {project.demoUrl && (
+                    <div className="flex">
                       <Button 
                         size="sm" 
                         className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
@@ -129,8 +116,8 @@ const ProjectsPage = () => {
                         <ExternalLink className="mr-2 h-4 w-4" />
                         Demo
                       </Button>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))}
