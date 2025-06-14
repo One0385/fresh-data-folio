@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -28,10 +27,10 @@ const ContactModal = ({ children }: ContactModalProps) => {
     setIsLoading(true);
 
     try {
-      // EmailJS configuration - you'll need to replace these with your actual values
-      const serviceId = 'YOUR_SERVICE_ID';
-      const templateId = 'YOUR_TEMPLATE_ID';
-      const publicKey = 'YOUR_PUBLIC_KEY';
+      // Your EmailJS configuration
+      const serviceId = 'service_43mrort';
+      const templateId = 'template_nbvz7ys';
+      const publicKey = 'p8FiEabIOyAQoHFBA';
 
       const templateParams = {
         from_name: formData.name,
