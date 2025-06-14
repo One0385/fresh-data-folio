@@ -7,57 +7,60 @@ import { Link } from 'react-router-dom';
 const ProjectsPage = () => {
   const projects = [
     {
-      title: "Real-time Data Pipeline",
-      description: "Built a scalable data pipeline processing 1M+ events per hour using Apache Kafka, Spark Streaming, and AWS. Implemented real-time analytics dashboard with sub-second latency for monitoring system performance and data flow.",
-      tech: ["Apache Kafka", "Spark", "AWS", "Python", "Docker"],
-      image: "photo-1461749280684-dccba630e2f6",
-      githubUrl: "https://github.com/yourusername/data-pipeline", // Replace with your actual repo
-      demoUrl: "https://your-demo-url.com", // Replace with your actual demo
-      status: "Completed"
-    },
-    {
-      title: "Customer Analytics Platform",
-      description: "Developed a comprehensive analytics platform analyzing customer behavior patterns. Used machine learning to predict churn with 87% accuracy, resulting in 23% reduction in customer attrition for the client.",
-      tech: ["Python", "TensorFlow", "PostgreSQL", "React", "D3.js"],
-      image: "photo-1487058792275-0ad4aaf24ca7",
-      githubUrl: "https://github.com/yourusername/customer-analytics", // Replace with your actual repo
-      demoUrl: "https://your-demo-url.com", // Replace with your actual demo
-      status: "Completed"
-    },
-    {
-      title: "Distributed Data Warehouse",
-      description: "Designed and implemented a distributed data warehouse handling 500GB+ daily data ingestion. Optimized query performance by 60% using partitioning and indexing strategies.",
-      tech: ["Hadoop", "Hive", "Spark SQL", "Airflow", "MongoDB"],
-      image: "photo-1498050108023-c5249f4df085",
-      githubUrl: "https://github.com/yourusername/data-warehouse", // Replace with your actual repo
+      title: "Cultural-Sensitive Speech Emotion Recognition System",
+      description: "Developed cross-cultural speech emotion recognition system analyzing audio features (MFCCs) from Malaysian, USA, and German datasets using machine learning models (MLP, KNN, SVM) to address cultural bias in AI systems. Achieved optimal performance with KNN model: 82% accuracy (USA), 79% (Malaysia), demonstrating cultural adaptation capabilities, while MLP excelled for German dataset (69% accuracy). Analyzed 4,000+ MFCCs and identified key cultural linguistic patterns affecting emotion detection.",
+      tech: ["Python", "Scikit-learn", "Librosa", "MLP", "KNN", "SVM"],
+      image: "photo-1507003211169-0a1dd7228f2d",
+      githubUrl: "https://github.com/yourusername/speech-emotion-recognition", // Replace with your actual repo
       demoUrl: "", // Leave empty if no demo available
-      status: "In Progress"
+      status: "Completed",
+      type: "Final Year Project"
+    },
+    {
+      title: "E-commerce Gaming Mouse Sentiment Analysis",
+      description: "Scraped and analyzed 1,000 gaming mouse reviews from Amazon using web scraping techniques, creating balanced dataset (35% negative, 30% neutral, 35% positive ratings). Implemented comparative sentiment analysis using VADER lexicon-based approach and DistilBERT transformer model, achieving 85% accuracy in sentiment classification. Identified key product features driving customer satisfaction and gained actionable insights for product improvement and marketing strategies.",
+      tech: ["Python", "Transformer", "Selenium", "VADER", "DistilBERT"],
+      image: "photo-1460925895917-afdab827c52f",
+      githubUrl: "https://github.com/yourusername/sentiment-analysis", // Replace with your actual repo
+      demoUrl: "", // Leave empty if no demo available
+      status: "Completed",
+      type: "Data Science Project"
+    },
+    {
+      title: "IT Budget Management Dashboard",
+      description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities. Implemented automated dashboard refresh processes, reducing report generation time by 94% (from 4 hours to 15 minutes) and ensuring real-time data accuracy for executive decision-making. Developed Excel VBA automation to verify Flexera software installation across company infrastructure.",
+      tech: ["Power BI", "Excel VBA", "Data Visualization", "Business Intelligence"],
+      image: "photo-1551288049-bebda4e38f71",
+      githubUrl: "", // Leave empty if not available
+      demoUrl: "", // Leave empty if no demo available
+      status: "Completed",
+      type: "Professional Project"
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
       {/* Header */}
       <section className="py-20">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-700 mb-6 transition-colors">
+            <Link to="/" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 mb-6 transition-colors">
               <ArrowRight className="mr-2 h-4 w-4 rotate-180" />
               Back to Home
             </Link>
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
               My <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Projects</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              A collection of data engineering projects showcasing real-world applications, 
-              from real-time processing to machine learning implementations.
+            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+              A collection of data science and machine learning projects showcasing real-world applications, 
+              from cultural-sensitive AI systems to business intelligence solutions.
             </p>
           </div>
 
           {/* Projects Grid */}
           <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {projects.map((project, index) => (
-              <Card key={index} className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden">
+              <Card key={index} className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20">
                 <div className="relative h-48 overflow-hidden">
                   <img 
                     src={`https://images.unsplash.com/${project.image}?w=400&h=200&fit=crop`} 
@@ -68,22 +71,27 @@ const ProjectsPage = () => {
                   <div className="absolute top-4 right-4">
                     <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                       project.status === 'Completed' 
-                        ? 'bg-green-100 text-green-700' 
-                        : 'bg-yellow-100 text-yellow-700'
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300' 
+                        : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300'
                     }`}>
                       {project.status}
+                    </span>
+                  </div>
+                  <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                      {project.type}
                     </span>
                   </div>
                 </div>
                 
                 <CardHeader className="pb-4">
-                  <h3 className="text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
                     {project.title}
                   </h3>
                 </CardHeader>
                 
                 <CardContent className="pt-0">
-                  <p className="text-gray-600 mb-6 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
                     {project.description}
                   </p>
                   
@@ -91,7 +99,7 @@ const ProjectsPage = () => {
                     {project.tech.map((tech, techIndex) => (
                       <span
                         key={techIndex}
-                        className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
+                        className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium"
                       >
                         {tech}
                       </span>
@@ -99,15 +107,17 @@ const ProjectsPage = () => {
                   </div>
                   
                   <div className="flex space-x-3">
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="flex-1 hover:bg-gray-50"
-                      onClick={() => window.open(project.githubUrl, '_blank')}
-                    >
-                      <Github className="mr-2 h-4 w-4" />
-                      Code
-                    </Button>
+                    {project.githubUrl && (
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="flex-1 hover:bg-gray-50 dark:hover:bg-gray-700"
+                        onClick={() => window.open(project.githubUrl, '_blank')}
+                      >
+                        <Github className="mr-2 h-4 w-4" />
+                        Code
+                      </Button>
+                    )}
                     {project.demoUrl && (
                       <Button 
                         size="sm" 
