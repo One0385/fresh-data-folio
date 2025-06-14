@@ -9,14 +9,14 @@ const Contact = () => {
     {
       icon: Mail,
       title: "Email",
-      value: "alex.chen@email.com",
-      link: "mailto:alex.chen@email.com?subject=Let's Connect&body=Hi Alex, I'd like to connect with you regarding...",
+      value: "lokmanhakim@email.com",
+      link: "mailto:lokmanhakim@email.com?subject=Let's Connect&body=Hi Lokman, I'd like to connect with you regarding...",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: MapPin,
       title: "Location",
-      value: "San Francisco, CA",
+      value: "Malaysia",
       color: "from-purple-500 to-purple-600"
     }
   ];
@@ -25,13 +25,13 @@ const Contact = () => {
     {
       icon: Github,
       name: "GitHub",
-      url: "https://github.com/yourusername", // Replace with your actual GitHub
+      url: "https://github.com/One0385",
       color: "hover:text-gray-900"
     },
     {
       icon: Linkedin,
       name: "LinkedIn",
-      url: "https://linkedin.com/in/yourusername", // Replace with your actual LinkedIn
+      url: "https://www.linkedin.com/in/lokman-hakim-muhd/",
       color: "hover:text-blue-600"
     }
   ];

@@ -5,8 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Mail } from 'lucide-react';
+import { Mail, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import emailjs from '@emailjs/browser';
 
 interface ContactModalProps {
   children: React.ReactNode;
@@ -19,23 +20,46 @@ const ContactModal = ({ children }: ContactModalProps) => {
     message: ''
   });
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // For now, we'll show a toast with instructions
-    // In production, you'll want to integrate with an email service
-    toast({
-      title: "Contact form submitted!",
-      description: "I'll implement email sending next. For now, you can copy this info and email directly.",
-    });
+    setIsLoading(true);
 
-    console.log('Contact form data:', formData);
-    
-    // Reset form and close modal
-    setFormData({ name: '', email: '', message: '' });
-    setIsOpen(false);
+    try {
+      // EmailJS configuration - you'll need to replace these with your actual values
+      const serviceId = 'YOUR_SERVICE_ID';
+      const templateId = 'YOUR_TEMPLATE_ID';
+      const publicKey = 'YOUR_PUBLIC_KEY';
+
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        message: formData.message,
+        to_name: 'Lokman Hakim',
+      };
+
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+
+      toast({
+        title: "Message sent successfully!",
+        description: "Thank you for reaching out. I'll get back to you soon.",
+      });
+
+      // Reset form and close modal
+      setFormData({ name: '', email: '', message: '' });
+      setIsOpen(false);
+    } catch (error) {
+      console.error('Email sending failed:', error);
+      toast({
+        title: "Failed to send message",
+        description: "Please try again or contact me directly via email.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -67,6 +91,7 @@ const ContactModal = ({ children }: ContactModalProps) => {
               onChange={handleChange}
               placeholder="Your name"
               required
+              disabled={isLoading}
             />
           </div>
           <div className="space-y-2">
@@ -79,6 +104,7 @@ const ContactModal = ({ children }: ContactModalProps) => {
               onChange={handleChange}
               placeholder="your.email@example.com"
               required
+              disabled={isLoading}
             />
           </div>
           <div className="space-y-2">
@@ -91,10 +117,18 @@ const ContactModal = ({ children }: ContactModalProps) => {
               placeholder="Tell me about your project or opportunity..."
               rows={4}
               required
+              disabled={isLoading}
             />
           </div>
-          <Button type="submit" className="w-full">
-            Send Message
+          <Button type="submit" className="w-full" disabled={isLoading}>
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Sending...
+              </>
+            ) : (
+              'Send Message'
+            )}
           </Button>
         </form>
       </DialogContent>

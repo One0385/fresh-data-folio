@@ -21,11 +21,11 @@ const Hero = () => {
       <div className="container mx-auto px-6 text-center relative z-10">
         <div className="animate-fade-in">
           <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-blue-500 to-teal-500 flex items-center justify-center text-white text-4xl font-bold shadow-lg">
-            CS
+            LH
           </div>
           
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
-            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Alex Chen</span>
+            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Lokman Hakim</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
@@ -50,7 +50,7 @@ const Hero = () => {
           
           <div className="flex justify-center space-x-6">
             <a 
-              href="https://github.com/yourusername" 
+              href="https://github.com/One0385" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
@@ -58,7 +58,7 @@ const Hero = () => {
               <Github className="h-6 w-6 text-gray-700" />
             </a>
             <a 
-              href="https://linkedin.com/in/yourusername" 
+              href="https://www.linkedin.com/in/lokman-hakim-muhd/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
@@ -66,7 +66,7 @@ const Hero = () => {
               <Linkedin className="h-6 w-6 text-blue-600" />
             </a>
             <a 
-              href="mailto:alex.chen@email.com?subject=Let's Connect&body=Hi Alex, I'd like to connect with you regarding..." 
+              href="mailto:lokmanhakim@email.com?subject=Let's Connect&body=Hi Lokman, I'd like to connect with you regarding..." 
               className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
             >
               <Mail className="h-6 w-6 text-teal-600" />
