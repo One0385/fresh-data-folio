@@ -1,5 +1,4 @@
-
-import { GraduationCap, Briefcase, Award, MapPin } from 'lucide-react';
+import { GraduationCap, Briefcase, Award, MapPin, Search } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const About = () => {
@@ -22,7 +21,7 @@ const About = () => {
     },
     {
       icon: Award,
-      title: "Final Year Project Excellence",
+      title: "Final Year Project Achievement",
       subtitle: "Cultural-Sensitive Speech Emotion Recognition",
       description: "Developed cross-cultural AI system achieving 82% accuracy, analyzing 4,000+ MFCCs to address cultural bias in emotion detection.",
       date: "2024",
@@ -56,9 +55,15 @@ const About = () => {
               about leveraging data science and machine learning to create meaningful business impact.
             </p>
             
-            <div className="flex items-center text-gray-600 dark:text-gray-300">
-              <MapPin className="h-5 w-5 mr-2 text-blue-600 dark:text-blue-400" />
-              <span>Malaysia</span>
+            <div className="space-y-3">
+              <div className="flex items-center text-gray-600 dark:text-gray-300">
+                <MapPin className="h-5 w-5 mr-2 text-blue-600 dark:text-blue-400" />
+                <span>Kuala Lumpur, Malaysia</span>
+              </div>
+              <div className="flex items-center text-gray-600 dark:text-gray-300">
+                <Search className="h-5 w-5 mr-2 text-green-600 dark:text-green-400" />
+                <span>Currently seeking entry-level permanent or contract position in data analytics and data science</span>
+              </div>
             </div>
           </div>
           
