@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -99,5 +100,24 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Add smooth transitions for theme changes */
+  *,
+  *::before,
+  *::after {
+    transition: background-color 0.3s ease-in-out, 
+                color 0.3s ease-in-out, 
+                border-color 0.3s ease-in-out,
+                box-shadow 0.3s ease-in-out,
+                fill 0.3s ease-in-out,
+                stroke 0.3s ease-in-out;
+  }
+
+  /* Ensure gradients also transition smoothly */
+  .bg-gradient-to-br,
+  .bg-gradient-to-r,
+  .bg-gradient-to-t {
+    transition: background-image 0.3s ease-in-out;
   }
 }
