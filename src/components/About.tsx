@@ -8,7 +8,7 @@ const About = () => {
       title: "Bachelor of Computer Science (Honours)",
       subtitle: "Universiti Teknologi MARA",
       description: "Major in Big Data (Data Science) with CGPA 3.48/4.00. Consistently achieved GPA above 3.5, earning Dean's List Award for 4 semesters.",
-      date: "2021-2025",
+      date: "Oct 2021 - Jan 2025",
       color: "from-blue-500 to-blue-600"
     },
     {
@@ -16,7 +16,7 @@ const About = () => {
       title: "Digital Intern",
       subtitle: "Bank Islam Malaysia Berhad",
       description: "Built Power BI dashboards tracking RM150 million budget allocations. Reduced report generation time by 94% and manual audit time by 98% through automation.",
-      date: "2024-2025",
+      date: "Sep 2024 - Jan 2025",
       color: "from-teal-500 to-teal-600"
     },
     {
@@ -24,7 +24,7 @@ const About = () => {
       title: "Final Year Project Achievement",
       subtitle: "Cultural-Sensitive Speech Emotion Recognition",
       description: "Developed cross-cultural AI system achieving 82% accuracy, analyzing 4,000+ MFCCs to address cultural bias in emotion detection.",
-      date: "2024",
+      date: "Oct 2023 - July 2024",
       color: "from-purple-500 to-purple-600"
     }
   ];

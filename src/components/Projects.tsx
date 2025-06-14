@@ -1,4 +1,3 @@
-
 import { ExternalLink, BarChart3, Zap, Database } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -26,7 +25,7 @@ const Projects = () => {
     },
     {
       title: "IT Budget Management Dashboard",
-      description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities.",
+      description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities for FY2024.",
       tech: ["Power BI", "Excel VBA", "Data Visualization", "Business Intelligence"],
       icon: Database,
       gradient: "from-purple-500 to-indigo-500",
