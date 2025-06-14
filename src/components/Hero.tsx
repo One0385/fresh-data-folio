@@ -3,6 +3,7 @@ import { ChevronDown, Github, Linkedin, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
+import ThemeToggle from './ThemeToggle';
 
 const Hero = () => {
   const scrollToProjects = () => {
@@ -10,9 +11,11 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden">
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900 relative overflow-hidden">
+      <ThemeToggle />
+      
       {/* Background decoration */}
-      <div className="absolute inset-0 opacity-10">
+      <div className="absolute inset-0 opacity-10 dark:opacity-20">
         <div className="absolute top-20 left-20 w-32 h-32 bg-blue-500 rounded-full blur-xl"></div>
         <div className="absolute bottom-20 right-20 w-48 h-48 bg-teal-500 rounded-full blur-xl"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-400 rounded-full blur-2xl"></div>
@@ -24,12 +27,12 @@ const Hero = () => {
             LH
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6">
             Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Lokman Hakim</span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Computer Science Graduate specializing in <span className="font-semibold text-blue-600">Big Data Analytics</span>
+          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+            Computer Science Graduate specializing in <span className="font-semibold text-blue-600 dark:text-blue-400">Big Data Analytics</span>
             <br />
             Passionate about turning data into actionable insights
           </p>
@@ -42,7 +45,7 @@ const Hero = () => {
               </Button>
             </ContactModal>
             <Link to="/projects">
-              <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 transition-all duration-300">
+              <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
                 View My Work
               </Button>
             </Link>
@@ -53,31 +56,31 @@ const Hero = () => {
               href="https://github.com/One0385" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
             >
-              <Github className="h-6 w-6 text-gray-700" />
+              <Github className="h-6 w-6 text-gray-700 dark:text-gray-300" />
             </a>
             <a 
               href="https://www.linkedin.com/in/lokman-hakim-muhd/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
             >
-              <Linkedin className="h-6 w-6 text-blue-600" />
+              <Linkedin className="h-6 w-6 text-blue-600 dark:text-blue-400" />
             </a>
             <a 
               href="https://drive.google.com/file/d/1-vEUJhzdhAVDU6qEx-FyoL6GN_aV133b/view?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
             >
-              <FileText className="h-6 w-6 text-purple-600" />
+              <FileText className="h-6 w-6 text-purple-600 dark:text-purple-400" />
             </a>
           </div>
         </div>
         
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ChevronDown className="h-8 w-8 text-gray-400" />
+          <ChevronDown className="h-8 w-8 text-gray-400 dark:text-gray-500" />
         </div>
       </div>
     </section>

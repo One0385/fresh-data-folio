@@ -26,24 +26,24 @@ const Contact = () => {
       icon: Github,
       name: "GitHub",
       url: "https://github.com/One0385",
-      color: "hover:text-gray-900"
+      color: "hover:text-gray-900 dark:hover:text-gray-100"
     },
     {
       icon: Linkedin,
       name: "LinkedIn",
       url: "https://www.linkedin.com/in/lokman-hakim-muhd/",
-      color: "hover:text-blue-600"
+      color: "hover:text-blue-600 dark:hover:text-blue-400"
     }
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-slate-50 to-blue-50">
+    <section className="py-20 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Connect</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             I'm always interested in discussing new opportunities, data science projects, or just having a chat about technology
           </p>
         </div>
@@ -51,18 +51,18 @@ const Contact = () => {
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {contactInfo.map((info, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg">
+              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 dark:shadow-gray-900/20">
                 <CardContent className="p-8 text-center">
                   <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${info.color} flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300`}>
                     <info.icon className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{info.title}</h3>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{info.title}</h3>
                   {info.link ? (
-                    <a href={info.link} className="text-gray-600 hover:text-blue-600 transition-colors duration-200">
+                    <a href={info.link} className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
                       {info.value}
                     </a>
                   ) : (
-                    <p className="text-gray-600">{info.value}</p>
+                    <p className="text-gray-600 dark:text-gray-300">{info.value}</p>
                   )}
                 </CardContent>
               </Card>
@@ -70,9 +70,9 @@ const Contact = () => {
           </div>
 
           <div className="text-center">
-            <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Ready to Get Started?</h3>
-              <p className="text-gray-600 mb-6">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 mb-8">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Ready to Get Started?</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-6">
                 Whether you're looking for a fresh perspective on data analytics or want to discuss potential opportunities, 
                 I'd love to hear from you.
               </p>
@@ -94,7 +94,7 @@ const Contact = () => {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-4 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-gray-600 ${social.color}`}
+                  className={`p-4 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-gray-600 dark:text-gray-300 ${social.color}`}
                   aria-label={social.name}
                 >
                   <social.icon className="h-6 w-6" />
