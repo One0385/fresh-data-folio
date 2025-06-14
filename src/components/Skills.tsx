@@ -6,14 +6,14 @@ const Skills = () => {
   const skillCategories = [
     {
       icon: Database,
-      title: "Big Data Technologies",
-      skills: ["Apache Spark", "Hadoop", "Kafka", "Apache Airflow", "MongoDB", "Cassandra"],
+      title: "Data Management & Processing",
+      skills: ["SQL", "MySQL", "PostgreSQL", "MongoDB", "Data Preprocessing", "Web Scraping"],
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: BarChart3,
       title: "Data Analytics & ML",
-      skills: ["Python", "R", "Pandas", "NumPy", "Scikit-learn", "TensorFlow"],
+      skills: ["Python", "R", "Pandas", "NumPy", "Scikit-learn", "TensorFlow", "Statistical Analysis"],
       color: "from-teal-500 to-teal-600"
     },
     {
@@ -25,7 +25,7 @@ const Skills = () => {
     {
       icon: Cloud,
       title: "Tools & Platforms",
-      skills: ["Microsoft Excel", "Power BI", "VBA Excel", "MySQL", "PostgreSQL", "AWS", "Azure", "GCP"],
+      skills: ["Microsoft Excel", "Power BI", "VBA Excel", "AWS", "Azure", "GCP", "Selenium", "VADER"],
       color: "from-purple-500 to-purple-600"
     }
   ];
@@ -38,7 +38,7 @@ const Skills = () => {
             Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Skills</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Proficient in modern big data technologies and analytical tools
+            Proficient in data analytics, machine learning, and business intelligence tools
           </p>
         </div>
         
