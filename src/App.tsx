@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import Index from "./pages/Index";
 import ProjectsPage from "./pages/ProjectsPage";
+import TrainingPage from "./pages/TrainingPage";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/training" element={<TrainingPage />} />
           </Routes>
         </BrowserRouter>
       </TooltipProvider>

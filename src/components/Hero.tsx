@@ -1,5 +1,5 @@
 
-import { ChevronDown, Github, Linkedin, FileText } from 'lucide-react';
+import { ChevronDown, Github, Linkedin, FileText, GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
@@ -47,6 +47,12 @@ const Hero = () => {
             <Link to="/projects">
               <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
                 View My Work
+              </Button>
+            </Link>
+            <Link to="/training">
+              <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                <GraduationCap className="mr-2 h-5 w-5" />
+                Training
               </Button>
             </Link>
           </div>
