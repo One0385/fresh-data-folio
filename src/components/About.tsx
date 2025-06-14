@@ -1,3 +1,4 @@
+
 import { GraduationCap, Briefcase, Award, MapPin, Search, Clock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -24,7 +25,7 @@ const About = () => {
       title: "Final Year Project Achievement",
       subtitle: "Cultural-Sensitive Speech Emotion Recognition",
       description: "Developed cross-cultural AI system achieving 82% accuracy, analyzing 4,000+ MFCCs to address cultural bias in emotion detection.",
-      date: "Oct 2023 - July 2024",
+      date: "Oct 2023 - Jul 2024",
       color: "from-purple-500 to-purple-600"
     }
   ];
