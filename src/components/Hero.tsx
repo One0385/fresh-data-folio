@@ -1,0 +1,62 @@
+
+import { ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+const Hero = () => {
+  return (
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-20 left-20 w-32 h-32 bg-blue-500 rounded-full blur-xl"></div>
+        <div className="absolute bottom-20 right-20 w-48 h-48 bg-teal-500 rounded-full blur-xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-400 rounded-full blur-2xl"></div>
+      </div>
+      
+      <div className="container mx-auto px-6 text-center relative z-10">
+        <div className="animate-fade-in">
+          <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-blue-500 to-teal-500 flex items-center justify-center text-white text-4xl font-bold shadow-lg">
+            CS
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
+            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Alex Chen</span>
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+            Computer Science Graduate specializing in <span className="font-semibold text-blue-600">Big Data Analytics</span>
+            <br />
+            Passionate about turning data into actionable insights
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+              <Mail className="mr-2 h-5 w-5" />
+              Get In Touch
+            </Button>
+            <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 transition-all duration-300">
+              View My Work
+            </Button>
+          </div>
+          
+          <div className="flex justify-center space-x-6">
+            <a href="https://github.com" className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110">
+              <Github className="h-6 w-6 text-gray-700" />
+            </a>
+            <a href="https://linkedin.com" className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110">
+              <Linkedin className="h-6 w-6 text-blue-600" />
+            </a>
+            <a href="mailto:alex@example.com" className="p-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110">
+              <Mail className="h-6 w-6 text-teal-600" />
+            </a>
+          </div>
+        </div>
+        
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <ChevronDown className="h-8 w-8 text-gray-400" />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
