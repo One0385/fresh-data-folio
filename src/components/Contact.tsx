@@ -16,7 +16,7 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Location",
-      value: "Malaysia",
+      value: "Kuala Lumpur, Malaysia",
       color: "from-purple-500 to-purple-600"
     }
   ];

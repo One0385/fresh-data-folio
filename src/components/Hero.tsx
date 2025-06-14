@@ -1,3 +1,4 @@
+
 import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -57,7 +58,7 @@ const Hero = () => {
             </Link>
           </div>
           
-          <div className="flex justify-center space-x-6">
+          <div className="flex justify-center space-x-6 mb-8">
             <a 
               href="https://github.com/One0385" 
               target="_blank" 
@@ -83,10 +84,10 @@ const Hero = () => {
               <FileText className="h-6 w-6 text-purple-600 dark:text-purple-400" />
             </a>
           </div>
-        </div>
-        
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ChevronDown className="h-8 w-8 text-gray-400 dark:text-gray-500" />
+          
+          <div className="flex justify-center animate-bounce">
+            <ChevronDown className="h-8 w-8 text-gray-400 dark:text-gray-500" />
+          </div>
         </div>
       </div>
     </section>

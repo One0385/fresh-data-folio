@@ -78,8 +78,8 @@ const About = () => {
           <div className="relative">
             <div className="w-full h-96 rounded-2xl overflow-hidden shadow-2xl">
               <img 
-                src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=500&h=400&fit=crop" 
-                alt="Professional workspace"
+                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=400&fit=crop" 
+                alt="Data analytics and programming workspace"
                 className="w-full h-full object-cover"
               />
             </div>
