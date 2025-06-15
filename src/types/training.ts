@@ -11,7 +11,6 @@ export interface FutureCertification {
   provider: string;
   category: string;
   priority: 'High' | 'Medium' | 'Low';
-  status: string;
 }
 
 export interface CategoryColors {
