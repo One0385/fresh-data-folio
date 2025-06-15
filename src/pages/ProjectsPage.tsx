@@ -1,11 +1,20 @@
-
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import ThemeToggle from '@/components/ThemeToggle';
+import MaintenanceDialog from '@/components/MaintenanceDialog';
 
 const ProjectsPage = () => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogType, setDialogType] = useState<"github" | "demo">("github");
+
+  const handleButtonClick = (type: "github" | "demo") => {
+    setDialogType(type);
+    setDialogOpen(true);
+  };
+
   const projects = [
     {
       title: "Cultural-Sensitive Speech Emotion Recognition System",
@@ -106,24 +115,37 @@ const ProjectsPage = () => {
                     ))}
                   </div>
                   
-                  {project.demoUrl && (
-                    <div className="flex">
-                      <Button 
-                        size="sm" 
-                        className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
-                        onClick={() => window.open(project.demoUrl, '_blank')}
-                      >
-                        <ExternalLink className="mr-2 h-4 w-4" />
-                        Demo
-                      </Button>
-                    </div>
-                  )}
+                  <div className="flex gap-3">
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      className="flex-1 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      onClick={() => handleButtonClick("github")}
+                    >
+                      <Github className="mr-2 h-4 w-4" />
+                      Code
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                      onClick={() => handleButtonClick("demo")}
+                    >
+                      <ExternalLink className="mr-2 h-4 w-4" />
+                      Demo
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             ))}
           </div>
         </div>
       </section>
+
+      <MaintenanceDialog 
+        open={dialogOpen} 
+        onOpenChange={setDialogOpen} 
+        type={dialogType}
+      />
     </div>
   );
 };
