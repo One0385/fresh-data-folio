@@ -1,6 +1,7 @@
 
 import { Target, Calendar } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { FutureCertification, CategoryColors, PriorityColors } from '@/types/training';
 
 const FutureLearningGoals = () => {
@@ -9,97 +10,113 @@ const FutureLearningGoals = () => {
       title: "Microsoft Certified: Azure Fundamentals",
       provider: "Microsoft",
       category: "Cloud Computing",
-      priority: "High"
+      priority: "High",
+      status: "Planning Phase"
     },
     {
       title: "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)",
       provider: "Microsoft",
       category: "Business Intelligence",
-      priority: "High"
+      priority: "High",
+      status: "Study Materials Ready"
     },
     {
       title: "AWS Certified AI Practitioner (AIF-C01)",
       provider: "Amazon Web Services",
       category: "Artificial Intelligence",
-      priority: "High"
+      priority: "High",
+      status: "Roadmap Defined"
     },
     {
       title: "AWS Certified Solutions Architect Associate",
       provider: "Amazon Web Services",
       category: "Cloud Architecture",
-      priority: "Medium"
+      priority: "Medium",
+      status: "Future Goal"
     },
     {
       title: "AWS Certified Solutions Architect Professional",
       provider: "Amazon Web Services",
       category: "Cloud Architecture",
-      priority: "Medium"
+      priority: "Medium",
+      status: "Long-term Plan"
     },
     {
       title: "AWS Certified Data Engineer Professional",
       provider: "Amazon Web Services",
       category: "Data Engineering",
-      priority: "Medium"
+      priority: "Medium",
+      status: "Future Goal"
     },
     {
       title: "AWS Certified Machine Learning Specialty",
       provider: "Amazon Web Services",
       category: "Machine Learning",
-      priority: "Medium"
+      priority: "Medium",
+      status: "Research Phase"
     },
     {
       title: "Tableau Desktop Specialist",
       provider: "Tableau",
       category: "Data Visualization",
-      priority: "Medium"
+      priority: "Medium",
+      status: "Planning Phase"
     },
     {
       title: "Certified Tableau Data Analyst",
       provider: "Tableau",
       category: "Data Analysis",
-      priority: "Medium"
+      priority: "Medium",
+      status: "Future Goal"
     },
     {
       title: "SnowPro Core Certification",
       provider: "Snowflake",
       category: "Data Platform",
-      priority: "Low"
+      priority: "Low",
+      status: "Long-term Plan"
     },
     {
       title: "SnowPro Advanced Architect",
       provider: "Snowflake",
       category: "Data Architecture",
-      priority: "Low"
+      priority: "Low",
+      status: "Long-term Plan"
     },
     {
       title: "SnowPro Advanced Data Engineer",
       provider: "Snowflake",
       category: "Data Engineering",
-      priority: "Low"
+      priority: "Low",
+      status: "Long-term Plan"
     },
     {
       title: "SnowPro Advanced Data Analyst",
       provider: "Snowflake",
       category: "Data Analysis",
-      priority: "Low"
+      priority: "Low",
+      status: "Long-term Plan"
     },
     {
       title: "Databricks Data Analyst",
       provider: "Databricks",
       category: "Data Analysis",
-      priority: "Low"
+      priority: "Low",
+      status: "Future Goal"
     },
     {
       title: "Databricks Data Engineer Associate",
       provider: "Databricks",
       category: "Data Engineering",
-      priority: "Low"
+      priority: "Low",
+      status: "Future Goal"
     },
     {
       title: "Databricks Data Engineer Professional",
       provider: "Databricks",
       category: "Data Engineering",
-      priority: "Low"
+      priority: "Low",
+      status: "Long-term Plan"
     }
   ];
 
@@ -180,12 +197,17 @@ const FutureLearningGoals = () => {
                 {cert.title}
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{cert.provider}</p>
-              <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[cert.category]} text-white mb-4`}>
+              <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[cert.category]} text-white mb-3`}>
                 {cert.category}
               </span>
-              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
-                <Calendar className="mr-2 h-4 w-4" />
-                Planned Learning Goal
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center text-gray-500 dark:text-gray-400">
+                  <Calendar className="mr-2 h-4 w-4" />
+                  Planned Learning Goal
+                </div>
+                <Badge variant="outline" className="text-xs">
+                  {cert.status}
+                </Badge>
               </div>
             </CardContent>
           </Card>
