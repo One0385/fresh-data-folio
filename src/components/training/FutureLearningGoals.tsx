@@ -1,5 +1,5 @@
 
-import { Target, Calendar } from 'lucide-react';
+import { Target, Calendar, Wrench, Coffee, BookOpen, Clock, Lightbulb, Rocket } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FutureCertification, CategoryColors, PriorityColors } from '@/types/training';
 
@@ -127,6 +127,21 @@ const FutureLearningGoals = () => {
     "Low": "from-green-500 to-green-600"
   };
 
+  const getStatusInfo = (cert: FutureCertification, index: number) => {
+    const statuses = [
+      { icon: BookOpen, text: "Study materials ready!", subtitle: "Time to hit the books! 📚" },
+      { icon: Clock, text: "Planning Phase", subtitle: "Scheduling study time... ⏰" },
+      { icon: Coffee, text: "Caffeine Required", subtitle: "This one needs extra coffee ☕" },
+      { icon: Lightbulb, text: "Brilliant Idea!", subtitle: "Had this epiphany at 3am 💡" },
+      { icon: Rocket, text: "Future Goals", subtitle: "Shooting for the stars! 🚀" },
+      { icon: Wrench, text: "In the Pipeline", subtitle: "Currently assembling brain cells 🧠" },
+      { icon: Target, text: "On the Radar", subtitle: "Locked and loaded for learning! 🎯" },
+      { icon: BookOpen, text: "Dream Big", subtitle: "Why not add another cert? 🌟" }
+    ];
+    
+    return statuses[index % statuses.length];
+  };
+
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
@@ -165,31 +180,47 @@ const FutureLearningGoals = () => {
       </div>
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {futureCertifications.map((cert, index) => (
-          <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${categoryColors[cert.category]} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                  <Target className="h-6 w-6 text-white" />
-                </div>
-                <div className={`px-2 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${priorityColors[cert.priority]} text-white`}>
-                  {cert.priority}
+        {futureCertifications.map((cert, index) => {
+          const statusInfo = getStatusInfo(cert, index);
+          const StatusIcon = statusInfo.icon;
+          
+          return (
+            <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 relative overflow-hidden">
+              {/* Status Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 flex items-center justify-center z-10">
+                <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg p-4 border-2 border-dashed border-blue-500 text-center">
+                  <StatusIcon className="h-6 w-6 text-blue-600 mx-auto mb-2 animate-pulse" />
+                  <h4 className="font-bold text-blue-800 dark:text-blue-300 mb-1 text-sm">{statusInfo.text}</h4>
+                  <p className="text-xs text-blue-700 dark:text-blue-400">
+                    {statusInfo.subtitle}
+                  </p>
                 </div>
               </div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
-                {cert.title}
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{cert.provider}</p>
-              <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[cert.category]} text-white mb-4`}>
-                {cert.category}
-              </span>
-              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
-                <Calendar className="mr-2 h-4 w-4" />
-                Planned Learning Goal
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+
+              <CardContent className="p-6 opacity-50">
+                <div className="flex items-center justify-between mb-4">
+                  <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${categoryColors[cert.category]} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                    <Target className="h-6 w-6 text-white" />
+                  </div>
+                  <div className={`px-2 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${priorityColors[cert.priority]} text-white`}>
+                    {cert.priority}
+                  </div>
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                  {cert.title}
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{cert.provider}</p>
+                <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[cert.category]} text-white mb-4`}>
+                  {cert.category}
+                </span>
+                <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                  <Calendar className="mr-2 h-4 w-4" />
+                  Planned Learning Goal
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );
