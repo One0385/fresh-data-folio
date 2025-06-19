@@ -3,7 +3,6 @@ import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye } from 'luc
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
-import ThemeToggle from './ThemeToggle';
 
 const Hero = () => {
   const scrollToProjects = () => {
@@ -12,8 +11,6 @@ const Hero = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900 relative overflow-hidden">
-      <ThemeToggle />
-      
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-10 dark:opacity-20">
         <div className="absolute top-20 left-20 w-32 h-32 bg-blue-500 rounded-full blur-xl"></div>
@@ -76,7 +73,7 @@ const Hero = () => {
               <Linkedin className="h-6 w-6 text-blue-600 dark:text-blue-400" />
             </a>
             <a 
-              href="https://drive.google.com/file/d/1-vEUJhzdhAVDU6qEx-FyoL6GN_aV133b/view?usp=sharing" 
+              href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"

@@ -18,13 +18,13 @@ const Skills = () => {
     },
     {
       icon: Code,
-      title: "Programming Languages",
-      skills: ["SQL", "Python", "R", "C", "C++", "C#", "Java", "HTML", "CSS", "JavaScript", "PHP"],
+      title: "Programming for Data Science",
+      skills: ["Python", "R", "SQL"],
       color: "from-indigo-500 to-indigo-600"
     },
     {
       icon: Cloud,
-      title: "Tools & Platforms",
+      title: "Data Tools & Platforms",
       skills: ["Microsoft Excel", "Power BI", "VBA Excel", "AWS", "Azure", "GCP", "Selenium", "VADER"],
       color: "from-purple-500 to-purple-600"
     }

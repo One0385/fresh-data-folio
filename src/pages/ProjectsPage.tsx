@@ -1,17 +1,22 @@
+
 import { ArrowRight, ExternalLink, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import ThemeToggle from '@/components/ThemeToggle';
+import FloatingNavigation from '@/components/FloatingNavigation';
 import MaintenanceDialog from '@/components/MaintenanceDialog';
 
 const ProjectsPage = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [dialogType, setDialogType] = useState<"github" | "demo">("github");
+  const [dialogType, setDialogType] = useState<"github" | "demo" | "nda">("github");
 
-  const handleButtonClick = (type: "github" | "demo") => {
-    setDialogType(type);
+  const handleButtonClick = (type: "github" | "demo" | "nda", projectTitle?: string) => {
+    if (projectTitle === "IT Budget Management Dashboard") {
+      setDialogType("nda");
+    } else {
+      setDialogType(type);
+    }
     setDialogOpen(true);
   };
 
@@ -47,7 +52,7 @@ const ProjectsPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
-      <ThemeToggle />
+      <FloatingNavigation />
       
       {/* Header */}
       <section className="py-20">
@@ -120,7 +125,7 @@ const ProjectsPage = () => {
                       size="sm" 
                       variant="outline"
                       className="flex-1 hover:bg-gray-50 dark:hover:bg-gray-700"
-                      onClick={() => handleButtonClick("github")}
+                      onClick={() => handleButtonClick("github", project.title)}
                     >
                       <Github className="mr-2 h-4 w-4" />
                       Code
@@ -128,7 +133,7 @@ const ProjectsPage = () => {
                     <Button 
                       size="sm" 
                       className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
-                      onClick={() => handleButtonClick("demo")}
+                      onClick={() => handleButtonClick("demo", project.title)}
                     >
                       <ExternalLink className="mr-2 h-4 w-4" />
                       Demo

@@ -1,3 +1,4 @@
+
 import { ExternalLink, BarChart3, Zap, Database, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -7,9 +8,9 @@ import MaintenanceDialog from '@/components/MaintenanceDialog';
 
 const Projects = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [dialogType, setDialogType] = useState<"github" | "demo">("github");
+  const [dialogType, setDialogType] = useState<"github" | "demo" | "nda">("github");
 
-  const handleButtonClick = (type: "github" | "demo") => {
+  const handleButtonClick = (type: "github" | "demo" | "nda") => {
     setDialogType(type);
     setDialogOpen(true);
   };

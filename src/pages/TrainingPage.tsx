@@ -1,23 +1,16 @@
 
-import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import FloatingNavigation from '@/components/FloatingNavigation';
 import TrainingHero from '@/components/training/TrainingHero';
 import LearningPhilosophy from '@/components/training/LearningPhilosophy';
 import ProfessionalCertifications from '@/components/training/ProfessionalCertifications';
-import FutureLearningGoals from '@/components/training/FutureLearningGoals';
 import CompletedCertifications from '@/components/training/CompletedCertifications';
+import FutureLearningGoals from '@/components/training/FutureLearningGoals';
 
 const TrainingPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
-      {/* Header */}
-      <div className="container mx-auto px-6 py-8">
-        <Link to="/">
-          <Button variant="outline" className="mb-8">
-            ← Back to Home
-          </Button>
-        </Link>
-      </div>
+      <FloatingNavigation />
 
       {/* Hero Section */}
       <TrainingHero />
@@ -29,11 +22,11 @@ const TrainingPage = () => {
         {/* Professional Certification Section */}
         <ProfessionalCertifications />
 
-        {/* Future Learning Goals Section */}
-        <FutureLearningGoals />
-
         {/* Completed Certifications & Courses */}
         <CompletedCertifications />
+
+        {/* Future Learning Goals Section */}
+        <FutureLearningGoals />
       </div>
     </div>
   );
