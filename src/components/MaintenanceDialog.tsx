@@ -22,9 +22,9 @@ const MaintenanceDialog = ({ open, onOpenChange, type }: MaintenanceDialogProps)
   
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100 dark:bg-yellow-900/20">
+      <DialogContent className="sm:max-w-md text-center">
+        <DialogHeader className="text-center space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100 dark:bg-yellow-900/20">
             {isNDA ? (
               <Shield className="h-6 w-6 text-yellow-600 dark:text-yellow-400" />
             ) : isGithub ? (
@@ -33,14 +33,14 @@ const MaintenanceDialog = ({ open, onOpenChange, type }: MaintenanceDialogProps)
               <Clock className="h-6 w-6 text-yellow-600 dark:text-yellow-400" />
             )}
           </div>
-          <DialogTitle className="text-xl">
+          <DialogTitle className="text-xl text-center">
             {isNDA 
               ? "Confidential Project" 
               : isGithub 
                 ? "GitHub Repository Coming Soon!" 
                 : "Live Demo Coming Soon!"}
           </DialogTitle>
-          <DialogDescription className="text-center space-y-2">
+          <DialogDescription className="text-center space-y-3">
             {isNDA ? (
               <>
                 <p className="text-gray-600 dark:text-gray-300">
@@ -66,7 +66,7 @@ const MaintenanceDialog = ({ open, onOpenChange, type }: MaintenanceDialogProps)
             )}
           </DialogDescription>
         </DialogHeader>
-        <div className="flex justify-center">
+        <div className="flex justify-center pt-4">
           <Button onClick={() => onOpenChange(false)} className="w-full sm:w-auto">
             Got it!
           </Button>
