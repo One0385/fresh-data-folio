@@ -9,11 +9,23 @@ const Projects = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogType, setDialogType] = useState<"github" | "demo" | "nda">("github");
 
+  const trackProjectInteraction = (action: string, projectTitle: string) => {
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'project_interaction', {
+        event_category: 'engagement',
+        event_label: `${action}: ${projectTitle}`,
+        value: 1
+      });
+    }
+  };
+
   const handleButtonClick = (type: "github" | "demo" | "nda", projectTitle?: string) => {
     if (projectTitle === "IT Budget Management Dashboard") {
       setDialogType("nda");
+      trackProjectInteraction('NDA Dialog', projectTitle);
     } else {
       setDialogType(type);
+      trackProjectInteraction(type === "github" ? 'GitHub Button' : 'Demo Button', projectTitle || 'Unknown Project');
     }
     setDialogOpen(true);
   };

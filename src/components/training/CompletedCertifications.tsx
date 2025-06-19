@@ -5,7 +5,23 @@ import { Button } from '@/components/ui/button';
 import { Course, CategoryColors } from '@/types/training';
 
 const CompletedCertifications = () => {
+  const trackCertificateView = (certificateName: string) => {
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'view_certificate', {
+        event_category: 'engagement',
+        event_label: certificateName,
+        value: 1
+      });
+    }
+  };
+
   const courses: Course[] = [
+    {
+      title: "Microsoft Certified Power BI Data Analyst Associate",
+      provider: "Beyond4 & MyMAHIR",
+      category: "Business Intelligence",
+      url: "https://certificates.mavenanalytics.io/de2b24cf-340e-4187-a63b-b3276ef633bd#acc.HyOWhx8d"
+    },
     {
       title: "Data Manipulation with pandas",
       provider: "DataCamp",
@@ -101,7 +117,7 @@ const CompletedCertifications = () => {
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-        Completed Certifications & Courses
+        Certifications & Courses
       </h2>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {courses.map((course, index) => (
@@ -120,7 +136,10 @@ const CompletedCertifications = () => {
               <Button 
                 size="sm" 
                 className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
-                onClick={() => window.open(course.url, '_blank')}
+                onClick={() => {
+                  trackCertificateView(course.title);
+                  window.open(course.url, '_blank');
+                }}
               >
                 <ExternalLink className="mr-2 h-4 w-4" />
                 View Certificate

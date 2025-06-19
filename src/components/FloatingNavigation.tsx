@@ -9,10 +9,25 @@ const FloatingNavigation = () => {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
 
+  const trackNavigation = (action: string) => {
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'navigation', {
+        event_category: 'engagement',
+        event_label: action,
+        value: 1
+      });
+    }
+  };
+
+  const handleThemeToggle = () => {
+    trackNavigation(`Theme Toggle: ${isDarkMode ? 'Light' : 'Dark'}`);
+    toggleTheme();
+  };
+
   return (
     <div className="fixed top-4 right-4 z-50 flex gap-2">
       {!isHomePage && (
-        <Link to="/">
+        <Link to="/" onClick={() => trackNavigation('Home Button')}>
           <Button
             variant="outline"
             size="icon"
@@ -25,7 +40,7 @@ const FloatingNavigation = () => {
       <Button
         variant="outline"
         size="icon"
-        onClick={toggleTheme}
+        onClick={handleThemeToggle}
         className="rounded-full w-12 h-12 shadow-lg hover:shadow-xl transition-all duration-300 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm border-gray-200 dark:border-gray-700"
       >
         {isDarkMode ? (

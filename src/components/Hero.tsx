@@ -1,5 +1,5 @@
 
-import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye } from 'lucide-react';
+import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
@@ -7,6 +7,16 @@ import ContactModal from './ContactModal';
 const Hero = () => {
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const trackButtonClick = (buttonName: string) => {
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'click', {
+        event_category: 'engagement',
+        event_label: buttonName,
+        value: 1
+      });
+    }
   };
 
   return (
@@ -36,19 +46,44 @@ const Hero = () => {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <ContactModal>
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+                onClick={() => trackButtonClick('Contact')}
+              >
                 <FileText className="mr-2 h-5 w-5" />
                 Get In Touch
               </Button>
             </ContactModal>
             <Link to="/projects">
-              <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300"
+                onClick={() => trackButtonClick('View Projects')}
+              >
                 <Eye className="mr-2 h-5 w-5" />
                 View My Work
               </Button>
             </Link>
+            <Link to="/experience">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300"
+                onClick={() => trackButtonClick('View Experience')}
+              >
+                <Briefcase className="mr-2 h-5 w-5" />
+                Experience
+              </Button>
+            </Link>
             <Link to="/training">
-              <Button variant="outline" size="lg" className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300"
+                onClick={() => trackButtonClick('View Training')}
+              >
                 <GraduationCap className="mr-2 h-5 w-5" />
                 Training
               </Button>
@@ -61,6 +96,7 @@ const Hero = () => {
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              onClick={() => trackButtonClick('GitHub Profile')}
             >
               <Github className="h-6 w-6 text-gray-700 dark:text-gray-300" />
             </a>
@@ -69,6 +105,7 @@ const Hero = () => {
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              onClick={() => trackButtonClick('LinkedIn Profile')}
             >
               <Linkedin className="h-6 w-6 text-blue-600 dark:text-blue-400" />
             </a>
@@ -77,6 +114,7 @@ const Hero = () => {
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              onClick={() => trackButtonClick('Resume')}
             >
               <FileText className="h-6 w-6 text-purple-600 dark:text-purple-400" />
             </a>
