@@ -1,8 +1,6 @@
-
-import { ArrowRight, ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import FloatingNavigation from '@/components/FloatingNavigation';
 import MaintenanceDialog from '@/components/MaintenanceDialog';
@@ -58,10 +56,6 @@ const ProjectsPage = () => {
       <section className="py-20">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <Link to="/" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 mb-6 transition-colors">
-              <ArrowRight className="mr-2 h-4 w-4 rotate-180" />
-              Back to Home
-            </Link>
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
               My <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Projects</span>
             </h1>

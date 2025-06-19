@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import Index from "./pages/Index";
 import ProjectsPage from "./pages/ProjectsPage";
 import TrainingPage from "./pages/TrainingPage";
+import ExperiencePage from "./pages/ExperiencePage";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +23,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/training" element={<TrainingPage />} />
+            <Route path="/experience" element={<ExperiencePage />} />
           </Routes>
         </BrowserRouter>
       </TooltipProvider>
