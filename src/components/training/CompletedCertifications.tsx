@@ -1,5 +1,4 @@
-
-import { Award, ExternalLink } from 'lucide-react';
+import { Award, ExternalLink, Clock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Course, CategoryColors } from '@/types/training';
@@ -96,6 +95,13 @@ const CompletedCertifications = () => {
     }
   ];
 
+  const ongoingCourse = {
+    title: "Microsoft Certified Power BI Data Analyst Associate",
+    provider: "Beyond4 & MyMAHIR",
+    category: "Business Intelligence",
+    description: "Currently brewing some Power BI magic! ☕✨ Stay tuned for the certificate reveal!"
+  };
+
   const categoryColors: CategoryColors = {
     "Python & Data Analysis": "from-blue-500 to-blue-600",
     "Data Analysis": "from-teal-500 to-teal-600",
@@ -119,6 +125,35 @@ const CompletedCertifications = () => {
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
         Certifications & Courses
       </h2>
+      
+      {/* Ongoing Certification Card */}
+      <div className="mb-8">
+        <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Currently In Progress</h3>
+        <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-dashed border-yellow-300 dark:border-yellow-600 shadow-lg dark:bg-gray-800">
+          <CardContent className="p-6">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <Clock className="h-6 w-6 text-white animate-pulse" />
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+              {ongoingCourse.title}
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{ongoingCourse.provider}</p>
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-yellow-400 to-orange-500 text-white mb-3">
+              {ongoingCourse.category}
+            </span>
+            <p className="text-sm text-gray-600 dark:text-gray-400 italic mb-4">
+              {ongoingCourse.description}
+            </p>
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+              <div className="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full w-3/4 animate-pulse"></div>
+            </div>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">~75% Complete</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Completed Certifications */}
+      <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Completed</h3>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {courses.map((course, index) => (
           <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800">

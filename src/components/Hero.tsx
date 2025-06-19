@@ -20,26 +20,26 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900 relative overflow-hidden">
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-200 dark:from-gray-900 dark:to-slate-800 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-10 dark:opacity-20">
-        <div className="absolute top-20 left-20 w-32 h-32 bg-blue-500 rounded-full blur-xl"></div>
-        <div className="absolute bottom-20 right-20 w-48 h-48 bg-teal-500 rounded-full blur-xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-400 rounded-full blur-2xl"></div>
+        <div className="absolute top-20 left-20 w-32 h-32 bg-slate-600 rounded-full blur-xl"></div>
+        <div className="absolute bottom-20 right-20 w-48 h-48 bg-slate-700 rounded-full blur-xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-slate-500 rounded-full blur-2xl"></div>
       </div>
       
       <div className="container mx-auto px-6 text-center relative z-10">
         <div className="animate-fade-in">
-          <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-blue-500 to-teal-500 flex items-center justify-center text-white text-4xl font-bold shadow-lg">
+          <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center text-white text-4xl font-bold shadow-lg">
             LH
           </div>
           
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6">
-            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Lokman Hakim</span>
+            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-700 to-slate-900 dark:from-slate-300 dark:to-slate-100">Lokman Hakim</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Computer Science Graduate specializing in <span className="font-semibold text-blue-600 dark:text-blue-400">Big Data Analytics</span>
+            Computer Science Graduate specializing in <span className="font-semibold text-slate-700 dark:text-slate-300">Big Data Analytics</span>
             <br />
             Passionate about turning data into actionable insights
           </p>
@@ -48,7 +48,7 @@ const Hero = () => {
             <ContactModal>
               <Button 
                 size="lg" 
-                className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+                className="bg-gradient-to-r from-slate-700 to-slate-900 hover:from-slate-800 hover:to-slate-950 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
                 onClick={() => trackButtonClick('Contact')}
               >
                 <FileText className="mr-2 h-5 w-5" />
@@ -59,7 +59,7 @@ const Hero = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300"
+                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 w-48"
                 onClick={() => trackButtonClick('View Projects')}
               >
                 <Eye className="mr-2 h-5 w-5" />
@@ -70,7 +70,7 @@ const Hero = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300"
+                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 w-48"
                 onClick={() => trackButtonClick('View Experience')}
               >
                 <Briefcase className="mr-2 h-5 w-5" />
@@ -81,7 +81,7 @@ const Hero = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300"
+                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 w-48"
                 onClick={() => trackButtonClick('View Training')}
               >
                 <GraduationCap className="mr-2 h-5 w-5" />
