@@ -5,7 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 const About = () => {
   return (
     <section className="py-20 bg-white dark:bg-gray-900 relative overflow-hidden">
-      {/* Asymmetrical Background Elements */}
+      {/* Background Elements */}
       <div className="absolute inset-0 opacity-5 dark:opacity-10">
         <div className="absolute top-20 left-0 w-96 h-64 bg-blue-600 transform -rotate-12 blur-3xl"></div>
         <div className="absolute bottom-10 right-10 w-72 h-72 bg-teal-500 rounded-full blur-2xl"></div>
@@ -41,7 +41,7 @@ const About = () => {
 
           {/* Right Column - Content */}
           <div className="space-y-8">
-            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 transform -rotate-1 hover:rotate-0">
+            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                   <GraduationCap className="h-6 w-6 text-white" />
@@ -53,7 +53,7 @@ const About = () => {
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 transform rotate-1 hover:rotate-0">
+            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-r from-teal-500 to-teal-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                   <Target className="h-6 w-6 text-white" />
@@ -65,7 +65,7 @@ const About = () => {
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 transform -rotate-1 hover:rotate-0">
+            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-purple-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                   <Heart className="h-6 w-6 text-white" />
