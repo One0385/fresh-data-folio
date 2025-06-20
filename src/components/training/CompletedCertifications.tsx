@@ -15,9 +15,9 @@ const CompletedCertifications = () => {
     }
   };
 
-  // Calculate progress for ongoing certification
+  // Calculate progress for ongoing certification - Fixed start date
   const calculateProgress = () => {
-    const startDate = new Date('2024-09-01'); // Assuming training started in September 2024
+    const startDate = new Date('2025-06-14'); // Fixed start date: 14th June 2025
     const endDate = new Date('2025-08-24');
     const currentDate = new Date();
     
@@ -107,7 +107,8 @@ const CompletedCertifications = () => {
     title: "Microsoft Certified Power BI Data Analyst Associate",
     provider: "Beyond4 & MyMAHIR",
     category: "Business Intelligence",
-    description: "Currently brewing some Power BI magic! ☕✨ Stay tuned for the certificate reveal!",
+    description: "Currently brewing some Power BI magic! ☕✨ Diving deep into data modeling, visualization, and analytics. Stay tuned for the certificate reveal – it's going to be legendary! 🚀",
+    startDate: "14th June 2025",
     endDate: "24th Aug 2025"
   };
 
@@ -162,7 +163,7 @@ const CompletedCertifications = () => {
               ></div>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              {progressPercentage}% Complete • Ends on {ongoingCourse.endDate}
+              {progressPercentage}% Complete • Started on {ongoingCourse.startDate} • Ends on {ongoingCourse.endDate}
             </p>
           </CardContent>
         </Card>
@@ -186,13 +187,13 @@ const CompletedCertifications = () => {
               </span>
               <Button 
                 size="sm" 
-                className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                className="w-full bg-gradient-to-r from-teal-600 to-blue-700 hover:from-teal-700 hover:to-blue-800 text-white"
                 onClick={() => {
                   trackCertificateView(course.title);
                   window.open(course.url, '_blank');
                 }}
               >
-                <ExternalLink className="mr-2 h-4 w-4" />
+                <ExternalLink className="mr-2 h-4 w-4 text-white" />
                 View Certificate
               </Button>
             </CardContent>
