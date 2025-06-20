@@ -1,3 +1,4 @@
+
 import { ExternalLink, BarChart3, Zap, Database, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -61,8 +62,14 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
-      <div className="container mx-auto px-6">
+    <section id="projects" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900 relative overflow-hidden">
+      {/* Asymmetrical Background Elements */}
+      <div className="absolute inset-0 opacity-10 dark:opacity-20">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-teal-500 rounded-full blur-2xl transform -rotate-45"></div>
+        <div className="absolute bottom-10 right-20 w-48 h-96 bg-blue-600 transform rotate-12 blur-3xl"></div>
+      </div>
+      
+      <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Projects</span>
@@ -79,7 +86,9 @@ const Projects = () => {
         
         <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {projects.map((project, index) => (
-            <Card key={index} className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20">
+            <Card key={index} className={`group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20 ${
+              index % 2 === 0 ? 'transform lg:-rotate-1' : 'transform lg:rotate-1'
+            } hover:rotate-0`}>
               <div className="relative h-48 overflow-hidden">
                 <img 
                   src={`https://images.unsplash.com/${project.image}?w=400&h=200&fit=crop`} 
@@ -128,10 +137,10 @@ const Projects = () => {
                   </Button>
                   <Button 
                     size="sm" 
-                    className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                    className="flex-1 bg-gradient-to-r from-teal-600 to-blue-700 hover:from-teal-700 hover:to-blue-800 text-white"
                     onClick={() => handleButtonClick("demo", project.title)}
                   >
-                    <ExternalLink className="mr-2 h-4 w-4" />
+                    <ExternalLink className="mr-2 h-4 w-4 text-white" />
                     Demo
                   </Button>
                 </div>
