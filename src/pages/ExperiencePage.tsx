@@ -23,7 +23,7 @@ const ExperiencePage = () => {
           {/* Experience Card */}
           <div className="max-w-4xl mx-auto">
             <Card className="group hover:shadow-2xl transition-all duration-500 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20">
-              <div className="relative h-32 bg-gradient-to-r from-blue-600 to-teal-600">
+              <div className="relative h-40 md:h-32 bg-gradient-to-r from-blue-600 to-teal-600">
                 <div className="absolute inset-0 bg-black bg-opacity-20"></div>
                 <div className="absolute bottom-4 left-6 text-white">
                   <div className="flex items-center gap-2 mb-2">
@@ -33,11 +33,13 @@ const ExperiencePage = () => {
                   <h2 className="text-2xl font-bold">Digital Intern</h2>
                 </div>
                 <div className="absolute top-4 right-6 text-white text-right">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Calendar className="h-4 w-4" />
-                    <span className="text-sm">Sep 2024 – Jan 2025</span>
+                  <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-2 mb-1">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4" />
+                      <span className="text-sm">Sep 2024 – Jan 2025</span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 justify-end">
                     <MapPin className="h-4 w-4" />
                     <span className="text-sm">Kuala Lumpur, Malaysia</span>
                   </div>

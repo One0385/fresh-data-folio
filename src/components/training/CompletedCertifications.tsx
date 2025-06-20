@@ -1,3 +1,4 @@
+
 import { Award, ExternalLink, Clock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -14,13 +15,20 @@ const CompletedCertifications = () => {
     }
   };
 
+  // Calculate progress for ongoing certification
+  const calculateProgress = () => {
+    const startDate = new Date('2024-09-01'); // Assuming training started in September 2024
+    const endDate = new Date('2025-08-24');
+    const currentDate = new Date();
+    
+    const totalDuration = endDate.getTime() - startDate.getTime();
+    const elapsed = currentDate.getTime() - startDate.getTime();
+    
+    const progress = Math.min(Math.max((elapsed / totalDuration) * 100, 0), 100);
+    return Math.round(progress);
+  };
+
   const courses: Course[] = [
-    {
-      title: "Microsoft Certified Power BI Data Analyst Associate",
-      provider: "Beyond4 & MyMAHIR",
-      category: "Business Intelligence",
-      url: "https://certificates.mavenanalytics.io/de2b24cf-340e-4187-a63b-b3276ef633bd#acc.HyOWhx8d"
-    },
     {
       title: "Data Manipulation with pandas",
       provider: "DataCamp",
@@ -99,8 +107,11 @@ const CompletedCertifications = () => {
     title: "Microsoft Certified Power BI Data Analyst Associate",
     provider: "Beyond4 & MyMAHIR",
     category: "Business Intelligence",
-    description: "Currently brewing some Power BI magic! ☕✨ Stay tuned for the certificate reveal!"
+    description: "Currently brewing some Power BI magic! ☕✨ Stay tuned for the certificate reveal!",
+    endDate: "24th Aug 2025"
   };
+
+  const progressPercentage = calculateProgress();
 
   const categoryColors: CategoryColors = {
     "Python & Data Analysis": "from-blue-500 to-blue-600",
@@ -144,10 +155,15 @@ const CompletedCertifications = () => {
             <p className="text-sm text-gray-600 dark:text-gray-400 italic mb-4">
               {ongoingCourse.description}
             </p>
-            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-              <div className="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full w-3/4 animate-pulse"></div>
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-2">
+              <div 
+                className="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full transition-all duration-1000 ease-out"
+                style={{ width: `${progressPercentage}%` }}
+              ></div>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">~75% Complete</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              {progressPercentage}% Complete • Ends on {ongoingCourse.endDate}
+            </p>
           </CardContent>
         </Card>
       </div>
