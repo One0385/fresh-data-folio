@@ -48,7 +48,7 @@ const About = () => {
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Educational Background</h3>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                  Computer Science graduate specializing in Big Data Analytics. My academic journey has equipped me with a strong foundation in data structures, algorithms, and statistical analysis, preparing me for the evolving landscape of data science.
+                  Bachelor of Computer Science (Honours) in Big Data Analytics from Asia Pacific University of Technology & Innovation (APU). My academic journey has equipped me with a strong foundation in data structures, algorithms, and statistical analysis, preparing me for the evolving landscape of data science.
                 </p>
               </CardContent>
             </Card>
