@@ -27,7 +27,7 @@ const About = () => {
             <div className="absolute -top-4 -left-4 w-72 h-72 bg-gradient-to-br from-blue-500/20 to-teal-500/20 rounded-full blur-xl"></div>
             <div className="relative transform hover:scale-105 transition-transform duration-500">
               <img 
-                src="/lovable-uploads/b0048fe1-18bd-426b-932a-b8d6b65c8bdb.png" 
+                src="/lovable-uploads/5b43a4a0-57a0-4013-9c33-797141012194.png" 
                 alt="Lokman Hakim - Journey" 
                 className="w-full h-96 object-cover rounded-2xl shadow-2xl"
               />
