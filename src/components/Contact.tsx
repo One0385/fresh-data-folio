@@ -33,6 +33,18 @@ const Contact = () => {
       name: "LinkedIn",
       url: "https://www.linkedin.com/in/lokman-hakim-muhd/",
       color: "hover:text-blue-600 dark:hover:text-blue-400"
+    },
+    {
+      icon: Music,
+      name: "Spotify",
+      url: "https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db",
+      color: "hover:text-green-500 dark:hover:text-green-400"
+    },
+    {
+      icon: FileText,
+      name: "Resume",
+      url: "https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing",
+      color: "hover:text-purple-600 dark:hover:text-purple-400"
     }
   ];
 
@@ -91,7 +103,7 @@ const Contact = () => {
                 Whether you're looking for a fresh perspective on data analytics or want to discuss potential opportunities, 
                 I'd love to hear from you.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
+              <div className="mb-6">
                 <ContactModal>
                   <Button 
                     size="lg" 
@@ -102,49 +114,10 @@ const Contact = () => {
                     Get In Touch
                   </Button>
                 </ContactModal>
-                <Button 
-                  size="lg" 
-                  className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
-                  onClick={() => {
-                    trackButtonClick('Spotify Profile - Contact');
-                    window.open('https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db', '_blank');
-                  }}
-                >
-                  <Music className="mr-2 h-5 w-5 text-white" />
-                  Spotify
-                </Button>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
-                  size="lg" 
-                  className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
-                  onClick={() => {
-                    trackButtonClick('Resume - Contact');
-                    window.open('https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing', '_blank');
-                  }}
-                >
-                  <FileText className="mr-2 h-5 w-5 text-white" />
-                  Resume
-                </Button>
-                <Button 
-                  size="lg" 
-                  className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 w-48"
-                  onClick={handleNGLClick}
-                >
-                  <span className="relative z-10 flex items-center">
-                    💬 Ask me anything
-                  </span>
-                  {/* Animated light rays on hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="absolute inset-0 bg-gradient-to-r from-yellow-300/20 to-white/20 animate-pulse"></div>
-                    <div className="absolute -inset-1 bg-gradient-to-r from-purple-400/30 to-pink-400/30 blur-sm animate-pulse"></div>
-                    <div className="absolute -inset-2 bg-gradient-to-r from-purple-300/20 to-pink-300/20 blur-md animate-pulse"></div>
-                  </div>
-                </Button>
               </div>
             </div>
 
-            <div className="flex justify-center space-x-6">
+            <div className="flex justify-center space-x-6 mb-6">
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
@@ -153,11 +126,30 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className={`p-4 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-gray-600 dark:text-gray-300 ${social.color}`}
                   aria-label={social.name}
-                  onClick={() => trackButtonClick(`${social.name} - Contact`)}
+                  onClick={() => trackNavigation(`${social.name} - Contact`)}
                 >
                   <social.icon className="h-6 w-6" />
                 </a>
               ))}
+            </div>
+
+            {/* Ask Me Anything button below the social links */}
+            <div className="flex justify-center">
+              <Button 
+                size="lg" 
+                className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 w-48"
+                onClick={handleNGLClick}
+              >
+                <span className="relative z-10 flex items-center">
+                  💬 Ask me anything
+                </span>
+                {/* Animated light rays on hover */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="absolute inset-0 bg-gradient-to-r from-yellow-300/20 to-white/20 animate-pulse"></div>
+                  <div className="absolute -inset-1 bg-gradient-to-r from-purple-400/30 to-pink-400/30 blur-sm animate-pulse"></div>
+                  <div className="absolute -inset-2 bg-gradient-to-r from-purple-300/20 to-pink-300/20 blur-md animate-pulse"></div>
+                </div>
+              </Button>
             </div>
           </div>
         </div>

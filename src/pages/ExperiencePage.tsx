@@ -26,14 +26,13 @@ const ExperiencePage = () => {
               <div className="relative h-40 md:h-32 bg-gradient-to-r from-emerald-600 to-green-600">
                 <div className="absolute inset-0 bg-black bg-opacity-20"></div>
                 
-                {/* Bank Islam Logo */}
-                <div className="absolute top-4 left-6 bg-white rounded-lg p-2 shadow-md">
-                  <div className="w-12 h-8 flex items-center justify-center">
-                    <span className="text-emerald-700 font-bold text-sm">BANK</span>
-                  </div>
-                  <div className="w-12 h-6 flex items-center justify-center">
-                    <span className="text-emerald-700 font-bold text-xs">ISLAM</span>
-                  </div>
+                {/* Bank Islam Logo - positioned in top-right for better visual balance */}
+                <div className="absolute top-4 right-6 bg-white rounded-lg p-3 shadow-md">
+                  <img 
+                    src="/lovable-uploads/e2c13cd8-4a21-4cf5-a26b-4b954ef1ab79.png"
+                    alt="Bank Islam Malaysia Berhad"
+                    className="h-8 w-auto object-contain"
+                  />
                 </div>
                 
                 <div className="absolute bottom-4 left-6 text-white">
@@ -43,16 +42,16 @@ const ExperiencePage = () => {
                   </div>
                   <h2 className="text-2xl font-bold">Digital Intern</h2>
                 </div>
-                <div className="absolute top-4 right-6 text-white text-right">
-                  <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-2 mb-1">
+                <div className="absolute top-4 left-6 text-white text-left">
+                  <div className="flex flex-col gap-1 mb-1">
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4" />
                       <span className="text-sm">Sep 2024 – Jan 2025</span>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-2 justify-end">
-                    <MapPin className="h-4 w-4" />
-                    <span className="text-sm">Kuala Lumpur, Malaysia</span>
+                    <div className="flex items-center gap-2">
+                      <MapPin className="h-4 w-4" />
+                      <span className="text-sm">Kuala Lumpur, Malaysia</span>
+                    </div>
                   </div>
                 </div>
               </div>
