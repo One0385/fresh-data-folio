@@ -16,21 +16,21 @@ const ProfessionalCertifications = () => {
               <Wrench className="h-8 w-8 text-yellow-600 mx-auto mb-3 animate-pulse" />
               <h4 className="font-bold text-yellow-800 dark:text-yellow-300 mb-2">Under Construction 🚧</h4>
               <p className="text-sm text-yellow-700 dark:text-yellow-400">
-                Currently cramming for PL-300... <br />
+                Currently cramming for <span className="font-bold text-red-600 dark:text-red-400">PL-300</span>... <br />
                 Please excuse the brain fog! ☕
               </p>
             </div>
           </div>
           
           <CardContent className="p-6 opacity-50">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-red-500 to-red-600 flex items-center justify-center mb-4">
               <Award className="h-6 w-6 text-white" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-              Microsoft Certified: Power BI Data Analyst Associate (PL-300)
+              <span className="font-bold text-red-600 dark:text-red-400">PL-300:</span> Microsoft Certified Power BI Data Analyst
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Microsoft</p>
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-blue-500 to-blue-600 text-white mb-4">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-red-500 to-red-600 text-white mb-4">
               Business Intelligence
             </span>
             <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
@@ -47,21 +47,21 @@ const ProfessionalCertifications = () => {
               <Wrench className="h-8 w-8 text-yellow-600 mx-auto mb-3 animate-pulse" />
               <h4 className="font-bold text-yellow-800 dark:text-yellow-300 mb-2">Under Construction 🚧</h4>
               <p className="text-sm text-yellow-700 dark:text-yellow-400">
-                Currently studying for CLF-C02... <br />
+                Currently studying for <span className="font-bold text-amber-600 dark:text-amber-400">CLF-C02</span>... <br />
                 Cloud computing here I come! ☁️
               </p>
             </div>
           </div>
           
           <CardContent className="p-6 opacity-50">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-500 to-yellow-600 flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 flex items-center justify-center mb-4">
               <Award className="h-6 w-6 text-white" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-              AWS Certified Cloud Practitioner (CLF-C02)
+              <span className="font-bold text-amber-600 dark:text-amber-400">CLF-C02:</span> AWS Certified Cloud Practitioner
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Amazon Web Services</p>
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-yellow-500 to-yellow-600 text-white mb-4">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-amber-500 to-amber-600 text-white mb-4">
               Cloud Computing
             </span>
             <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">

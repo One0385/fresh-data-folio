@@ -1,3 +1,4 @@
+
 import { Award, ExternalLink, Clock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -14,10 +15,22 @@ const CompletedCertifications = () => {
     }
   };
 
-  // Calculate progress for ongoing certification
-  const calculateProgress = () => {
-    const startDate = new Date('2025-06-14'); // Fixed start date to June 14, 2025
+  // Calculate progress for ongoing certifications
+  const calculatePowerBIProgress = () => {
+    const startDate = new Date('2025-06-14');
     const endDate = new Date('2025-08-24');
+    const currentDate = new Date();
+    
+    const totalDuration = endDate.getTime() - startDate.getTime();
+    const elapsed = currentDate.getTime() - startDate.getTime();
+    
+    const progress = Math.min(Math.max((elapsed / totalDuration) * 100, 0), 100);
+    return Math.round(progress);
+  };
+
+  const calculateAWSProgress = () => {
+    const startDate = new Date('2025-07-03'); // 14 days after June 19
+    const endDate = new Date('2025-12-09'); // 6 months after June 9
     const currentDate = new Date();
     
     const totalDuration = endDate.getTime() - startDate.getTime();
@@ -31,13 +44,13 @@ const CompletedCertifications = () => {
     {
       title: "Data Manipulation with pandas",
       provider: "DataCamp",
-      category: "Python & Data Analysis",
+      category: "Data Analytics",
       url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/1d15b0d5723c8fd2dcec2e2c27e1712c70c14077"
     },
     {
       title: "Exploratory Data Analysis in Python",
       provider: "DataCamp",
-      category: "Data Analysis",
+      category: "Data Analytics",
       url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/0cf7be03d95818cebd1967ef3095ea59eb4d0ff9"
     },
     {
@@ -67,13 +80,13 @@ const CompletedCertifications = () => {
     {
       title: "Joining Data with pandas",
       provider: "DataCamp",
-      category: "Data Analysis",
+      category: "Data Analytics",
       url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/ad19f9e3a6cb1ae930b870d4b2e8dd653a07ba97"
     },
     {
       title: "MySQL Data Analysis",
       provider: "Maven Analytics",
-      category: "Database & SQL",
+      category: "Database",
       url: "https://certificates.mavenanalytics.io/de2b24cf-340e-4187-a63b-b3276ef633bd#acc.HyOWhx8d"
     },
     {
@@ -85,13 +98,13 @@ const CompletedCertifications = () => {
     {
       title: "Data Manipulation in KNIME",
       provider: "DataCamp",
-      category: "Data Tools",
+      category: "Data Science",
       url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/7021d98b6696b9d00abbde50e5a40a85aac1b3fc"
     },
     {
       title: "Introduction to KNIME",
       provider: "DataCamp",
-      category: "Data Tools",
+      category: "Data Science",
       url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/f98afa8e621104cf47ff62df9264a2e06b85af71"
     },
     {
@@ -99,35 +112,60 @@ const CompletedCertifications = () => {
       provider: "Trainocate",
       category: "Business Intelligence",
       url: "https://trainocate.com/certificate/46a0696f-f409-4189-b38c-fad486c88742"
+    },
+    {
+      title: "Sampling in Python",
+      provider: "DataCamp",
+      category: "Statistics",
+      url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/19ba6100dd53ee42cd91cbed9ab64dc6ee6831d7"
+    },
+    {
+      title: "Practical Leadership Skills",
+      provider: "Udemy",
+      category: "Leadership",
+      url: "https://www.udemy.com/certificate/UC-b7471911-4b9e-49f6-a716-3c68e41fbd9d/"
+    },
+    {
+      title: "Master Confident Presentations",
+      provider: "Udemy",
+      category: "Presentation Skills",
+      url: "https://www.udemy.com/certificate/UC-d29685c9-e690-4b58-a035-45c5c8585325/"
     }
   ];
 
-  const ongoingCourse = {
-    title: "Microsoft Certified Power BI Data Analyst Associate",
-    provider: "Beyond4 & MyMAHIR",
-    category: "Business Intelligence",
-    description: "Currently brewing some Power BI magic! ☕✨ Stay tuned for the certificate reveal!",
-    endDate: "24th Aug 2025"
-  };
-
-  const progressPercentage = calculateProgress();
+  const ongoingCourses = [
+    {
+      title: "Microsoft Certified Power BI Data Analyst Associate",
+      provider: "Beyond4 & MyMAHIR",
+      category: "Business Intelligence",
+      description: "Currently brewing some Power BI magic! ☕✨ Stay tuned for the certificate reveal!",
+      endDate: "24th Aug 2025",
+      progress: calculatePowerBIProgress()
+    },
+    {
+      title: "AWS Certified Cloud Practitioner",
+      provider: "Trainocate",
+      category: "Cloud Computing",
+      description: "Diving into the cloud fundamentals! ☁️ Ready to master AWS basics!",
+      endDate: "9th Dec 2025",
+      progress: calculateAWSProgress()
+    }
+  ];
 
   const categoryColors: CategoryColors = {
-    "Python & Data Analysis": "from-blue-500 to-blue-600",
-    "Data Analysis": "from-teal-500 to-teal-600",
+    "Data Analytics": "from-teal-500 to-teal-600",
     "Programming": "from-indigo-500 to-indigo-600",
     "Data Visualization": "from-purple-500 to-purple-600",
     "Statistics": "from-green-500 to-green-600",
-    "Database & SQL": "from-orange-500 to-orange-600",
+    "Database": "from-orange-500 to-orange-600",
     "Business Intelligence": "from-red-500 to-red-600",
-    "Data Tools": "from-pink-500 to-pink-600",
-    "Cloud Computing": "from-yellow-500 to-yellow-600",
-    "Cloud Architecture": "from-cyan-500 to-cyan-600",
+    "Data Science": "from-pink-500 to-pink-600",
+    "Cloud Computing": "from-amber-500 to-amber-600",
     "Data Engineering": "from-emerald-500 to-emerald-600",
     "Machine Learning": "from-violet-500 to-violet-600",
     "Artificial Intelligence": "from-rose-500 to-rose-600",
-    "Data Platform": "from-amber-500 to-amber-600",
-    "Data Architecture": "from-lime-500 to-lime-600"
+    "Leadership": "from-blue-500 to-blue-600",
+    "Presentation Skills": "from-cyan-500 to-cyan-600"
   };
 
   return (
@@ -136,35 +174,39 @@ const CompletedCertifications = () => {
         Certifications & Courses
       </h2>
       
-      {/* Ongoing Certification Card */}
+      {/* Ongoing Certification Cards */}
       <div className="mb-8">
         <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Currently In Progress</h3>
-        <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-dashed border-yellow-300 dark:border-yellow-600 shadow-lg dark:bg-gray-800">
-          <CardContent className="p-6">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <Clock className="h-6 w-6 text-white animate-pulse" />
-            </div>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-              {ongoingCourse.title}
-            </h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{ongoingCourse.provider}</p>
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-yellow-400 to-orange-500 text-white mb-3">
-              {ongoingCourse.category}
-            </span>
-            <p className="text-sm text-gray-600 dark:text-gray-400 italic mb-4">
-              {ongoingCourse.description}
-            </p>
-            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-2">
-              <div 
-                className="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full transition-all duration-1000 ease-out"
-                style={{ width: `${progressPercentage}%` }}
-              ></div>
-            </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              {progressPercentage}% Complete • Ends on {ongoingCourse.endDate}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          {ongoingCourses.map((course, index) => (
+            <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-dashed border-yellow-300 dark:border-yellow-600 shadow-lg dark:bg-gray-800">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <Clock className="h-6 w-6 text-white animate-pulse" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                  {course.title}
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{course.provider}</p>
+                <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[course.category]} text-white mb-3`}>
+                  <span className="font-bold">{course.category}</span>
+                </span>
+                <p className="text-sm text-gray-600 dark:text-gray-400 italic mb-4">
+                  {course.description}
+                </p>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-2">
+                  <div 
+                    className="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full transition-all duration-1000 ease-out"
+                    style={{ width: `${course.progress}%` }}
+                  ></div>
+                </div>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  {course.progress}% Complete • Ends on {course.endDate}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
 
       {/* Completed Certifications */}
@@ -181,7 +223,7 @@ const CompletedCertifications = () => {
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{course.provider}</p>
               <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[course.category]} text-white mb-4`}>
-                {course.category}
+                <span className="font-bold">{course.category}</span>
               </span>
               <Button 
                 size="sm" 

@@ -84,9 +84,6 @@ const About = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-blue-500 to-teal-500 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-xl">
-              LH
-            </div>
             <div className="mt-4 text-center">
               <p className="text-sm text-gray-600 dark:text-gray-400 italic leading-relaxed">
                 "This sky's got nothin' on your eyes... let's ditch this digital canvas and find a real-life view... preferably one where I can actually see those eyes sparkle. Coffee & arts, photography, foodie, conquering the world – your call." ✨

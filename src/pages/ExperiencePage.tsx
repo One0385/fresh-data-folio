@@ -23,8 +23,19 @@ const ExperiencePage = () => {
           {/* Experience Card */}
           <div className="max-w-4xl mx-auto">
             <Card className="group hover:shadow-2xl transition-all duration-500 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20">
-              <div className="relative h-40 md:h-32 bg-gradient-to-r from-blue-600 to-teal-600">
+              <div className="relative h-40 md:h-32 bg-gradient-to-r from-emerald-600 to-green-600">
                 <div className="absolute inset-0 bg-black bg-opacity-20"></div>
+                
+                {/* Bank Islam Logo */}
+                <div className="absolute top-4 left-6 bg-white rounded-lg p-2 shadow-md">
+                  <div className="w-12 h-8 flex items-center justify-center">
+                    <span className="text-emerald-700 font-bold text-sm">BANK</span>
+                  </div>
+                  <div className="w-12 h-6 flex items-center justify-center">
+                    <span className="text-emerald-700 font-bold text-xs">ISLAM</span>
+                  </div>
+                </div>
+                
                 <div className="absolute bottom-4 left-6 text-white">
                   <div className="flex items-center gap-2 mb-2">
                     <Building2 className="h-5 w-5" />
@@ -121,6 +132,21 @@ const ExperiencePage = () => {
                           className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium"
                         >
                           {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Soft Skills */}
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Soft Skills</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {['Cross-functional Collaboration', 'Stakeholder Management', 'Problem Solving', 'Process Improvement', 'Strategic Thinking', 'Executive Communication'].map((skill, index) => (
+                        <span
+                          key={index}
+                          className="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full text-sm font-medium"
+                        >
+                          {skill}
                         </span>
                       ))}
                     </div>
