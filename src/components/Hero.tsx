@@ -123,12 +123,13 @@ const Hero = () => {
             </Link>
           </div>
           
-          <div className="flex justify-center space-x-6 mb-8">
+          {/* Repositioned 4 buttons in a 2x2 grid */}
+          <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
             <a 
               href="https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex justify-center"
               onClick={() => trackButtonClick('Spotify Profile')}
             >
               <Music className="h-6 w-6 text-green-500" />
@@ -137,7 +138,7 @@ const Hero = () => {
               href="https://github.com/One0385" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex justify-center"
               onClick={() => trackButtonClick('GitHub Profile')}
             >
               <Github className="h-6 w-6 text-gray-700 dark:text-gray-300" />
@@ -146,7 +147,7 @@ const Hero = () => {
               href="https://www.linkedin.com/in/lokman-hakim-muhd/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex justify-center"
               onClick={() => trackButtonClick('LinkedIn Profile')}
             >
               <Linkedin className="h-6 w-6 text-blue-600 dark:text-blue-400" />
@@ -155,7 +156,7 @@ const Hero = () => {
               href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
+              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex justify-center"
               onClick={() => trackButtonClick('Resume')}
             >
               <FileText className="h-6 w-6 text-purple-600 dark:text-purple-400" />

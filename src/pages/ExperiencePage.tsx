@@ -23,34 +23,37 @@ const ExperiencePage = () => {
           {/* Experience Card */}
           <div className="max-w-4xl mx-auto">
             <Card className="group hover:shadow-2xl transition-all duration-500 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20">
-              <div className="relative h-40 md:h-32 bg-gradient-to-r from-emerald-600 to-green-600">
+              <div className="relative h-48 md:h-40 bg-gradient-to-r from-emerald-600 to-green-600">
                 <div className="absolute inset-0 bg-black bg-opacity-20"></div>
                 
-                {/* Bank Islam Logo - positioned in top-right for better visual balance */}
-                <div className="absolute top-4 right-6 bg-white rounded-lg p-3 shadow-md">
+                {/* Bank Islam Logo - positioned in top-right */}
+                <div className="absolute top-4 right-4 md:right-6 bg-white rounded-lg p-2 md:p-3 shadow-md">
                   <img 
                     src="/lovable-uploads/e2c13cd8-4a21-4cf5-a26b-4b954ef1ab79.png"
                     alt="Bank Islam Malaysia Berhad"
-                    className="h-8 w-auto object-contain"
+                    className="h-6 md:h-8 w-auto object-contain"
                   />
                 </div>
                 
-                <div className="absolute bottom-4 left-6 text-white">
+                {/* Company and Position Info - positioned in bottom-left */}
+                <div className="absolute bottom-4 left-4 md:left-6 text-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <Building2 className="h-5 w-5" />
-                    <span className="text-sm font-medium">Bank Islam Malaysia Berhad</span>
+                    <Building2 className="h-4 md:h-5 w-4 md:w-5" />
+                    <span className="text-xs md:text-sm font-medium">Bank Islam Malaysia Berhad</span>
                   </div>
-                  <h2 className="text-2xl font-bold">Digital Intern</h2>
+                  <h2 className="text-xl md:text-2xl font-bold">Digital Intern</h2>
                 </div>
-                <div className="absolute top-4 left-6 text-white text-left">
-                  <div className="flex flex-col gap-1 mb-1">
+                
+                {/* Date and Location Info - positioned in top-left, stacked vertically */}
+                <div className="absolute top-4 left-4 md:left-6 text-white">
+                  <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4" />
-                      <span className="text-sm">Sep 2024 – Jan 2025</span>
+                      <Calendar className="h-3 md:h-4 w-3 md:w-4" />
+                      <span className="text-xs md:text-sm">Sep 2024 – Jan 2025</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4" />
-                      <span className="text-sm">Kuala Lumpur, Malaysia</span>
+                      <MapPin className="h-3 md:h-4 w-3 md:w-4" />
+                      <span className="text-xs md:text-sm">Kuala Lumpur, Malaysia</span>
                     </div>
                   </div>
                 </div>

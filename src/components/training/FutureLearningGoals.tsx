@@ -1,7 +1,6 @@
-
 import { Target, Calendar, Wrench, Coffee, BookOpen, Clock, Lightbulb, Rocket } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FutureCertification, CategoryColors, PriorityColors } from '@/types/training';
+import { FutureCertification, CategoryColors } from '@/types/training';
 
 const FutureLearningGoals = () => {
   const futureCertifications: FutureCertification[] = [
@@ -116,12 +115,6 @@ const FutureLearningGoals = () => {
     "Soft Skill": "from-blue-500 to-blue-600"
   };
 
-  const priorityColors: PriorityColors = {
-    "High": "from-red-500 to-red-600",
-    "Medium": "from-yellow-500 to-yellow-600",
-    "Low": "from-green-500 to-green-600"
-  };
-
   const getStatusInfo = (cert: FutureCertification, index: number) => {
     const statuses = [
       { icon: BookOpen, text: "Study materials ready!", subtitle: "Time to hit the books! 📚" },
@@ -156,20 +149,6 @@ const FutureLearningGoals = () => {
               and cloud technologies. These certifications are strategically planned to enhance my capabilities 
               in cloud architecture, data engineering, machine learning, and advanced analytics platforms.
             </p>
-            <div className="flex flex-wrap gap-4 mb-4">
-              <div className="flex items-center">
-                <div className="w-4 h-4 rounded-full bg-gradient-to-r from-red-500 to-red-600 mr-2"></div>
-                <span className="text-sm font-medium">High Priority</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 rounded-full bg-gradient-to-r from-yellow-500 to-yellow-600 mr-2"></div>
-                <span className="text-sm font-medium">Medium Priority</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 rounded-full bg-gradient-to-r from-green-500 to-green-600 mr-2"></div>
-                <span className="text-sm font-medium">Long-term Goal</span>
-              </div>
-            </div>
           </CardContent>
         </Card>
       </div>
@@ -196,9 +175,6 @@ const FutureLearningGoals = () => {
                 <div className="flex items-center justify-between mb-4">
                   <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${categoryColors[cert.category]} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
                     <Target className="h-6 w-6 text-white" />
-                  </div>
-                  <div className={`px-2 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${priorityColors[cert.priority]} text-white`}>
-                    {cert.priority}
                   </div>
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
