@@ -1,5 +1,4 @@
-
-import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Spotify } from 'lucide-react';
+import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
@@ -131,7 +130,7 @@ const Hero = () => {
               className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110"
               onClick={() => trackButtonClick('Spotify Profile')}
             >
-              <Spotify className="h-6 w-6 text-green-500" />
+              <Music className="h-6 w-6 text-green-500" />
             </a>
             <a 
               href="https://github.com/One0385" 
