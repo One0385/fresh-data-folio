@@ -26,13 +26,13 @@ const FutureLearningGoals = () => {
     {
       title: "AWS Certified Solutions Architect Associate",
       provider: "Amazon Web Services",
-      category: "Cloud Architecture",
+      category: "Cloud Computing",
       priority: "Medium"
     },
     {
       title: "AWS Certified Solutions Architect Professional",
       provider: "Amazon Web Services",
-      category: "Cloud Architecture",
+      category: "Cloud Computing",
       priority: "Medium"
     },
     {
@@ -50,25 +50,25 @@ const FutureLearningGoals = () => {
     {
       title: "Tableau Desktop Specialist",
       provider: "Tableau",
-      category: "Data Visualization",
+      category: "Data Analytics",
       priority: "Medium"
     },
     {
       title: "Certified Tableau Data Analyst",
       provider: "Tableau",
-      category: "Data Analysis",
+      category: "Data Analytics",
       priority: "Medium"
     },
     {
       title: "SnowPro Core Certification",
       provider: "Snowflake",
-      category: "Data Platform",
+      category: "Database",
       priority: "Low"
     },
     {
       title: "SnowPro Advanced Architect",
       provider: "Snowflake",
-      category: "Data Architecture",
+      category: "Database",
       priority: "Low"
     },
     {
@@ -80,13 +80,13 @@ const FutureLearningGoals = () => {
     {
       title: "SnowPro Advanced Data Analyst",
       provider: "Snowflake",
-      category: "Data Analysis",
+      category: "Data Analytics",
       priority: "Low"
     },
     {
       title: "Databricks Data Analyst",
       provider: "Databricks",
-      category: "Data Analysis",
+      category: "Data Analytics",
       priority: "Low"
     },
     {
@@ -104,21 +104,16 @@ const FutureLearningGoals = () => {
   ];
 
   const categoryColors: CategoryColors = {
-    "Python & Data Analysis": "from-blue-500 to-blue-600",
-    "Data Analysis": "from-teal-500 to-teal-600",
     "Programming": "from-indigo-500 to-indigo-600",
-    "Data Visualization": "from-purple-500 to-purple-600",
-    "Statistics": "from-green-500 to-green-600",
-    "Database & SQL": "from-orange-500 to-orange-600",
     "Business Intelligence": "from-red-500 to-red-600",
-    "Data Tools": "from-pink-500 to-pink-600",
-    "Cloud Computing": "from-yellow-500 to-yellow-600",
-    "Cloud Architecture": "from-cyan-500 to-cyan-600",
+    "Data Analytics": "from-teal-500 to-teal-600",
     "Data Engineering": "from-emerald-500 to-emerald-600",
-    "Machine Learning": "from-violet-500 to-violet-600",
+    "Data Science": "from-pink-500 to-pink-600",
+    "Cloud Computing": "from-amber-500 to-amber-600",
+    "Database": "from-orange-500 to-orange-600",
     "Artificial Intelligence": "from-rose-500 to-rose-600",
-    "Data Platform": "from-amber-500 to-amber-600",
-    "Data Architecture": "from-lime-500 to-lime-600"
+    "Machine Learning": "from-violet-500 to-violet-600",
+    "Soft Skill": "from-blue-500 to-blue-600"
   };
 
   const priorityColors: PriorityColors = {
@@ -206,7 +201,7 @@ const FutureLearningGoals = () => {
                     {cert.priority}
                   </div>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
                   {cert.title}
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{cert.provider}</p>

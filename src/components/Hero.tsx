@@ -1,3 +1,4 @@
+
 import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -39,24 +40,6 @@ const Hero = () => {
       
       <div className="container mx-auto px-6 text-center relative z-10">
         <div className="animate-fade-in">
-          {/* Ask Me Anything Button */}
-          <div className="mb-8">
-            <Button 
-              onClick={handleNGLClick}
-              className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105"
-            >
-              <span className="relative z-10 flex items-center">
-                💬 Ask me anything
-              </span>
-              {/* Animated light rays on hover */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-300/20 to-white/20 animate-pulse"></div>
-                <div className="absolute -inset-1 bg-gradient-to-r from-purple-400/30 to-pink-400/30 blur-sm animate-pulse"></div>
-                <div className="absolute -inset-2 bg-gradient-to-r from-purple-300/20 to-pink-300/20 blur-md animate-pulse"></div>
-              </div>
-            </Button>
-          </div>
-          
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6">
             Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Lokman Hakim</span>
           </h1>
@@ -74,6 +57,24 @@ const Hero = () => {
               alt="Lokman Hakim" 
               className="w-48 h-48 mx-auto rounded-full object-cover shadow-xl border-4 border-white dark:border-gray-700"
             />
+          </div>
+
+          {/* Ask Me Anything Button - repositioned below picture */}
+          <div className="mb-8">
+            <Button 
+              onClick={handleNGLClick}
+              className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105"
+            >
+              <span className="relative z-10 flex items-center">
+                💬 Ask me anything
+              </span>
+              {/* Animated light rays on hover */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute inset-0 bg-gradient-to-r from-yellow-300/20 to-white/20 animate-pulse"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-purple-400/30 to-pink-400/30 blur-sm animate-pulse"></div>
+                <div className="absolute -inset-2 bg-gradient-to-r from-purple-300/20 to-pink-300/20 blur-md animate-pulse"></div>
+              </div>
+            </Button>
           </div>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">

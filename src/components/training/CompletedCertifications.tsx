@@ -62,7 +62,7 @@ const CompletedCertifications = () => {
     {
       title: "Introduction to Data Visualization with Seaborn",
       provider: "DataCamp",
-      category: "Data Visualization",
+      category: "Data Analytics",
       url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/0ed43c4f196d11019c2177c8cfe2d907201184c2"
     },
     {
@@ -74,7 +74,7 @@ const CompletedCertifications = () => {
     {
       title: "Introduction to Statistics in Python",
       provider: "DataCamp",
-      category: "Statistics",
+      category: "Data Analytics",
       url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/a62f27cf45ac1992a41a83103e784ccc8e8134a2"
     },
     {
@@ -116,19 +116,19 @@ const CompletedCertifications = () => {
     {
       title: "Sampling in Python",
       provider: "DataCamp",
-      category: "Statistics",
+      category: "Data Analytics",
       url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/19ba6100dd53ee42cd91cbed9ab64dc6ee6831d7"
     },
     {
       title: "Practical Leadership Skills",
       provider: "Udemy",
-      category: "Leadership",
+      category: "Soft Skill",
       url: "https://www.udemy.com/certificate/UC-b7471911-4b9e-49f6-a716-3c68e41fbd9d/"
     },
     {
       title: "Master Confident Presentations",
       provider: "Udemy",
-      category: "Presentation Skills",
+      category: "Soft Skill",
       url: "https://www.udemy.com/certificate/UC-d29685c9-e690-4b58-a035-45c5c8585325/"
     }
   ];
@@ -153,19 +153,16 @@ const CompletedCertifications = () => {
   ];
 
   const categoryColors: CategoryColors = {
-    "Data Analytics": "from-teal-500 to-teal-600",
     "Programming": "from-indigo-500 to-indigo-600",
-    "Data Visualization": "from-purple-500 to-purple-600",
-    "Statistics": "from-green-500 to-green-600",
-    "Database": "from-orange-500 to-orange-600",
     "Business Intelligence": "from-red-500 to-red-600",
+    "Data Analytics": "from-teal-500 to-teal-600",
+    "Data Engineering": "from-emerald-500 to-emerald-600",
     "Data Science": "from-pink-500 to-pink-600",
     "Cloud Computing": "from-amber-500 to-amber-600",
-    "Data Engineering": "from-emerald-500 to-emerald-600",
-    "Machine Learning": "from-violet-500 to-violet-600",
+    "Database": "from-orange-500 to-orange-600",
     "Artificial Intelligence": "from-rose-500 to-rose-600",
-    "Leadership": "from-blue-500 to-blue-600",
-    "Presentation Skills": "from-cyan-500 to-cyan-600"
+    "Machine Learning": "from-violet-500 to-violet-600",
+    "Soft Skill": "from-blue-500 to-blue-600"
   };
 
   return (

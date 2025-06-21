@@ -1,5 +1,5 @@
 
-import { Mail, MapPin, Github, Linkedin } from 'lucide-react';
+import { Mail, MapPin, Github, Linkedin, Music, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import ContactModal from './ContactModal';
@@ -36,6 +36,21 @@ const Contact = () => {
     }
   ];
 
+  const trackButtonClick = (buttonName: string) => {
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'click', {
+        event_category: 'engagement',
+        event_label: buttonName,
+        value: 1
+      });
+    }
+  };
+
+  const handleNGLClick = () => {
+    trackButtonClick('Ask Me Anything - Contact');
+    window.open('https://ngl.link/loki20608', '_blank');
+  };
+
   return (
     <section className="py-20 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
       <div className="container mx-auto px-6">
@@ -56,7 +71,7 @@ const Contact = () => {
                   <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${info.color} flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300`}>
                     <info.icon className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{info.title}</h3>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">{info.title}</h3>
                   {info.link ? (
                     <a href={info.link} className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
                       {info.value}
@@ -76,15 +91,57 @@ const Contact = () => {
                 Whether you're looking for a fresh perspective on data analytics or want to discuss potential opportunities, 
                 I'd love to hear from you.
               </p>
-              <ContactModal>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
+                <ContactModal>
+                  <Button 
+                    size="lg" 
+                    className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
+                    onClick={() => trackButtonClick('Send Message')}
+                  >
+                    <Mail className="mr-2 h-5 w-5" />
+                    Get In Touch
+                  </Button>
+                </ContactModal>
                 <Button 
                   size="lg" 
-                  className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
+                  onClick={() => {
+                    trackButtonClick('Spotify Profile - Contact');
+                    window.open('https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db', '_blank');
+                  }}
                 >
-                  <Mail className="mr-2 h-5 w-5" />
-                  Send Message
+                  <Music className="mr-2 h-5 w-5 text-white" />
+                  Spotify
                 </Button>
-              </ContactModal>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Button 
+                  size="lg" 
+                  className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
+                  onClick={() => {
+                    trackButtonClick('Resume - Contact');
+                    window.open('https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing', '_blank');
+                  }}
+                >
+                  <FileText className="mr-2 h-5 w-5 text-white" />
+                  Resume
+                </Button>
+                <Button 
+                  size="lg" 
+                  className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 w-48"
+                  onClick={handleNGLClick}
+                >
+                  <span className="relative z-10 flex items-center">
+                    💬 Ask me anything
+                  </span>
+                  {/* Animated light rays on hover */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    <div className="absolute inset-0 bg-gradient-to-r from-yellow-300/20 to-white/20 animate-pulse"></div>
+                    <div className="absolute -inset-1 bg-gradient-to-r from-purple-400/30 to-pink-400/30 blur-sm animate-pulse"></div>
+                    <div className="absolute -inset-2 bg-gradient-to-r from-purple-300/20 to-pink-300/20 blur-md animate-pulse"></div>
+                  </div>
+                </Button>
+              </div>
             </div>
 
             <div className="flex justify-center space-x-6">
@@ -96,6 +153,7 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className={`p-4 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-gray-600 dark:text-gray-300 ${social.color}`}
                   aria-label={social.name}
+                  onClick={() => trackButtonClick(`${social.name} - Contact`)}
                 >
                   <social.icon className="h-6 w-6" />
                 </a>
