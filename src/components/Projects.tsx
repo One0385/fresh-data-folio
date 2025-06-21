@@ -1,3 +1,4 @@
+
 import { ExternalLink, BarChart3, Zap, Database, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -128,10 +129,10 @@ const Projects = () => {
                   </Button>
                   <Button 
                     size="sm" 
-                    className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                    className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white"
                     onClick={() => handleButtonClick("demo", project.title)}
                   >
-                    <ExternalLink className="mr-2 h-4 w-4" />
+                    <ExternalLink className="mr-2 h-4 w-4 text-white" />
                     Demo
                   </Button>
                 </div>

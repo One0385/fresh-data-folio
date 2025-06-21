@@ -5,27 +5,27 @@ import { Card, CardContent } from '@/components/ui/card';
 const Skills = () => {
   const skillCategories = [
     {
+      icon: Code,
+      title: "Programming Languages",
+      skills: ["Python", "R", "C", "C++", "C#", "Java", "JavaScript"],
+      color: "from-indigo-500 to-indigo-600"
+    },
+    {
       icon: Database,
-      title: "Data Management & Processing",
-      skills: ["SQL", "MySQL", "PostgreSQL", "MongoDB", "Data Preprocessing", "Web Scraping"],
+      title: "Data Management & Databases",
+      skills: ["SQL", "MySQL", "PostgreSQL", "MongoDB"],
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: BarChart3,
-      title: "Data Analytics & ML",
-      skills: ["Python", "R", "Pandas", "NumPy", "Scikit-learn", "TensorFlow", "Statistical Analysis"],
+      title: "Analytics & BI Tools",
+      skills: ["Microsoft Power BI", "Microsoft Excel", "VBA Excel", "RapidMiner", "KNIME", "Google Analytics"],
       color: "from-teal-500 to-teal-600"
     },
     {
-      icon: Code,
-      title: "Programming for Data Science",
-      skills: ["Python", "R", "SQL"],
-      color: "from-indigo-500 to-indigo-600"
-    },
-    {
       icon: Cloud,
-      title: "Data Tools & Platforms",
-      skills: ["Microsoft Excel", "Power BI", "VBA Excel", "AWS", "Azure", "GCP", "Selenium", "VADER"],
+      title: "Cloud & Development Tools",
+      skills: ["AWS", "Microsoft Azure", "GCP", "Git & GitHub", "Hugging Face", "Office 365", "Google Suite"],
       color: "from-purple-500 to-purple-600"
     }
   ];
@@ -49,7 +49,7 @@ const Skills = () => {
                 <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${category.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <category.icon className="h-8 w-8 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{category.title}</h3>
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">{category.title}</h3>
                 <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill, skillIndex) => (
                     <span

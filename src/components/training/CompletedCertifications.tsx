@@ -1,4 +1,3 @@
-
 import { Award, ExternalLink, Clock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -17,7 +16,7 @@ const CompletedCertifications = () => {
 
   // Calculate progress for ongoing certification
   const calculateProgress = () => {
-    const startDate = new Date('2024-09-01'); // Assuming training started in September 2024
+    const startDate = new Date('2025-06-14'); // Fixed start date to June 14, 2025
     const endDate = new Date('2025-08-24');
     const currentDate = new Date();
     
@@ -145,7 +144,7 @@ const CompletedCertifications = () => {
             <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
               <Clock className="h-6 w-6 text-white animate-pulse" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
               {ongoingCourse.title}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{ongoingCourse.provider}</p>
@@ -177,7 +176,7 @@ const CompletedCertifications = () => {
               <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${categoryColors[course.category]} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
                 <Award className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
                 {course.title}
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{course.provider}</p>
@@ -186,13 +185,13 @@ const CompletedCertifications = () => {
               </span>
               <Button 
                 size="sm" 
-                className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+                className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white"
                 onClick={() => {
                   trackCertificateView(course.title);
                   window.open(course.url, '_blank');
                 }}
               >
-                <ExternalLink className="mr-2 h-4 w-4" />
+                <ExternalLink className="mr-2 h-4 w-4 text-white" />
                 View Certificate
               </Button>
             </CardContent>

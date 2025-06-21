@@ -26,7 +26,7 @@ const ProfessionalCertifications = () => {
             <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center mb-4">
               <Award className="h-6 w-6 text-white" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
               Microsoft Certified: Power BI Data Analyst Associate (PL-300)
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Microsoft</p>
@@ -57,7 +57,7 @@ const ProfessionalCertifications = () => {
             <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-500 to-yellow-600 flex items-center justify-center mb-4">
               <Award className="h-6 w-6 text-white" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
               AWS Certified Cloud Practitioner (CLF-C02)
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Amazon Web Services</p>

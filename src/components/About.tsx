@@ -79,13 +79,18 @@ const About = () => {
           <div className="relative">
             <div className="w-full h-96 rounded-2xl overflow-hidden shadow-2xl">
               <img 
-                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=400&fit=crop" 
-                alt="Data analytics and programming workspace"
+                src="/lovable-uploads/2bb64bc4-92a9-4ee7-905b-f644500ce7d7.png" 
+                alt="Sky view representing endless possibilities"
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-blue-500 to-teal-500 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-xl">
               LH
+            </div>
+            <div className="mt-4 text-center">
+              <p className="text-sm text-gray-600 dark:text-gray-400 italic leading-relaxed">
+                "This sky's got nothin' on your eyes... let's ditch this digital canvas and find a real-life view... preferably one where I can actually see those eyes sparkle. Coffee & arts, photography, foodie, conquering the world – your call." ✨
+              </p>
             </div>
           </div>
         </div>
@@ -100,7 +105,7 @@ const About = () => {
                     <milestone.icon className="h-8 w-8 text-white" />
                   </div>
                   <div className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">{milestone.date}</div>
-                  <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{milestone.title}</h4>
+                  <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">{milestone.title}</h4>
                   <div className="text-blue-600 dark:text-blue-400 font-medium mb-4">{milestone.subtitle}</div>
                   <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{milestone.description}</p>
                 </CardContent>
