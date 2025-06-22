@@ -32,7 +32,7 @@ const ProjectsPage = () => {
     {
       title: "E-commerce Gaming Mouse Sentiment Analysis",
       description: "Scraped and analyzed 1,000 gaming mouse reviews from Amazon using web scraping techniques, creating balanced dataset (35% negative, 30% neutral, 35% positive ratings). Implemented comparative sentiment analysis using VADER lexicon-based approach and DistilBERT transformer model, achieving 85% accuracy in sentiment classification. Identified key product features driving customer satisfaction and gained actionable insights for product improvement and marketing strategies.",
-      tech: ["Python", "Transformer", "Selenium", "VADER", "DistilBERT"],
+      tech: ["Python", "Transformer", "Selenium", "VADER", "DistilBERT", "NLP", "NLTK"],
       image: "photo-1460925895917-afdab827c52f",
       demoUrl: "", // Leave empty if no demo available
       status: "Completed",

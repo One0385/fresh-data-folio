@@ -1,3 +1,4 @@
+
 import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -122,8 +123,8 @@ const Hero = () => {
             </Link>
           </div>
           
-          {/* Repositioned 4 buttons in a 2x2 grid - now circular */}
-          <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
+          {/* 4 circular buttons in a single line (1x4 grid) */}
+          <div className="flex justify-center gap-4 mb-8">
             <button 
               onClick={handleSpotifyClick}
               className="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
