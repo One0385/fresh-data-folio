@@ -1,4 +1,3 @@
-
 import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -123,22 +122,19 @@ const Hero = () => {
             </Link>
           </div>
           
-          {/* Repositioned 4 buttons in a 2x2 grid */}
+          {/* Repositioned 4 buttons in a 2x2 grid - now circular */}
           <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
-            <a 
-              href="https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex justify-center"
-              onClick={() => trackButtonClick('Spotify Profile')}
+            <button 
+              onClick={handleSpotifyClick}
+              className="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
             >
-              <Music className="h-6 w-6 text-green-500" />
-            </a>
+              <Music className="h-6 w-6 text-white" />
+            </button>
             <a 
               href="https://github.com/One0385" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex justify-center"
+              className="w-16 h-16 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
               onClick={() => trackButtonClick('GitHub Profile')}
             >
               <Github className="h-6 w-6 text-gray-700 dark:text-gray-300" />
@@ -147,19 +143,19 @@ const Hero = () => {
               href="https://www.linkedin.com/in/lokman-hakim-muhd/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex justify-center"
+              className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
               onClick={() => trackButtonClick('LinkedIn Profile')}
             >
-              <Linkedin className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+              <Linkedin className="h-6 w-6 text-white" />
             </a>
             <a 
               href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex justify-center"
+              className="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
               onClick={() => trackButtonClick('Resume')}
             >
-              <FileText className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+              <FileText className="h-6 w-6 text-white" />
             </a>
           </div>
           

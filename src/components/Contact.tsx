@@ -24,33 +24,6 @@ const Contact = () => {
     }
   ];
 
-  const socialLinks = [
-    {
-      icon: Github,
-      name: "GitHub",
-      url: "https://github.com/One0385",
-      color: "hover:text-gray-900 dark:hover:text-gray-100"
-    },
-    {
-      icon: Linkedin,
-      name: "LinkedIn",
-      url: "https://www.linkedin.com/in/lokman-hakim-muhd/",
-      color: "hover:text-blue-600 dark:hover:text-blue-400"
-    },
-    {
-      icon: Music,
-      name: "Spotify",
-      url: "https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db",
-      color: "hover:text-green-500 dark:hover:text-green-400"
-    },
-    {
-      icon: FileText,
-      name: "Resume",
-      url: "https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing",
-      color: "hover:text-purple-600 dark:hover:text-purple-400"
-    }
-  ];
-
   const trackButtonClick = (buttonName: string) => {
     if (typeof gtag !== 'undefined') {
       gtag('event', 'click', {
@@ -118,58 +91,51 @@ const Contact = () => {
                   </Button>
                 </ContactModal>
               </div>
+            </div>
 
-              {/* Social Links with Spotify, Resume, and Ask Me Anything */}
-              <div className="flex justify-center space-x-4 mb-6">
+            {/* Social buttons outside Ready to Get Started section */}
+            <div className="flex flex-col items-center space-y-6">
+              {/* 4 circular social buttons in 2x2 grid */}
+              <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto">
+                <button 
+                  onClick={() => {
+                    trackButtonClick('Spotify - Contact');
+                    window.open('https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db', '_blank');
+                  }}
+                  className="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
+                >
+                  <Music className="h-6 w-6 text-white" />
+                </button>
                 <a
                   href="https://github.com/One0385"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
-                  aria-label="GitHub"
+                  className="w-16 h-16 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
                   onClick={() => trackOutboundLink('https://github.com/One0385', 'GitHub - Contact')}
                 >
-                  <Github className="h-6 w-6" />
+                  <Github className="h-6 w-6 text-gray-700 dark:text-gray-300" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/lokman-hakim-muhd/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-                  aria-label="LinkedIn"
+                  className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
                   onClick={() => trackOutboundLink('https://www.linkedin.com/in/lokman-hakim-muhd/', 'LinkedIn - Contact')}
                 >
-                  <Linkedin className="h-6 w-6" />
+                  <Linkedin className="h-6 w-6 text-white" />
                 </a>
-                <Button 
-                  size="lg" 
-                  className="group relative overflow-hidden bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 w-48"
-                  onClick={() => {
-                    trackButtonClick('Spotify - Contact');
-                    window.open('https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db', '_blank');
-                  }}
+                <a 
+                  href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
+                  onClick={() => trackOutboundLink('https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing', 'Resume - Contact')}
                 >
-                  <span className="relative z-10 flex items-center">
-                    <Music className="mr-2 h-5 w-5" />
-                    Spotify
-                  </span>
-                </Button>
-                <Button 
-                  size="lg" 
-                  className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 w-48"
-                  onClick={() => {
-                    trackButtonClick('Resume - Contact');
-                    window.open('https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing', '_blank');
-                  }}
-                >
-                  <span className="relative z-10 flex items-center">
-                    <FileText className="mr-2 h-5 w-5" />
-                    Resume
-                  </span>
-                </Button>
+                  <FileText className="h-6 w-6 text-white" />
+                </a>
               </div>
 
-              {/* Ask Me Anything button below the social links */}
+              {/* Ask Me Anything button below the 4 social buttons */}
               <div className="flex justify-center">
                 <Button 
                   size="lg" 
@@ -187,22 +153,6 @@ const Contact = () => {
                   </div>
                 </Button>
               </div>
-            </div>
-
-            <div className="flex justify-center space-x-6 mb-6">
-              {socialLinks.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-4 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-gray-600 dark:text-gray-300 ${social.color}`}
-                  aria-label={social.name}
-                  onClick={() => trackOutboundLink(social.url, `${social.name} - Contact`)}
-                >
-                  <social.icon className="h-6 w-6" />
-                </a>
-              ))}
             </div>
           </div>
         </div>
