@@ -1,0 +1,90 @@
+
+import { Quote, Star } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+
+const Testimonials = () => {
+  const testimonials = [
+    {
+      name: "Dr. Sarah Chen",
+      role: "Professor of Computer Science",
+      organization: "University of Technology",
+      content: "Lokman demonstrated exceptional analytical skills in his final year project on cross-cultural speech emotion recognition. His ability to identify and address cultural bias in AI systems shows remarkable insight into responsible AI development.",
+      rating: 5,
+      image: "photo-1494790108755-2616b612b786"
+    },
+    {
+      name: "Ahmad Rahman",
+      role: "Senior Data Analyst",
+      organization: "Tech Solutions Inc.",
+      content: "Working with Lokman on the IT budget dashboard project was impressive. He reduced our report generation time by 94% and delivered insights that directly impacted our executive decision-making process.",
+      rating: 5,
+      image: "photo-1472099645785-5658abf4ff4e"
+    },
+    {
+      name: "Maria Rodriguez",
+      role: "Project Supervisor",
+      organization: "Analytics Department",
+      content: "Lokman's approach to sentiment analysis using both traditional and transformer models showed his deep understanding of NLP techniques. His comparative analysis provided valuable insights for our product strategy.",
+      rating: 5,
+      image: "photo-1438761681033-6461ffad8d80"
+    }
+  ];
+
+  return (
+    <section className="py-20 bg-white dark:bg-gray-900">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            What Others <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Say</span>
+          </h2>
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Testimonials from professors, colleagues, and project supervisors
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          {testimonials.map((testimonial, index) => (
+            <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 dark:shadow-gray-900/20 relative overflow-hidden">
+              <div className="absolute top-4 right-4 opacity-20">
+                <Quote className="h-8 w-8 text-blue-600" />
+              </div>
+              
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+                  ))}
+                </div>
+                
+                <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed italic">
+                  "{testimonial.content}"
+                </p>
+                
+                <div className="flex items-center">
+                  <img 
+                    src={`https://images.unsplash.com/${testimonial.image}?w=60&h=60&fit=crop&crop=face`}
+                    alt={testimonial.name}
+                    className="w-12 h-12 rounded-full object-cover mr-4"
+                  />
+                  <div>
+                    <h4 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                      {testimonial.name}
+                    </h4>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      {testimonial.role}
+                    </p>
+                    <p className="text-sm text-blue-600 dark:text-blue-400">
+                      {testimonial.organization}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Testimonials;

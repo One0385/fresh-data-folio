@@ -1,5 +1,5 @@
 
-import { Mail, MapPin, Github, Linkedin, Music, FileText } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import ContactModal from './ContactModal';
@@ -32,11 +32,6 @@ const Contact = () => {
         value: 1
       });
     }
-  };
-
-  const handleNGLClick = () => {
-    trackButtonClick('Ask Me Anything - Contact');
-    window.open('https://ngl.link/loki20608', '_blank');
   };
 
   return (
@@ -73,86 +68,22 @@ const Contact = () => {
           </div>
 
           <div className="text-center">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 mb-8">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Ready to Get Started?</h3>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
                 Whether you're looking for a fresh perspective on data analytics or want to discuss potential opportunities, 
                 I'd love to hear from you.
               </p>
-              <div className="mb-6">
-                <ContactModal>
-                  <Button 
-                    size="lg" 
-                    className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
-                    onClick={() => trackButtonClick('Send Message')}
-                  >
-                    <Mail className="mr-2 h-5 w-5" />
-                    Get In Touch
-                  </Button>
-                </ContactModal>
-              </div>
-            </div>
-
-            {/* Social buttons outside Ready to Get Started section */}
-            <div className="flex flex-col items-center space-y-6">
-              {/* 4 circular social buttons in 2x2 grid */}
-              <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto">
-                <button 
-                  onClick={() => {
-                    trackButtonClick('Spotify - Contact');
-                    window.open('https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db', '_blank');
-                  }}
-                  className="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
-                >
-                  <Music className="h-6 w-6 text-white" />
-                </button>
-                <a
-                  href="https://github.com/One0385"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-16 h-16 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
-                  onClick={() => trackOutboundLink('https://github.com/One0385', 'GitHub - Contact')}
-                >
-                  <Github className="h-6 w-6 text-gray-700 dark:text-gray-300" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/lokman-hakim-muhd/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
-                  onClick={() => trackOutboundLink('https://www.linkedin.com/in/lokman-hakim-muhd/', 'LinkedIn - Contact')}
-                >
-                  <Linkedin className="h-6 w-6 text-white" />
-                </a>
-                <a 
-                  href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
-                  onClick={() => trackOutboundLink('https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing', 'Resume - Contact')}
-                >
-                  <FileText className="h-6 w-6 text-white" />
-                </a>
-              </div>
-
-              {/* Ask Me Anything button below the 4 social buttons */}
-              <div className="flex justify-center">
+              <ContactModal>
                 <Button 
                   size="lg" 
-                  className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 w-48"
-                  onClick={handleNGLClick}
+                  className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
+                  onClick={() => trackButtonClick('Send Message')}
                 >
-                  <span className="relative z-10 flex items-center">
-                    💬 Ask me anything
-                  </span>
-                  {/* Animated light rays on hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="absolute inset-0 bg-gradient-to-r from-yellow-300/20 to-white/20 animate-pulse"></div>
-                    <div className="absolute -inset-1 bg-gradient-to-r from-purple-400/30 to-pink-400/30 blur-sm animate-pulse"></div>
-                    <div className="absolute -inset-2 bg-gradient-to-r from-purple-300/20 to-pink-300/20 blur-md animate-pulse"></div>
-                  </div>
+                  <Mail className="mr-2 h-5 w-5" />
+                  Get In Touch
                 </Button>
-              </div>
+              </ContactModal>
             </div>
           </div>
         </div>
