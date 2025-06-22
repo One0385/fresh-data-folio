@@ -1,5 +1,5 @@
 
-import { Calendar, ArrowRight, BookOpen, TrendingUp } from 'lucide-react';
+import { Calendar, ArrowRight, BookOpen, TrendingUp, PenTool, Sparkles } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -43,36 +43,53 @@ const Blog = () => {
         value: 1
       });
     }
-    // For now, just log - in a real implementation, this would navigate to the article
     console.log(`Article clicked: ${title}`);
   };
 
   return (
-    <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900">
+    <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900" id="blog">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             Latest <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Articles</span>
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
             Insights on data science, machine learning, and the future of AI
           </p>
+
+          {/* Future Planning Notice */}
+          <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 mb-12 max-w-3xl mx-auto shadow-lg border border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-center mb-3">
+              <PenTool className="h-5 w-5 text-indigo-600 mr-2" />
+              <Sparkles className="h-5 w-5 text-indigo-600" />
+            </div>
+            <h3 className="text-lg font-semibold text-indigo-800 dark:text-indigo-300 mb-2">
+              📝 Fresh Content in the Works!
+            </h3>
+            <p className="text-indigo-700 dark:text-indigo-400 leading-relaxed">
+              I'm currently crafting some exciting articles that dive deep into my latest projects and learnings in data science. 
+              From hands-on tutorials to industry insights, there's so much knowledge I'm eager to share with you! 
+              Keep checking back for new content that I hope will inspire and inform your own data journey. ✨
+            </p>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {articles.map((article, index) => (
             <Card 
               key={index} 
-              className={`group hover:shadow-xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20 cursor-pointer ${
+              className={`group hover:shadow-xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20 cursor-pointer animate-fade-in ${
                 article.featured ? 'lg:col-span-2 lg:row-span-2' : ''
               }`}
               onClick={() => handleArticleClick(article.title)}
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className={`relative overflow-hidden ${article.featured ? 'h-64' : 'h-48'}`}>
                 <img 
                   src={`https://images.unsplash.com/${article.image}?w=600&h=300&fit=crop`} 
                   alt={article.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <div className="absolute top-4 left-4">

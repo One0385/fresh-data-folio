@@ -1,5 +1,5 @@
 
-import { Quote, Star } from 'lucide-react';
+import { Quote, Star, Clock, Heart } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const Testimonials = () => {
@@ -31,20 +31,36 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-20 bg-white dark:bg-gray-900">
+    <section className="py-20 bg-white dark:bg-gray-900" id="testimonials">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             What Others <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Say</span>
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
             Testimonials from professors, colleagues, and project supervisors
           </p>
+          
+          {/* Future Planning Notice */}
+          <div className="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-6 mb-12 max-w-3xl mx-auto border border-blue-200 dark:border-blue-800">
+            <div className="flex items-center justify-center mb-3">
+              <Heart className="h-5 w-5 text-blue-600 mr-2" />
+              <Clock className="h-5 w-5 text-blue-600" />
+            </div>
+            <h3 className="text-lg font-semibold text-blue-800 dark:text-blue-300 mb-2">
+              🌟 More Amazing Stories Coming Soon!
+            </h3>
+            <p className="text-blue-700 dark:text-blue-400 leading-relaxed">
+              I'm currently reaching out to more colleagues, mentors, and collaborators to share their experiences working with me. 
+              This section will be updated with fresh testimonials that showcase different aspects of my work and character. 
+              Stay tuned for more inspiring stories! 😊
+            </p>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 dark:shadow-gray-900/20 relative overflow-hidden">
+            <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 dark:shadow-gray-900/20 relative overflow-hidden animate-fade-in">
               <div className="absolute top-4 right-4 opacity-20">
                 <Quote className="h-8 w-8 text-blue-600" />
               </div>
@@ -65,6 +81,7 @@ const Testimonials = () => {
                     src={`https://images.unsplash.com/${testimonial.image}?w=60&h=60&fit=crop&crop=face`}
                     alt={testimonial.name}
                     className="w-12 h-12 rounded-full object-cover mr-4"
+                    loading="lazy"
                   />
                   <div>
                     <h4 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
