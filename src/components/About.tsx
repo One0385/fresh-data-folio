@@ -1,35 +1,7 @@
 
-import { GraduationCap, Briefcase, Award, MapPin, Search, Clock } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { MapPin, Search, Clock } from 'lucide-react';
 
 const About = () => {
-  const milestones = [
-    {
-      icon: GraduationCap,
-      title: "Bachelor of Computer Science (Honours)",
-      subtitle: "Universiti Teknologi MARA",
-      description: "Major in Big Data (Data Science) with CGPA 3.48/4.00. Consistently achieved GPA above 3.5, earning Dean's List Award for 4 semesters.",
-      date: "Oct 2021 - Jan 2025",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
-      icon: Briefcase,
-      title: "Digital Intern",
-      subtitle: "Bank Islam Malaysia Berhad",
-      description: "Built Power BI dashboards tracking RM150 million budget allocations. Reduced report generation time by 94% and manual audit time by 98% through automation.",
-      date: "Sep 2024 - Jan 2025",
-      color: "from-teal-500 to-teal-600"
-    },
-    {
-      icon: Award,
-      title: "Final Year Project Achievement",
-      subtitle: "Cultural-Sensitive Speech Emotion Recognition",
-      description: "Developed cross-cultural AI system achieving 82% accuracy, analyzing 4,000+ MFCCs to address cultural bias in emotion detection.",
-      date: "Oct 2023 - Jul 2024",
-      color: "from-purple-500 to-purple-600"
-    }
-  ];
-
   return (
     <section className="py-20 bg-white dark:bg-gray-900">
       <div className="container mx-auto px-6">
@@ -42,7 +14,7 @@ const About = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-center mb-16">
+        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
           <div className="space-y-6">
             <h3 className="text-3xl font-bold text-gray-900 dark:text-white">My Journey</h3>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -89,25 +61,6 @@ const About = () => {
                 "This sky's got nothin' on your eyes... let's ditch this digital canvas and find a real-life view... preferably one where I can actually see those eyes sparkle. Coffee & arts, photography, foodie, conquering the world – your call." ✨
               </p>
             </div>
-          </div>
-        </div>
-
-        <div className="space-y-8">
-          <h3 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">Key Milestones</h3>
-          <div className="grid md:grid-cols-3 gap-8">
-            {milestones.map((milestone, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 dark:shadow-gray-900/20">
-                <CardContent className="p-8 text-center">
-                  <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${milestone.color} flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300`}>
-                    <milestone.icon className="h-8 w-8 text-white" />
-                  </div>
-                  <div className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">{milestone.date}</div>
-                  <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">{milestone.title}</h4>
-                  <div className="text-blue-600 dark:text-blue-400 font-medium mb-4">{milestone.subtitle}</div>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{milestone.description}</p>
-                </CardContent>
-              </Card>
-            ))}
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 
 const LearningProgressChart = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -60,6 +60,73 @@ const LearningProgressChart = () => {
     return null;
   };
 
+  const renderSectionContent = () => {
+    const categoryFilter = selectedCategory === 'All' ? null : selectedCategory;
+    
+    return (
+      <div className="space-y-8 mt-8">
+        {/* Professional Certifications */}
+        <div>
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+            Professional Certifications {categoryFilter && `- ${categoryFilter}`}
+          </h3>
+          <p className="text-gray-600 dark:text-gray-300 text-sm">
+            {categoryFilter 
+              ? `Showing professional certifications for ${categoryFilter} category`
+              : 'All professional certifications across all categories'
+            }
+          </p>
+        </div>
+
+        {/* Certifications & Courses */}
+        <div>
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+            Certifications & Courses {categoryFilter && `- ${categoryFilter}`}
+          </h3>
+          
+          {/* Currently in Progress */}
+          <div className="mb-4">
+            <h4 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">
+              Currently in Progress {categoryFilter && `- ${categoryFilter}`}
+            </h4>
+            <p className="text-gray-600 dark:text-gray-300 text-sm">
+              {categoryFilter 
+                ? `Active courses and certifications in ${categoryFilter}`
+                : 'All currently active courses and certifications'
+              }
+            </p>
+          </div>
+
+          {/* Completed */}
+          <div>
+            <h4 className="text-lg font-semibold text-green-600 dark:text-green-400 mb-2">
+              Completed {categoryFilter && `- ${categoryFilter}`}
+            </h4>
+            <p className="text-gray-600 dark:text-gray-300 text-sm">
+              {categoryFilter 
+                ? `Completed courses and certifications in ${categoryFilter}`
+                : 'All completed courses and certifications'
+              }
+            </p>
+          </div>
+        </div>
+
+        {/* Future Learning Goals */}
+        <div>
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+            Future Learning Goals {categoryFilter && `- ${categoryFilter}`}
+          </h3>
+          <p className="text-gray-600 dark:text-gray-300 text-sm">
+            {categoryFilter 
+              ? `Planned learning goals for ${categoryFilter} category`
+              : 'All planned learning goals across all categories'
+            }
+          </p>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
@@ -104,7 +171,7 @@ const LearningProgressChart = () => {
                     cy="50%"
                     outerRadius={100}
                     dataKey="value"
-                    label={({ name, percent }) => `${(percent * 100).toFixed(0)}%`}
+                    label={({ name }) => name}
                     labelLine={false}
                   >
                     {pieData.map((entry, index) => (
@@ -152,6 +219,9 @@ const LearningProgressChart = () => {
               </div>
             </div>
           </div>
+
+          {/* Section Content based on filter */}
+          {renderSectionContent()}
         </CardContent>
       </Card>
     </div>

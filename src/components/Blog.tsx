@@ -14,24 +14,6 @@ const Blog = () => {
       category: "AI Ethics",
       image: "photo-1677442136019-21780ecad995",
       featured: true
-    },
-    {
-      title: "From VADER to DistilBERT: Comparing NLP Approaches",
-      excerpt: "A comprehensive comparison of traditional lexicon-based sentiment analysis versus modern transformer models in e-commerce review analysis.",
-      date: "2024-02-28",
-      readTime: "12 min read",
-      category: "NLP",
-      image: "photo-1516321318423-f06f85e504b3",
-      featured: false
-    },
-    {
-      title: "Building Effective Data Dashboards with Power BI",
-      excerpt: "Best practices for creating business intelligence dashboards that drive decision-making and improve operational efficiency.",
-      date: "2024-01-20",
-      readTime: "6 min read",
-      category: "Business Intelligence",
-      image: "photo-1551288049-bebda4e38f71",
-      featured: false
     }
   ];
 
