@@ -1,108 +1,159 @@
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
+import { Button } from '@/components/ui/button';
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 
 const LearningProgressChart = () => {
-  const learningData = [
-    { month: 'Jan 2023', skills: 65, certifications: 2, projects: 3 },
-    { month: 'Mar 2023', skills: 70, certifications: 3, projects: 5 },
-    { month: 'Jun 2023', skills: 78, certifications: 4, projects: 8 },
-    { month: 'Sep 2023', skills: 85, certifications: 6, projects: 12 },
-    { month: 'Dec 2023', skills: 88, certifications: 8, projects: 15 },
-    { month: 'Mar 2024', skills: 92, certifications: 10, projects: 18 },
-    { month: 'Jun 2024', skills: 95, certifications: 12, projects: 22 },
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+  // Course data from CompletedCertifications
+  const allCourses = [
+    { category: "Data Analytics", count: 7 },
+    { category: "Programming", count: 2 },
+    { category: "Business Intelligence", count: 3 },
+    { category: "Database", count: 1 },
+    { category: "Data Science", count: 2 },
+    { category: "Soft Skill", count: 2 }
   ];
 
-  const skillBreakdown = [
-    { skill: 'Data Analysis', level: 95 },
-    { skill: 'Machine Learning', level: 88 },
-    { skill: 'Python', level: 92 },
-    { skill: 'Power BI', level: 85 },
-    { skill: 'SQL', level: 90 },
-    { skill: 'Statistics', level: 87 },
-  ];
+  const categoryColors = {
+    "Programming": "#6366f1",
+    "Business Intelligence": "#ef4444",
+    "Data Analytics": "#14b8a6",
+    "Data Engineering": "#10b981",
+    "Data Science": "#ec4899",
+    "Cloud Computing": "#f59e0b",
+    "Database": "#f97316",
+    "Artificial Intelligence": "#f43f5e",
+    "Machine Learning": "#8b5cf6",
+    "Soft Skill": "#3b82f6"
+  };
+
+  const categories = ['All', ...allCourses.map(course => course.category)];
+
+  const filteredData = selectedCategory === 'All' 
+    ? allCourses 
+    : allCourses.filter(course => course.category === selectedCategory);
+
+  const totalCourses = filteredData.reduce((sum, course) => sum + course.count, 0);
+
+  const pieData = filteredData.map(course => ({
+    name: course.category,
+    value: course.count,
+    color: categoryColors[course.category as keyof typeof categoryColors]
+  }));
+
+  const CustomTooltip = ({ active, payload }: any) => {
+    if (active && payload && payload.length) {
+      const data = payload[0];
+      const percentage = ((data.value / totalCourses) * 100).toFixed(1);
+      return (
+        <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+          <p className="font-medium text-gray-900 dark:text-white">{data.name}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-300">
+            {data.value} courses ({percentage}%)
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
 
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-        Learning Journey <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Visualization</span>
+        Learning Journey <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Overview</span>
       </h2>
       
-      <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-        {/* Progress Over Time Chart */}
-        <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in">
-          <CardHeader>
-            <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-              Skills Development Timeline
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <AreaChart data={learningData}>
-                <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
-                <XAxis 
-                  dataKey="month" 
-                  className="text-xs"
-                  tick={{ fontSize: 12 }}
-                />
-                <YAxis 
-                  className="text-xs"
-                  tick={{ fontSize: 12 }}
-                />
-                <Tooltip 
-                  contentStyle={{
-                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                    border: 'none',
-                    borderRadius: '12px',
-                    boxShadow: '0 10px 25px rgba(0, 0, 0, 0.1)',
-                  }}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="skills"
-                  stroke="#3B82F6"
-                  fill="url(#skillsGradient)"
-                  strokeWidth={3}
-                />
-                <defs>
-                  <linearGradient id="skillsGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.05}/>
-                  </linearGradient>
-                </defs>
-              </AreaChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
+      <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in max-w-4xl mx-auto">
+        <CardHeader>
+          <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+            Course Distribution by Category
+          </CardTitle>
+          
+          {/* Filter buttons */}
+          <div className="flex flex-wrap gap-2 mt-4">
+            {categories.map((category) => (
+              <Button
+                key={category}
+                size="sm"
+                variant={selectedCategory === category ? "default" : "outline"}
+                onClick={() => setSelectedCategory(category)}
+                className={`transition-all duration-300 ${
+                  selectedCategory === category 
+                    ? "bg-gradient-to-r from-blue-600 to-teal-600 text-white" 
+                    : "hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                }`}
+              >
+                {category}
+              </Button>
+            ))}
+          </div>
+        </CardHeader>
+        
+        <CardContent>
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            {/* Pie Chart */}
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={pieData}
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    dataKey="value"
+                    label={({ name, percent }) => `${(percent * 100).toFixed(0)}%`}
+                    labelLine={false}
+                  >
+                    {pieData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip content={<CustomTooltip />} />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
 
-        {/* Skills Proficiency */}
-        <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-          <CardHeader>
-            <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-              Current Skill Proficiency
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {skillBreakdown.map((skill, index) => (
-              <div key={skill.skill} className="space-y-2">
-                <div className="flex justify-between text-sm font-medium">
-                  <span className="text-gray-700 dark:text-gray-300">{skill.skill}</span>
-                  <span className="text-blue-600 dark:text-blue-400">{skill.level}%</span>
+            {/* Legend and Statistics */}
+            <div className="space-y-4">
+              <div className="text-center mb-6">
+                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                  {totalCourses}
                 </div>
-                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
-                  <div 
-                    className="bg-gradient-to-r from-blue-600 to-teal-600 h-2.5 rounded-full transition-all duration-1000 ease-out"
-                    style={{ 
-                      width: `${skill.level}%`,
-                      animationDelay: `${index * 0.1}s`
-                    }}
-                  ></div>
+                <div className="text-sm text-gray-600 dark:text-gray-300">
+                  {selectedCategory === 'All' ? 'Total Courses' : `${selectedCategory} Courses`}
                 </div>
               </div>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
+
+              <div className="space-y-3">
+                {filteredData.map((course, index) => (
+                  <div key={course.category} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50">
+                    <div className="flex items-center space-x-3">
+                      <div 
+                        className="w-4 h-4 rounded-full"
+                        style={{ backgroundColor: categoryColors[course.category as keyof typeof categoryColors] }}
+                      ></div>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        {course.category}
+                      </span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <span className="text-sm font-bold text-gray-900 dark:text-white">
+                        {course.count}
+                      </span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">
+                        ({((course.count / totalCourses) * 100).toFixed(1)}%)
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };

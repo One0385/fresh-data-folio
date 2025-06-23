@@ -114,9 +114,7 @@ const Blog = () => {
                 {article.featured && (
                   <div className="absolute top-4 right-4">
                     <Badge className="bg-gradient-to-r from-blue-600 to-teal-600 text-white">
-                      <T
-
-rendingUp className="h-3 w-3 mr-1" />
+                      <TrendingUp className="h-3 w-3 mr-1" />
                       Featured
                     </Badge>
                   </div>

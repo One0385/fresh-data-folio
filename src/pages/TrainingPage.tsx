@@ -5,7 +5,6 @@ import LearningPhilosophy from '@/components/training/LearningPhilosophy';
 import LearningProgressChart from '@/components/training/LearningProgressChart';
 import ProfessionalCertifications from '@/components/training/ProfessionalCertifications';
 import CompletedCertifications from '@/components/training/CompletedCertifications';
-import AchievementBadges from '@/components/training/AchievementBadges';
 import FutureLearningGoals from '@/components/training/FutureLearningGoals';
 
 const TrainingPage = () => {
@@ -20,7 +19,6 @@ const TrainingPage = () => {
       <div className="container mx-auto px-6">
         <LearningPhilosophy />
         <LearningProgressChart />
-        <AchievementBadges />
         <ProfessionalCertifications />
         <CompletedCertifications />
         <FutureLearningGoals />
