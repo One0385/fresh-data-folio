@@ -1,7 +1,9 @@
+
 import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
+import SpotifyModal from './SpotifyModal';
 
 const Hero = () => {
   const scrollToProjects = () => {
@@ -21,11 +23,6 @@ const Hero = () => {
   const handleNGLClick = () => {
     trackButtonClick('Ask Me Anything');
     window.open('https://ngl.link/loki20608', '_blank');
-  };
-
-  const handleSpotifyClick = () => {
-    trackButtonClick('Spotify Profile');
-    window.open('https://open.spotify.com/user/31lyvhquaedbqg6owjk6j5jor2iq?si=c74a42af8e9b46db', '_blank');
   };
 
   return (
@@ -124,12 +121,14 @@ const Hero = () => {
           
           {/* 4 circular buttons in a single line (1x4 grid) */}
           <div className="flex justify-center gap-4 mb-8">
-            <button 
-              onClick={handleSpotifyClick}
-              className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group"
-            >
-              <Music className="h-4 w-4 text-white group-hover:text-green-500 transition-colors duration-300" />
-            </button>
+            <SpotifyModal>
+              <button 
+                className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+                onClick={() => trackButtonClick('Spotify Profile')}
+              >
+                <Music className="h-4 w-4 text-white group-hover:text-green-500 transition-colors duration-300" />
+              </button>
+            </SpotifyModal>
             <a 
               href="https://github.com/One0385" 
               target="_blank" 

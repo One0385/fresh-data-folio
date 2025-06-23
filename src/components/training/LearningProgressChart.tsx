@@ -86,73 +86,6 @@ const LearningProgressChart = () => {
     );
   };
 
-  const renderSectionContent = () => {
-    const categoryFilter = selectedCategory === 'All' ? null : selectedCategory;
-    
-    return (
-      <div className="space-y-8 mt-8">
-        {/* Professional Certifications */}
-        <div>
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-            Professional Certifications {categoryFilter && `- ${categoryFilter}`}
-          </h3>
-          <p className="text-gray-600 dark:text-gray-300 text-sm">
-            {categoryFilter 
-              ? `Showing professional certifications for ${categoryFilter} category`
-              : 'All professional certifications across all categories'
-            }
-          </p>
-        </div>
-
-        {/* Certifications & Courses */}
-        <div>
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-            Certifications & Courses {categoryFilter && `- ${categoryFilter}`}
-          </h3>
-          
-          {/* Currently in Progress */}
-          <div className="mb-4">
-            <h4 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">
-              Currently in Progress {categoryFilter && `- ${categoryFilter}`}
-            </h4>
-            <p className="text-gray-600 dark:text-gray-300 text-sm">
-              {categoryFilter 
-                ? `Active courses and certifications in ${categoryFilter}`
-                : 'All currently active courses and certifications'
-              }
-            </p>
-          </div>
-
-          {/* Completed */}
-          <div>
-            <h4 className="text-lg font-semibold text-green-600 dark:text-green-400 mb-2">
-              Completed {categoryFilter && `- ${categoryFilter}`}
-            </h4>
-            <p className="text-gray-600 dark:text-gray-300 text-sm">
-              {categoryFilter 
-                ? `Completed courses and certifications in ${categoryFilter}`
-                : 'All completed courses and certifications'
-              }
-            </p>
-          </div>
-        </div>
-
-        {/* Future Learning Goals */}
-        <div>
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-            Future Learning Goals {categoryFilter && `- ${categoryFilter}`}
-          </h3>
-          <p className="text-gray-600 dark:text-gray-300 text-sm">
-            {categoryFilter 
-              ? `Planned learning goals for ${categoryFilter} category`
-              : 'All planned learning goals across all categories'
-            }
-          </p>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
@@ -263,11 +196,101 @@ const LearningProgressChart = () => {
               </div>
             </div>
           </div>
-
-          {/* Section Content based on filter */}
-          {renderSectionContent()}
         </CardContent>
       </Card>
+
+      {/* This is where we need to conditionally render the filtered sections */}
+      <div className="mt-12 space-y-8">
+        {selectedCategory === 'All' ? (
+          <>
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                All Professional Certifications
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                Showing all professional certifications across all categories
+              </p>
+            </div>
+            
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                All Certifications & Courses
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <h4 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">
+                    All Currently in Progress
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-300">
+                    All currently active courses and certifications
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-green-600 dark:text-green-400 mb-2">
+                    All Completed
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-300">
+                    All completed courses and certifications
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                All Future Learning Goals
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                All planned learning goals across all categories
+              </p>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                {selectedCategory} Professional Certifications
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                Professional certifications with {selectedCategory} label
+              </p>
+            </div>
+            
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                {selectedCategory} Certifications & Courses
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <h4 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">
+                    {selectedCategory} Currently in Progress
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-300">
+                    Currently active courses and certifications with {selectedCategory} label
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-green-600 dark:text-green-400 mb-2">
+                    {selectedCategory} Completed
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-300">
+                    Completed courses and certifications with {selectedCategory} label
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                {selectedCategory} Future Learning Goals
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                Planned learning goals for {selectedCategory} category
+              </p>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 };
