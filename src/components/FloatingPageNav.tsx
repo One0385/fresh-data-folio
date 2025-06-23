@@ -1,26 +1,33 @@
 
 import { useState, useEffect } from 'react';
-import { ChevronRight, ChevronLeft } from 'lucide-react';
+import { ChevronRight, ChevronLeft, User, Wrench, MapPin, Users, BookOpen, MessageCircle, Home } from 'lucide-react';
 
 const FloatingPageNav = () => {
   const [activeSection, setActiveSection] = useState('');
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const sections = [
-    { id: 'skills', label: 'Skills' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'timeline', label: 'Journey' },
-    { id: 'testimonials', label: 'Testimonials' },
-    { id: 'blog', label: 'Articles' },
-    { id: 'about', label: 'About' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'hero', label: 'Home', icon: Home },
+    { id: 'skills', label: 'Skills', icon: Wrench },
+    { id: 'projects', label: 'Projects', icon: BookOpen },
+    { id: 'timeline', label: 'Journey', icon: MapPin },
+    { id: 'testimonials', label: 'Testimonials', icon: Users },
+    { id: 'blog', label: 'Articles', icon: BookOpen },
+    { id: 'about', label: 'About', icon: User },
+    { id: 'contact', label: 'Contact', icon: MessageCircle }
   ];
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 100;
       
-      for (const section of sections) {
+      // Check for hero section first (top of page)
+      if (scrollPosition < 300) {
+        setActiveSection('hero');
+        return;
+      }
+      
+      for (const section of sections.slice(1)) { // Skip hero since we handled it above
         const element = document.getElementById(section.id);
         if (element) {
           const { offsetTop, offsetHeight } = element;
@@ -33,20 +40,25 @@ const FloatingPageNav = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Call once to set initial state
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    if (sectionId === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
   return (
-    <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-40">
+    <div className="fixed left-2 top-1/2 transform -translate-y-1/2 z-40 hidden md:block">
       <div className={`bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all duration-300 ${
-        isCollapsed ? 'w-12' : 'w-48'
+        isCollapsed ? 'w-12' : 'w-44'
       }`}>
         {/* Toggle button */}
         <button
@@ -61,7 +73,7 @@ const FloatingPageNav = () => {
         </button>
 
         {/* Navigation items */}
-        <div className="p-2">
+        <div className="p-1">
           {sections.map((section) => (
             <button
               key={section.id}
@@ -72,13 +84,9 @@ const FloatingPageNav = () => {
                   : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700/50'
               } ${isCollapsed ? 'justify-center' : ''}`}
             >
-              <div className={`w-2 h-2 rounded-full ${
-                activeSection === section.id
-                  ? 'bg-blue-600 dark:bg-blue-400'
-                  : 'bg-gray-400 dark:bg-gray-500'
-              } ${isCollapsed ? '' : 'mr-3'}`}></div>
+              <section.icon className={`h-4 w-4 ${isCollapsed ? '' : 'mr-3'}`} />
               {!isCollapsed && (
-                <span className="text-sm font-medium">{section.label}</span>
+                <span className="text-xs font-medium">{section.label}</span>
               )}
             </button>
           ))}

@@ -38,16 +38,19 @@ const LearningProgressChart = () => {
 
   const totalCourses = filteredData.reduce((sum, course) => sum + course.count, 0);
 
-  const pieData = filteredData.map(course => ({
+  // For pie chart, we show all data but dim non-selected categories when filtering
+  const pieData = allCourses.map(course => ({
     name: course.category,
     value: course.count,
-    color: categoryColors[course.category as keyof typeof categoryColors]
+    color: categoryColors[course.category as keyof typeof categoryColors],
+    isSelected: selectedCategory === 'All' || selectedCategory === course.category
   }));
 
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0];
-      const percentage = ((data.value / totalCourses) * 100).toFixed(1);
+      const totalAllCourses = allCourses.reduce((sum, course) => sum + course.count, 0);
+      const percentage = ((data.value / totalAllCourses) * 100).toFixed(1);
       return (
         <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
           <p className="font-medium text-gray-900 dark:text-white">{data.name}</p>
@@ -58,6 +61,29 @@ const LearningProgressChart = () => {
       );
     }
     return null;
+  };
+
+  const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, name, value }: any) => {
+    const RADIAN = Math.PI / 180;
+    const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+    const x = cx + radius * Math.cos(-midAngle * RADIAN);
+    const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+    // Only show label on larger screens and for larger slices
+    if (window.innerWidth < 768 || value < 2) return null;
+
+    return (
+      <text 
+        x={x} 
+        y={y} 
+        fill="white" 
+        textAnchor={x > cx ? 'start' : 'end'} 
+        dominantBaseline="central"
+        className="text-xs font-medium"
+      >
+        {name}
+      </text>
+    );
   };
 
   const renderSectionContent = () => {
@@ -171,11 +197,17 @@ const LearningProgressChart = () => {
                     cy="50%"
                     outerRadius={100}
                     dataKey="value"
-                    label={({ name }) => name}
+                    label={renderCustomLabel}
                     labelLine={false}
                   >
                     {pieData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
+                      <Cell 
+                        key={`cell-${index}`} 
+                        fill={entry.color} 
+                        fillOpacity={entry.isSelected ? 1 : 0.3}
+                        stroke={entry.isSelected ? entry.color : 'transparent'}
+                        strokeWidth={entry.isSelected ? 2 : 0}
+                      />
                     ))}
                   </Pie>
                   <Tooltip content={<CustomTooltip />} />
@@ -195,27 +227,39 @@ const LearningProgressChart = () => {
               </div>
 
               <div className="space-y-3">
-                {filteredData.map((course, index) => (
-                  <div key={course.category} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50">
-                    <div className="flex items-center space-x-3">
-                      <div 
-                        className="w-4 h-4 rounded-full"
-                        style={{ backgroundColor: categoryColors[course.category as keyof typeof categoryColors] }}
-                      ></div>
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        {course.category}
-                      </span>
+                {allCourses.map((course, index) => {
+                  const isVisible = selectedCategory === 'All' || selectedCategory === course.category;
+                  const totalAllCourses = allCourses.reduce((sum, course) => sum + course.count, 0);
+                  
+                  return (
+                    <div 
+                      key={course.category} 
+                      className={`flex items-center justify-between p-3 rounded-lg transition-all duration-300 ${
+                        isVisible 
+                          ? 'bg-gray-50 dark:bg-gray-700/50 opacity-100' 
+                          : 'bg-gray-25 dark:bg-gray-800/30 opacity-30'
+                      }`}
+                    >
+                      <div className="flex items-center space-x-3">
+                        <div 
+                          className="w-4 h-4 rounded-full"
+                          style={{ backgroundColor: categoryColors[course.category as keyof typeof categoryColors] }}
+                        ></div>
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                          {course.category}
+                        </span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="text-sm font-bold text-gray-900 dark:text-white">
+                          {course.count}
+                        </span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                          ({((course.count / totalAllCourses) * 100).toFixed(1)}%)
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <span className="text-sm font-bold text-gray-900 dark:text-white">
-                        {course.count}
-                      </span>
-                      <span className="text-xs text-gray-500 dark:text-gray-400">
-                        ({((course.count / totalCourses) * 100).toFixed(1)}%)
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
