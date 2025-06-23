@@ -1,3 +1,4 @@
+
 import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -126,36 +127,36 @@ const Hero = () => {
           <div className="flex justify-center gap-4 mb-8">
             <button 
               onClick={handleSpotifyClick}
-              className="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group"
             >
-              <Music className="h-6 w-6 text-white" />
+              <Music className="h-4 w-4 text-white group-hover:text-green-500 transition-colors duration-300" />
             </button>
             <a 
               href="https://github.com/One0385" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="w-16 h-16 rounded-full bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
               onClick={() => trackButtonClick('GitHub Profile')}
             >
-              <Github className="h-6 w-6 text-gray-700 dark:text-gray-300" />
+              <Github className="h-4 w-4 text-white" />
             </a>
             <a 
               href="https://www.linkedin.com/in/lokman-hakim-muhd/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group"
               onClick={() => trackButtonClick('LinkedIn Profile')}
             >
-              <Linkedin className="h-6 w-6 text-white" />
+              <Linkedin className="h-4 w-4 text-white group-hover:text-blue-500 transition-colors duration-300" />
             </a>
             <a 
               href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="w-16 h-16 rounded-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group"
               onClick={() => trackButtonClick('Resume')}
             >
-              <FileText className="h-6 w-6 text-white" />
+              <FileText className="h-4 w-4 text-white group-hover:text-purple-500 transition-colors duration-300" />
             </a>
           </div>
           

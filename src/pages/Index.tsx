@@ -8,13 +8,11 @@ import Blog from '@/components/Blog';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import FloatingNavigation from '@/components/FloatingNavigation';
-import ThemeToggleButton from '@/components/ThemeToggleButton';
 
 const Index = () => {
   return (
     <div className="min-h-screen">
       <FloatingNavigation />
-      <ThemeToggleButton />
       <Hero />
       <Skills />
       <Projects />

@@ -67,9 +67,10 @@ const Blog = () => {
               📝 Fresh Content in the Works!
             </h3>
             <p className="text-indigo-700 dark:text-indigo-400 leading-relaxed">
-              I'm currently crafting some exciting articles that dive deep into my latest projects and learnings in data science. 
-              From hands-on tutorials to industry insights, there's so much knowledge I'm eager to share with you! 
-              Keep checking back for new content that I hope will inspire and inform your own data journey. ✨
+              I'm currently in my "writing cave" crafting some mind-blowing articles! 🧙‍♂️✍️ 
+              Think of me as a data science storyteller, weaving tales of algorithms and insights 
+              that will make you go "Aha!" and maybe even "Wow!" I promise they'll be worth the wait – 
+              no boring technical jargon, just pure knowledge gold! Keep checking back for some epic content drops! 🚀✨
             </p>
           </div>
         </div>
@@ -78,12 +79,25 @@ const Blog = () => {
           {articles.map((article, index) => (
             <Card 
               key={index} 
-              className={`group hover:shadow-xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20 cursor-pointer animate-fade-in ${
+              className={`group hover:shadow-xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20 cursor-pointer animate-fade-in relative ${
                 article.featured ? 'lg:col-span-2 lg:row-span-2' : ''
               }`}
               onClick={() => handleArticleClick(article.title)}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
+              {/* Blur overlay */}
+              <div className="absolute inset-0 backdrop-blur-sm bg-white/60 dark:bg-gray-800/60 z-10 flex items-center justify-center">
+                <div className="text-center p-4">
+                  <div className="text-4xl mb-2">🏗️</div>
+                  <div className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Article Under Construction
+                  </div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    Coming Soon with Epic Content!
+                  </div>
+                </div>
+              </div>
+
               <div className={`relative overflow-hidden ${article.featured ? 'h-64' : 'h-48'}`}>
                 <img 
                   src={`https://images.unsplash.com/${article.image}?w=600&h=300&fit=crop`} 
@@ -100,7 +114,9 @@ const Blog = () => {
                 {article.featured && (
                   <div className="absolute top-4 right-4">
                     <Badge className="bg-gradient-to-r from-blue-600 to-teal-600 text-white">
-                      <TrendingUp className="h-3 w-3 mr-1" />
+                      <T
+
+rendingUp className="h-3 w-3 mr-1" />
                       Featured
                     </Badge>
                   </div>

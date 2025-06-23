@@ -1,11 +1,10 @@
-
 import { GraduationCap, Briefcase, Award, Code } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const Timeline = () => {
   const timelineEvents = [
     {
-      year: "2024",
+      year: "2025",
       title: "Graduated with Computer Science Degree",
       description: "Completed Bachelor's degree specializing in Big Data Analytics with distinction. Final year project on cross-cultural speech emotion recognition achieved 82% accuracy.",
       type: "education",
@@ -29,9 +28,9 @@ const Timeline = () => {
       color: "from-green-500 to-green-600"
     },
     {
-      year: "2022-2024",
+      year: "2022-2025",
       title: "University Academic Excellence",
-      description: "Maintained consistent academic performance while developing expertise in machine learning, data analytics, and business intelligence throughout university.",
+      description: "Maintained consistent academic performance while developing strong foundation in machine learning, data analytics, and business intelligence throughout university.",
       type: "education",
       icon: Award,
       color: "from-yellow-500 to-orange-500"
