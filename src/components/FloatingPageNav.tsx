@@ -45,20 +45,52 @@ const FloatingPageNav = () => {
   }, []);
 
   const scrollToSection = (sectionId: string) => {
+    console.log('Trying to scroll to section:', sectionId);
+    
     if (sectionId === 'hero') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        const offset = 80; // Account for any fixed headers
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - offset;
-        
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
+      return;
+    }
+
+    // Try to find the element by ID first
+    let element = document.getElementById(sectionId);
+    
+    // If not found, try alternative selectors based on the actual section structure
+    if (!element) {
+      const alternativeSelectors = {
+        'skills': ['#skills', 'section[id="skills"]', '[data-section="skills"]'],
+        'projects': ['#projects', 'section[id="projects"]', '[data-section="projects"]'],
+        'timeline': ['#timeline', 'section[id="timeline"]', '[data-section="timeline"]'],
+        'testimonials': ['#testimonials', 'section[id="testimonials"]', '[data-section="testimonials"]'],
+        'blog': ['#blog', 'section[id="blog"]', '[data-section="blog"]'],
+        'about': ['#about', 'section[id="about"]', '[data-section="about"]'],
+        'contact': ['#contact', 'section[id="contact"]', '[data-section="contact"]']
+      };
+
+      const selectors = alternativeSelectors[sectionId as keyof typeof alternativeSelectors];
+      if (selectors) {
+        for (const selector of selectors) {
+          element = document.querySelector(selector) as HTMLElement;
+          if (element) break;
+        }
       }
+    }
+
+    if (element) {
+      console.log('Found element:', element);
+      const offset = 80; // Account for any fixed headers
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+      
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    } else {
+      console.error('Could not find section:', sectionId);
+      // Fallback: try to find any element with text content matching the section
+      const allSections = document.querySelectorAll('section, div[class*="section"]');
+      console.log('Available sections:', Array.from(allSections).map(s => ({ id: s.id, classes: s.className })));
     }
   };
 
