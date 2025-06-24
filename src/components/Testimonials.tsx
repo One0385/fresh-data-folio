@@ -1,5 +1,5 @@
 
-import { Star, Quote, Heart } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const Testimonials = () => {
@@ -12,18 +12,17 @@ const Testimonials = () => {
         
         <div className="flex justify-center">
           <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 relative overflow-hidden backdrop-blur-sm bg-white/80 dark:bg-gray-800/80 max-w-md">
-            {/* Coming Soon overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-pink-500/10 to-purple-500/10 flex items-center justify-center z-10">
+            {/* Blurry overlay */}
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-200/50 to-gray-300/50 dark:from-gray-700/50 dark:to-gray-600/50 backdrop-blur-[2px] flex items-center justify-center z-10">
               <div className="text-center p-6">
-                <div className="w-16 h-16 bg-pink-400/30 dark:bg-pink-600/30 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <Heart className="h-8 w-8 text-pink-600 dark:text-pink-400 animate-pulse" />
+                <div className="w-16 h-16 bg-gray-400/30 dark:bg-gray-600/30 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <Quote className="h-8 w-8 text-gray-600 dark:text-gray-400" />
                 </div>
-                <p className="text-pink-600 dark:text-pink-400 font-bold text-lg mb-2">
-                  Still Waiting for Fame! 🌟
+                <p className="text-gray-600 dark:text-gray-400 font-medium">
+                  Coming Soon...
                 </p>
-                <p className="text-sm text-pink-500 dark:text-pink-500">
-                  My mom says I'm amazing, but apparently <br />
-                  that doesn't count as a professional testimonial! 😅
+                <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">
+                  More testimonials will be added here
                 </p>
               </div>
             </div>

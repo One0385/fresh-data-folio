@@ -1,5 +1,5 @@
 
-import { Calendar, ArrowRight, Clock, Coffee } from 'lucide-react';
+import { Calendar, ArrowRight, Clock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -28,27 +28,15 @@ const Blog = () => {
         </div>
         
         <div className="flex justify-center">
-          <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-900 overflow-hidden max-w-md relative">
-            {/* Coming Soon Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 flex items-center justify-center z-10">
-              <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg p-6 border-2 border-dashed border-blue-500 text-center">
-                <Coffee className="h-8 w-8 text-blue-600 mx-auto mb-3 animate-pulse" />
-                <h4 className="font-bold text-blue-800 dark:text-blue-300 mb-2">Brewing Something Amazing! ☕</h4>
-                <p className="text-sm text-blue-700 dark:text-blue-400">
-                  Currently crafting some mind-blowing articles... <br />
-                  My coffee cup is working overtime! 🚀
-                </p>
-              </div>
-            </div>
-
-            <div className="aspect-video overflow-hidden opacity-30">
+          <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-900 overflow-hidden max-w-md">
+            <div className="aspect-video overflow-hidden">
               <img 
                 src={articles[0].image} 
                 alt={articles[0].title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
-            <CardHeader className="opacity-30">
+            <CardHeader>
               <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-2">
                 <span className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded-full text-xs font-medium">
                   {articles[0].category}
@@ -62,7 +50,7 @@ const Blog = () => {
                 {articles[0].title}
               </CardTitle>
             </CardHeader>
-            <CardContent className="opacity-30">
+            <CardContent>
               <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
                 {articles[0].excerpt}
               </p>

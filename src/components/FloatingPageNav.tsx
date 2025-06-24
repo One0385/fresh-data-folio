@@ -27,7 +27,7 @@ const FloatingPageNav = () => {
         return;
       }
       
-      for (const section of sections.slice(1)) {
+      for (const section of sections.slice(1)) { // Skip hero since we handled it above
         const element = document.getElementById(section.id);
         if (element) {
           const { offsetTop, offsetHeight } = element;
@@ -40,69 +40,50 @@ const FloatingPageNav = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll();
+    handleScroll(); // Call once to set initial state
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
-    console.log('Trying to scroll to section:', sectionId);
-    
     if (sectionId === 'hero') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    // Try to find the element by ID first
-    let element = document.getElementById(sectionId);
-    
-    // If not found, try alternative selectors based on the actual section structure
-    if (!element) {
-      const alternativeSelectors = {
-        'skills': ['#skills', 'section[id="skills"]', '[data-section="skills"]'],
-        'projects': ['#projects', 'section[id="projects"]', '[data-section="projects"]'],
-        'timeline': ['#timeline', 'section[id="timeline"]', '[data-section="timeline"]'],
-        'testimonials': ['#testimonials', 'section[id="testimonials"]', '[data-section="testimonials"]'],
-        'blog': ['#blog', 'section[id="blog"]', '[data-section="blog"]'],
-        'about': ['#about', 'section[id="about"]', '[data-section="about"]'],
-        'contact': ['#contact', 'section[id="contact"]', '[data-section="contact"]']
-      };
-
-      const selectors = alternativeSelectors[sectionId as keyof typeof alternativeSelectors];
-      if (selectors) {
-        for (const selector of selectors) {
-          element = document.querySelector(selector) as HTMLElement;
-          if (element) break;
-        }
+    } else if (sectionId === 'skills') {
+      const element = document.getElementById('skills');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
       }
-    }
-
-    if (element) {
-      console.log('Found element:', element);
-      const offset = 80; // Account for any fixed headers
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-      
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+    } else if (sectionId === 'timeline') {
+      const element = document.getElementById('timeline');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (sectionId === 'about') {
+      const element = document.getElementById('about');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (sectionId === 'contact') {
+      const element = document.getElementById('contact');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     } else {
-      console.error('Could not find section:', sectionId);
-      // Fallback: try to find any element with text content matching the section
-      const allSections = document.querySelectorAll('section, div[class*="section"]');
-      console.log('Available sections:', Array.from(allSections).map(s => ({ id: s.id, classes: s.className })));
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
   return (
     <div className="fixed left-2 top-1/2 transform -translate-y-1/2 z-40 hidden md:block">
-      <div className={`bg-white/10 dark:bg-gray-900/10 backdrop-blur-md rounded-2xl shadow-lg border border-white/20 dark:border-gray-700/30 transition-all duration-300 ${
+      <div className={`bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 transition-all duration-300 ${
         isCollapsed ? 'w-12' : 'w-44'
       }`}>
         {/* Toggle button */}
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-white/10 dark:bg-gray-900/10 backdrop-blur-md rounded-full shadow-lg border border-white/20 dark:border-gray-700/30 flex items-center justify-center hover:bg-white/20 dark:hover:bg-gray-800/20 transition-colors duration-200"
+          className="absolute -right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full shadow-sm border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-white dark:hover:bg-gray-800 transition-colors duration-200"
         >
           {isCollapsed ? (
             <ChevronRight className="h-3 w-3 text-gray-600 dark:text-gray-400" />
@@ -119,8 +100,8 @@ const FloatingPageNav = () => {
               onClick={() => scrollToSection(section.id)}
               className={`w-full text-left p-2 rounded-lg transition-all duration-200 flex items-center ${
                 activeSection === section.id
-                  ? 'bg-blue-100/50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100/30 dark:hover:bg-gray-700/30'
+                  ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
+                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700/50'
               } ${isCollapsed ? 'justify-center' : ''}`}
             >
               <section.icon className={`h-4 w-4 ${isCollapsed ? '' : 'mr-3'}`} />

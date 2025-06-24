@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -209,6 +210,13 @@ const LearningProgressChart = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Filtered sections */}
+      <div className="mt-12 space-y-8">
+        <ProfessionalCertifications selectedCategory={selectedCategory} />
+        <CompletedCertifications selectedCategory={selectedCategory} />
+        <FutureLearningGoals selectedCategory={selectedCategory} />
+      </div>
     </div>
   );
 };
