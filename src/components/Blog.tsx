@@ -1,147 +1,74 @@
 
-import { Calendar, ArrowRight, BookOpen, TrendingUp, PenTool, Sparkles } from 'lucide-react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Calendar, ArrowRight, Clock } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 
 const Blog = () => {
   const articles = [
     {
-      title: "Understanding Cultural Bias in AI Systems",
-      excerpt: "Exploring how cultural differences impact emotion recognition in machine learning models and strategies to build more inclusive AI systems.",
+      title: "The Future of Big Data Analytics in 2024",
+      excerpt: "Exploring emerging trends in data analytics and how they're shaping business intelligence strategies for the next decade.",
       date: "2024-03-15",
       readTime: "8 min read",
-      category: "AI Ethics",
-      image: "photo-1677442136019-21780ecad995",
-      featured: true
+      category: "Data Analytics",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop"
     }
   ];
 
-  const handleArticleClick = (title: string) => {
-    if (typeof gtag !== 'undefined') {
-      gtag('event', 'article_click', {
-        event_category: 'engagement',
-        event_label: title,
-        value: 1
-      });
-    }
-    console.log(`Article clicked: ${title}`);
-  };
-
   return (
-    <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900" id="blog">
+    <section id="blog" className="py-20 bg-gray-50 dark:bg-gray-800">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Latest <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Articles</span>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            Latest Articles
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
-            Insights on data science, machine learning, and the future of AI
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Insights, tutorials, and thoughts on data analytics, technology, and professional development
           </p>
-
-          {/* Future Planning Notice */}
-          <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 mb-12 max-w-3xl mx-auto shadow-lg border border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-center mb-3">
-              <PenTool className="h-5 w-5 text-indigo-600 mr-2" />
-              <Sparkles className="h-5 w-5 text-indigo-600" />
-            </div>
-            <h3 className="text-lg font-semibold text-indigo-800 dark:text-indigo-300 mb-2">
-              📝 Fresh Content in the Works!
-            </h3>
-            <p className="text-indigo-700 dark:text-indigo-400 leading-relaxed">
-              I'm currently in my "writing cave" crafting some mind-blowing articles! 🧙‍♂️✍️ 
-              Think of me as a data science storyteller, weaving tales of algorithms and insights 
-              that will make you go "Aha!" and maybe even "Wow!" I promise they'll be worth the wait – 
-              no boring technical jargon, just pure knowledge gold! Keep checking back for some epic content drops! 🚀✨
-            </p>
-          </div>
         </div>
-
-        <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {articles.map((article, index) => (
-            <Card 
-              key={index} 
-              className={`group hover:shadow-xl transition-all duration-500 hover:-translate-y-3 border-0 shadow-lg overflow-hidden dark:bg-gray-800 dark:shadow-gray-900/20 cursor-pointer animate-fade-in relative ${
-                article.featured ? 'lg:col-span-2 lg:row-span-2' : ''
-              }`}
-              onClick={() => handleArticleClick(article.title)}
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              {/* Blur overlay */}
-              <div className="absolute inset-0 backdrop-blur-sm bg-white/60 dark:bg-gray-800/60 z-10 flex items-center justify-center">
-                <div className="text-center p-4">
-                  <div className="text-4xl mb-2">🏗️</div>
-                  <div className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Article Under Construction
-                  </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    Coming Soon with Epic Content!
-                  </div>
+        
+        <div className="flex justify-center">
+          <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-900 overflow-hidden max-w-md">
+            <div className="aspect-video overflow-hidden">
+              <img 
+                src={articles[0].image} 
+                alt={articles[0].title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <CardHeader>
+              <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-2">
+                <span className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded-full text-xs font-medium">
+                  {articles[0].category}
+                </span>
+                <div className="flex items-center">
+                  <Clock className="h-4 w-4 mr-1" />
+                  {articles[0].readTime}
                 </div>
               </div>
-
-              <div className={`relative overflow-hidden ${article.featured ? 'h-64' : 'h-48'}`}>
-                <img 
-                  src={`https://images.unsplash.com/${article.image}?w=600&h=300&fit=crop`} 
-                  alt={article.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                <div className="absolute top-4 left-4">
-                  <Badge variant="secondary" className="bg-white/90 text-gray-900">
-                    {article.category}
-                  </Badge>
+              <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 line-clamp-2">
+                {articles[0].title}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                {articles[0].excerpt}
+              </p>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                  <Calendar className="h-4 w-4 mr-1" />
+                  {new Date(articles[0].date).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                  })}
                 </div>
-                {article.featured && (
-                  <div className="absolute top-4 right-4">
-                    <Badge className="bg-gradient-to-r from-blue-600 to-teal-600 text-white">
-                      <TrendingUp className="h-3 w-3 mr-1" />
-                      Featured
-                    </Badge>
-                  </div>
-                )}
-              </div>
-              
-              <CardHeader className="pb-2">
-                <h3 className={`font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 ${
-                  article.featured ? 'text-2xl' : 'text-xl'
-                }`}>
-                  {article.title}
-                </h3>
-              </CardHeader>
-              
-              <CardContent>
-                <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
-                  {article.excerpt}
-                </p>
-                
-                <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                  <div className="flex items-center">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    {new Date(article.date).toLocaleDateString('en-US', { 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}
-                  </div>
-                  <div className="flex items-center">
-                    <BookOpen className="h-4 w-4 mr-2" />
-                    {article.readTime}
-                  </div>
-                </div>
-                
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="group/btn hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300"
-                >
-                  Read More
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform duration-200" />
+                <Button variant="ghost" size="sm" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300">
+                  Read More <ArrowRight className="ml-1 h-4 w-4" />
                 </Button>
-              </CardContent>
-            </Card>
-          ))}
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>

@@ -1,102 +1,54 @@
 
-import { Quote, Star, Clock, Heart } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const Testimonials = () => {
-  const testimonials = [
-    {
-      name: "Dr. Sarah Chen",
-      role: "Professor of Computer Science",
-      organization: "University of Technology",
-      content: "Lokman demonstrated exceptional analytical skills in his final year project on cross-cultural speech emotion recognition. His ability to identify and address cultural bias in AI systems shows remarkable insight into responsible AI development.",
-      rating: 5,
-      image: "photo-1494790108755-2616b612b786"
-    }
-  ];
-
   return (
-    <section className="py-20 bg-white dark:bg-gray-900" id="testimonials">
+    <section id="testimonials" className="py-20 bg-white dark:bg-gray-900">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            What Others <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Say</span>
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
-            Testimonials from professors, colleagues, and project supervisors
-          </p>
-          
-          {/* Future Planning Notice */}
-          <div className="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-6 mb-12 max-w-3xl mx-auto border border-blue-200 dark:border-blue-800">
-            <div className="flex items-center justify-center mb-3">
-              <Heart className="h-5 w-5 text-blue-600 mr-2" />
-              <Clock className="h-5 w-5 text-blue-600" />
-            </div>
-            <h3 className="text-lg font-semibold text-blue-800 dark:text-blue-300 mb-2">
-              🌟 More Amazing Stories Coming Soon!
-            </h3>
-            <p className="text-blue-700 dark:text-blue-400 leading-relaxed">
-              I'm currently on my "testimonial treasure hunt" mission! 🕵️‍♂️ Think of me as a social proof detective, 
-              gathering heartwarming stories from my amazing professors and colleagues. While I practice my charm offensive 
-              (and maybe bribe them with virtual cookies 🍪), this section will be getting some fantastic updates soon! 
-              Stay tuned for testimonials that'll make you go "aww" and maybe even shed a happy tear! 🥺✨
-            </p>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {/* Real testimonial with blur overlay */}
-          {testimonials.map((testimonial, index) => (
-            <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 dark:shadow-gray-900/20 relative overflow-hidden animate-fade-in">
-              {/* Blur overlay */}
-              <div className="absolute inset-0 backdrop-blur-sm bg-white/50 dark:bg-gray-800/50 z-10 flex items-center justify-center">
-                <div className="text-center p-4">
-                  <div className="text-4xl mb-2">🚧</div>
-                  <div className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Under Construction
-                  </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    Coming Soon!
-                  </div>
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">
+          What Others Say
+        </h2>
+        
+        <div className="flex justify-center">
+          <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800 relative overflow-hidden backdrop-blur-sm bg-white/80 dark:bg-gray-800/80 max-w-md">
+            {/* Blurry overlay */}
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-200/50 to-gray-300/50 dark:from-gray-700/50 dark:to-gray-600/50 backdrop-blur-[2px] flex items-center justify-center z-10">
+              <div className="text-center p-6">
+                <div className="w-16 h-16 bg-gray-400/30 dark:bg-gray-600/30 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <Quote className="h-8 w-8 text-gray-600 dark:text-gray-400" />
                 </div>
-              </div>
-
-              <div className="absolute top-4 right-4 opacity-20">
-                <Quote className="h-8 w-8 text-blue-600" />
-              </div>
-              
-              <CardContent className="p-8">
-                <div className="flex items-center mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
-                  ))}
-                </div>
-                
-                <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed italic">
-                  "{testimonial.content}"
+                <p className="text-gray-600 dark:text-gray-400 font-medium">
+                  Coming Soon...
                 </p>
-                
-                <div className="flex items-center">
-                  <img 
-                    src={`https://images.unsplash.com/${testimonial.image}?w=60&h=60&fit=crop&crop=face`}
-                    alt={testimonial.name}
-                    className="w-12 h-12 rounded-full object-cover mr-4"
-                    loading="lazy"
-                  />
-                  <div>
-                    <h4 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-                      {testimonial.name}
-                    </h4>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
-                      {testimonial.role}
-                    </p>
-                    <p className="text-sm text-blue-600 dark:text-blue-400">
-                      {testimonial.organization}
-                    </p>
-                  </div>
+                <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">
+                  More testimonials will be added here
+                </p>
+              </div>
+            </div>
+            
+            <CardContent className="p-6 opacity-30">
+              <div className="flex items-center mb-4">
+                <img 
+                  src="https://images.unsplash.com/photo-1494790108755-2616c9b32b93?w=150&h=150&fit=crop&crop=face" 
+                  alt="Dr. Sarah Chen" 
+                  className="w-12 h-12 rounded-full mr-4"
+                />
+                <div>
+                  <h4 className="font-semibold text-gray-900 dark:text-white">Dr. Sarah Chen</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Senior Data Scientist, TechCorp</p>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
+              </div>
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+                ))}
+              </div>
+              <p className="text-gray-700 dark:text-gray-300 italic">
+                "Lokman's analytical approach to complex data problems is impressive. His ability to translate technical insights into business value makes him a valuable asset to any data team."
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>

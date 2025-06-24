@@ -3,18 +3,22 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import ProfessionalCertifications from './ProfessionalCertifications';
+import CompletedCertifications from './CompletedCertifications';
+import FutureLearningGoals from './FutureLearningGoals';
 
 const LearningProgressChart = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   // Course data from CompletedCertifications
   const allCourses = [
-    { category: "Data Analytics", count: 7 },
+    { category: "Data Analytics", count: 10 },
     { category: "Programming", count: 2 },
-    { category: "Business Intelligence", count: 3 },
-    { category: "Database", count: 1 },
+    { category: "Business Intelligence", count: 4 },
+    { category: "Database", count: 3 },
     { category: "Data Science", count: 2 },
-    { category: "Soft Skill", count: 2 }
+    { category: "Soft Skill", count: 2 },
+    { category: "Cloud Computing", count: 1 }
   ];
 
   const categoryColors = {
@@ -86,6 +90,10 @@ const LearningProgressChart = () => {
     );
   };
 
+  const handlePieClick = (data: any) => {
+    setSelectedCategory(data.name);
+  };
+
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
@@ -132,6 +140,8 @@ const LearningProgressChart = () => {
                     dataKey="value"
                     label={renderCustomLabel}
                     labelLine={false}
+                    onClick={handlePieClick}
+                    className="cursor-pointer"
                   >
                     {pieData.map((entry, index) => (
                       <Cell 
@@ -140,6 +150,7 @@ const LearningProgressChart = () => {
                         fillOpacity={entry.isSelected ? 1 : 0.3}
                         stroke={entry.isSelected ? entry.color : 'transparent'}
                         strokeWidth={entry.isSelected ? 2 : 0}
+                        className="hover:opacity-80 transition-opacity duration-200"
                       />
                     ))}
                   </Pie>
@@ -167,11 +178,12 @@ const LearningProgressChart = () => {
                   return (
                     <div 
                       key={course.category} 
-                      className={`flex items-center justify-between p-3 rounded-lg transition-all duration-300 ${
+                      className={`flex items-center justify-between p-3 rounded-lg transition-all duration-300 cursor-pointer ${
                         isVisible 
                           ? 'bg-gray-50 dark:bg-gray-700/50 opacity-100' 
                           : 'bg-gray-25 dark:bg-gray-800/30 opacity-30'
                       }`}
+                      onClick={() => setSelectedCategory(course.category)}
                     >
                       <div className="flex items-center space-x-3">
                         <div 
@@ -199,97 +211,11 @@ const LearningProgressChart = () => {
         </CardContent>
       </Card>
 
-      {/* This is where we need to conditionally render the filtered sections */}
+      {/* Filtered sections */}
       <div className="mt-12 space-y-8">
-        {selectedCategory === 'All' ? (
-          <>
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                All Professional Certifications
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Showing all professional certifications across all categories
-              </p>
-            </div>
-            
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                All Certifications & Courses
-              </h3>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">
-                    All Currently in Progress
-                  </h4>
-                  <p className="text-gray-600 dark:text-gray-300">
-                    All currently active courses and certifications
-                  </p>
-                </div>
-                <div>
-                  <h4 className="text-lg font-semibold text-green-600 dark:text-green-400 mb-2">
-                    All Completed
-                  </h4>
-                  <p className="text-gray-600 dark:text-gray-300">
-                    All completed courses and certifications
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                All Future Learning Goals
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                All planned learning goals across all categories
-              </p>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                {selectedCategory} Professional Certifications
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Professional certifications with {selectedCategory} label
-              </p>
-            </div>
-            
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                {selectedCategory} Certifications & Courses
-              </h3>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">
-                    {selectedCategory} Currently in Progress
-                  </h4>
-                  <p className="text-gray-600 dark:text-gray-300">
-                    Currently active courses and certifications with {selectedCategory} label
-                  </p>
-                </div>
-                <div>
-                  <h4 className="text-lg font-semibold text-green-600 dark:text-green-400 mb-2">
-                    {selectedCategory} Completed
-                  </h4>
-                  <p className="text-gray-600 dark:text-gray-300">
-                    Completed courses and certifications with {selectedCategory} label
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                {selectedCategory} Future Learning Goals
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Planned learning goals for {selectedCategory} category
-              </p>
-            </div>
-          </>
-        )}
+        <ProfessionalCertifications selectedCategory={selectedCategory} />
+        <CompletedCertifications selectedCategory={selectedCategory} />
+        <FutureLearningGoals selectedCategory={selectedCategory} />
       </div>
     </div>
   );

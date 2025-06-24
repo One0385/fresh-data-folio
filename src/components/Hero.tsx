@@ -55,65 +55,58 @@ const Hero = () => {
             />
           </div>
 
-          {/* Ask Me Anything Button - repositioned below picture */}
+          {/* Ask Me Anything Button - minimalist design */}
           <div className="mb-8">
             <Button 
               onClick={handleNGLClick}
-              className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105"
+              variant="outline"
+              className="group relative overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
             >
-              <span className="relative z-10 flex items-center">
+              <span className="relative z-10 flex items-center text-sm font-medium">
                 💬 Ask Me Anything
               </span>
-              {/* Animated light rays on hover */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-300/20 to-white/20 animate-pulse"></div>
-                <div className="absolute -inset-1 bg-gradient-to-r from-purple-400/30 to-pink-400/30 blur-sm animate-pulse"></div>
-                <div className="absolute -inset-2 bg-gradient-to-r from-purple-300/20 to-pink-300/20 blur-md animate-pulse"></div>
-              </div>
             </Button>
           </div>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+          {/* Clean minimalist button grid */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
             <ContactModal>
               <Button 
-                size="lg" 
-                className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-48"
+                variant="outline"
+                className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium"
                 onClick={() => trackButtonClick('Contact')}
               >
-                <FileText className="mr-2 h-5 w-5" />
+                <FileText className="mr-2 h-4 w-4" />
                 Get In Touch
               </Button>
             </ContactModal>
             <Link to="/projects">
               <Button 
-                variant="outline" 
-                size="lg" 
-                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 w-48"
+                variant="outline"
+                className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium"
                 onClick={() => trackButtonClick('View Projects')}
               >
-                <Eye className="mr-2 h-5 w-5" />
+                <Eye className="mr-2 h-4 w-4" />
                 View My Work
               </Button>
             </Link>
             <Link to="/experience">
               <Button 
-                variant="outline" 
-                size="lg" 
-                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 w-48"
+                variant="outline"
+                className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium"
                 onClick={() => trackButtonClick('View Experience')}
               >
-                <Briefcase className="mr-2 h-5 w-5" />
+                <Briefcase className="mr-2 h-4 w-4" />
                 Experience
               </Button>
             </Link>
             <Link to="/training">
               <Button 
-                variant="outline" 
-                size="lg" 
-                className="px-8 py-3 rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 w-48"
+                variant="outline"
+                className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium"
                 onClick={() => trackButtonClick('View Training')}
               >
-                <GraduationCap className="mr-2 h-5 w-5" />
+                <GraduationCap className="mr-2 h-4 w-4" />
                 Training
               </Button>
             </Link>
@@ -123,38 +116,38 @@ const Hero = () => {
           <div className="flex justify-center gap-4 mb-8">
             <SpotifyModal>
               <button 
-                className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+                className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
                 onClick={() => trackButtonClick('Spotify Profile')}
               >
-                <Music className="h-4 w-4 text-white group-hover:text-green-500 transition-colors duration-300" />
+                <Music className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-green-500 transition-colors duration-300" />
               </button>
             </SpotifyModal>
             <a 
               href="https://github.com/One0385" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center"
               onClick={() => trackButtonClick('GitHub Profile')}
             >
-              <Github className="h-4 w-4 text-white" />
+              <Github className="h-4 w-4 text-gray-700 dark:text-gray-300" />
             </a>
             <a 
               href="https://www.linkedin.com/in/lokman-hakim-muhd/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+              className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
               onClick={() => trackButtonClick('LinkedIn Profile')}
             >
-              <Linkedin className="h-4 w-4 text-white group-hover:text-blue-500 transition-colors duration-300" />
+              <Linkedin className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-blue-500 transition-colors duration-300" />
             </a>
             <a 
               href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-gray-800 dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+              className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
               onClick={() => trackButtonClick('Resume')}
             >
-              <FileText className="h-4 w-4 text-white group-hover:text-purple-500 transition-colors duration-300" />
+              <FileText className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-purple-500 transition-colors duration-300" />
             </a>
           </div>
           

@@ -47,6 +47,26 @@ const FloatingPageNav = () => {
   const scrollToSection = (sectionId: string) => {
     if (sectionId === 'hero') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (sectionId === 'skills') {
+      const element = document.getElementById('skills');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (sectionId === 'timeline') {
+      const element = document.getElementById('timeline');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (sectionId === 'about') {
+      const element = document.getElementById('about');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (sectionId === 'contact') {
+      const element = document.getElementById('contact');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     } else {
       const element = document.getElementById(sectionId);
       if (element) {
@@ -57,13 +77,13 @@ const FloatingPageNav = () => {
 
   return (
     <div className="fixed left-2 top-1/2 transform -translate-y-1/2 z-40 hidden md:block">
-      <div className={`bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 transition-all duration-300 ${
+      <div className={`bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 transition-all duration-300 ${
         isCollapsed ? 'w-12' : 'w-44'
       }`}>
         {/* Toggle button */}
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-white dark:bg-gray-800 rounded-full shadow-md border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
+          className="absolute -right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full shadow-sm border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-white dark:hover:bg-gray-800 transition-colors duration-200"
         >
           {isCollapsed ? (
             <ChevronRight className="h-3 w-3 text-gray-600 dark:text-gray-400" />
