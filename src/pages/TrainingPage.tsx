@@ -3,9 +3,6 @@ import FloatingNavigation from '@/components/FloatingNavigation';
 import TrainingHero from '@/components/training/TrainingHero';
 import LearningPhilosophy from '@/components/training/LearningPhilosophy';
 import LearningProgressChart from '@/components/training/LearningProgressChart';
-import ProfessionalCertifications from '@/components/training/ProfessionalCertifications';
-import CompletedCertifications from '@/components/training/CompletedCertifications';
-import FutureLearningGoals from '@/components/training/FutureLearningGoals';
 
 const TrainingPage = () => {
   return (
@@ -19,9 +16,6 @@ const TrainingPage = () => {
       <div className="container mx-auto px-6">
         <LearningPhilosophy />
         <LearningProgressChart />
-        <ProfessionalCertifications />
-        <CompletedCertifications />
-        <FutureLearningGoals />
       </div>
     </div>
   );
