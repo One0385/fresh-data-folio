@@ -1,8 +1,13 @@
+
 import { Target, Calendar, Wrench, Coffee, BookOpen, Clock, Lightbulb, Rocket } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FutureCertification, CategoryColors } from '@/types/training';
 
-const FutureLearningGoals = () => {
+interface FutureLearningGoalsProps {
+  selectedCategory?: string;
+}
+
+const FutureLearningGoals = ({ selectedCategory = 'All' }: FutureLearningGoalsProps) => {
   const futureCertifications: FutureCertification[] = [
     {
       title: "Microsoft Certified: Azure Fundamentals",
@@ -102,6 +107,11 @@ const FutureLearningGoals = () => {
     }
   ];
 
+  // Filter certifications based on selected category
+  const filteredCertifications = selectedCategory === 'All' 
+    ? futureCertifications 
+    : futureCertifications.filter(cert => cert.category === selectedCategory);
+
   const categoryColors: CategoryColors = {
     "Programming": "from-indigo-500 to-indigo-600",
     "Business Intelligence": "from-red-500 to-red-600",
@@ -130,6 +140,11 @@ const FutureLearningGoals = () => {
     return statuses[index % statuses.length];
   };
 
+  // Don't render the section if no certifications match the filter
+  if (filteredCertifications.length === 0) {
+    return null;
+  }
+
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
@@ -154,7 +169,7 @@ const FutureLearningGoals = () => {
       </div>
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {futureCertifications.map((cert, index) => {
+        {filteredCertifications.map((cert, index) => {
           const statusInfo = getStatusInfo(cert, index);
           const StatusIcon = statusInfo.icon;
           
