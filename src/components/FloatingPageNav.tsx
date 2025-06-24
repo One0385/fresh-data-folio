@@ -27,8 +27,65 @@ const FloatingPageNav = () => {
         return;
       }
       
+      // Check each section
       for (const section of sections.slice(1)) {
-        const element = document.getElementById(section.id);
+        let element = null;
+        
+        // Try to find the element by ID first
+        element = document.getElementById(section.id);
+        
+        // If not found, try alternative selectors based on content
+        if (!element) {
+          switch (section.id) {
+            case 'skills':
+              // Look for section containing "Technical Skills" in heading
+              element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+                h.textContent?.toLowerCase().includes('technical skills') ||
+                h.textContent?.toLowerCase().includes('skills')
+              )?.closest('section') as HTMLElement;
+              break;
+            case 'timeline':
+              // Look for section containing "Journey" in heading
+              element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+                h.textContent?.toLowerCase().includes('journey')
+              )?.closest('section') as HTMLElement;
+              break;
+            case 'about':
+              // Look for section containing "About" in heading
+              element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+                h.textContent?.toLowerCase().includes('about me') ||
+                h.textContent?.toLowerCase().includes('about')
+              )?.closest('section') as HTMLElement;
+              break;
+            case 'contact':
+              // Look for section containing "Connect" or "Contact" in heading
+              element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+                h.textContent?.toLowerCase().includes("let's connect") ||
+                h.textContent?.toLowerCase().includes('contact')
+              )?.closest('section') as HTMLElement;
+              break;
+            case 'projects':
+              // Look for section containing "Projects" in heading
+              element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+                h.textContent?.toLowerCase().includes('projects')
+              )?.closest('section') as HTMLElement;
+              break;
+            case 'testimonials':
+              // Look for section containing "Testimonials" in heading
+              element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+                h.textContent?.toLowerCase().includes('testimonials')
+              )?.closest('section') as HTMLElement;
+              break;
+            case 'blog':
+              // Look for section containing "Articles" in heading
+              element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+                h.textContent?.toLowerCase().includes('articles') ||
+                h.textContent?.toLowerCase().includes('blog')
+              )?.closest('section') as HTMLElement;
+              break;
+          }
+        }
+
         if (element) {
           const { offsetTop, offsetHeight } = element;
           if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
@@ -62,10 +119,10 @@ const FloatingPageNav = () => {
       switch (sectionId) {
         case 'skills':
           // Look for section containing "Technical Skills" or "Skills" in heading
-          element = document.querySelector('section h2')?.closest('section') as HTMLElement;
-          if (!element) {
-            element = document.querySelector('[class*="skills"]') as HTMLElement;
-          }
+          element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+            h.textContent?.toLowerCase().includes('technical skills') ||
+            h.textContent?.toLowerCase().includes('skills')
+          )?.closest('section') as HTMLElement;
           break;
         case 'timeline':
           // Look for section containing "Journey" in heading
@@ -76,14 +133,34 @@ const FloatingPageNav = () => {
         case 'about':
           // Look for section containing "About" in heading
           element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+            h.textContent?.toLowerCase().includes('about me') ||
             h.textContent?.toLowerCase().includes('about')
           )?.closest('section') as HTMLElement;
           break;
         case 'contact':
           // Look for section containing "Contact" or "Connect" in heading
           element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
-            h.textContent?.toLowerCase().includes('contact') || 
-            h.textContent?.toLowerCase().includes('connect')
+            h.textContent?.toLowerCase().includes("let's connect") ||
+            h.textContent?.toLowerCase().includes('contact')
+          )?.closest('section') as HTMLElement;
+          break;
+        case 'projects':
+          // Look for section containing "Projects" in heading
+          element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+            h.textContent?.toLowerCase().includes('projects')
+          )?.closest('section') as HTMLElement;
+          break;
+        case 'testimonials':
+          // Look for section containing "Testimonials" in heading
+          element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+            h.textContent?.toLowerCase().includes('testimonials')
+          )?.closest('section') as HTMLElement;
+          break;
+        case 'blog':
+          // Look for section containing "Articles" in heading
+          element = Array.from(document.querySelectorAll('h2, h3')).find(h => 
+            h.textContent?.toLowerCase().includes('articles') ||
+            h.textContent?.toLowerCase().includes('blog')
           )?.closest('section') as HTMLElement;
           break;
       }
@@ -94,12 +171,6 @@ const FloatingPageNav = () => {
       element.scrollIntoView({ behavior: 'smooth' });
     } else {
       console.error(`Could not find section: ${sectionId}`);
-      // Debug: Log all available sections
-      const allSections = Array.from(document.querySelectorAll('section')).map(s => ({
-        id: s.id,
-        classes: s.className
-      }));
-      console.log('Available sections:', allSections);
     }
   };
 

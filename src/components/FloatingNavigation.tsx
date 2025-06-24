@@ -31,7 +31,7 @@ const FloatingNavigation = () => {
           <Button
             variant="outline"
             size="icon"
-            className="rounded-full w-12 h-12 shadow-sm hover:shadow-md transition-all duration-300 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700"
+            className="rounded-full w-12 h-12 shadow-lg hover:shadow-xl transition-all duration-300 bg-white/20 dark:bg-gray-800/20 backdrop-blur-md border border-white/30 dark:border-gray-700/30"
           >
             <Home className="h-5 w-5 text-gray-700 dark:text-gray-300" />
           </Button>
@@ -41,7 +41,7 @@ const FloatingNavigation = () => {
         variant="outline"
         size="icon"
         onClick={handleThemeToggle}
-        className="rounded-full w-12 h-12 shadow-sm hover:shadow-md transition-all duration-300 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700"
+        className="rounded-full w-12 h-12 shadow-lg hover:shadow-xl transition-all duration-300 bg-white/20 dark:bg-gray-800/20 backdrop-blur-md border border-white/30 dark:border-gray-700/30"
       >
         {isDarkMode ? (
           <Sun className="h-5 w-5 text-yellow-500" />
