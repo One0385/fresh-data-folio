@@ -1,0 +1,157 @@
+
+import { useState, useRef } from 'react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { FileText } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import emailjs from '@emailjs/browser';
+import FeedbackTypeSelector from './FeedbackTypeSelector';
+import ScreenshotUpload from './ScreenshotUpload';
+
+interface FeedbackFormProps {
+  onClose: () => void;
+}
+
+const FeedbackForm = ({ onClose }: FeedbackFormProps) => {
+  const [feedbackType, setFeedbackType] = useState<'bug' | 'feature'>('bug');
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [includeScreenshot, setIncludeScreenshot] = useState(false);
+  const [screenshot, setScreenshot] = useState<File | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!title.trim() || !description.trim()) {
+      toast({
+        title: "Missing information",
+        description: "Please fill in both title and description.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const templateParams = {
+        from_title: feedbackType === 'bug' ? 'Bug Report' : 'Feature Request',
+        to_name: 'Lokman Hakim',
+        from_name: 'Portfolio Website Visitor',
+        from_email: 'visitor@portfolio.com',
+        subject: `${feedbackType === 'bug' ? 'Bug Report' : 'Feature Request'}: ${title}`,
+        message: `
+Type: ${feedbackType === 'bug' ? 'Bug Report' : 'Feature Request'}
+Title: ${title}
+Description: ${description}
+Include Screenshot: ${includeScreenshot ? 'Yes' : 'No'}
+System Info: ${navigator.userAgent}
+Current URL: ${window.location.href}
+Timestamp: ${new Date().toISOString()}
+        `.trim(),
+      };
+
+      await emailjs.send(
+        'service_0c1ga4m',
+        'template_6mt0c8n',
+        templateParams,
+        'J4bJcqIE4QcY7HsRH'
+      );
+
+      toast({
+        title: "Feedback sent!",
+        description: `Your ${feedbackType === 'bug' ? 'bug report' : 'feature request'} has been sent successfully.`,
+      });
+
+      // Reset form
+      setTitle('');
+      setDescription('');
+      setIncludeScreenshot(false);
+      setScreenshot(null);
+      onClose();
+    } catch (error) {
+      toast({
+        title: "Failed to send feedback",
+        description: "Please try again later or contact directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <>
+      <FeedbackTypeSelector 
+        feedbackType={feedbackType} 
+        onTypeChange={setFeedbackType} 
+      />
+
+      <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+        <div>
+          <label className="block text-sm font-medium mb-2">
+            Title
+          </label>
+          <Input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder={
+              feedbackType === 'bug' 
+                ? "What's not working?" 
+                : "What feature would you like?"
+            }
+            required
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium mb-2">
+            Description
+          </label>
+          <Textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder={
+              feedbackType === 'bug'
+                ? "Please describe what happened, what you expected to happen, and steps to reproduce."
+                : "Please describe the feature you would like to see."
+            }
+            rows={4}
+            required
+          />
+        </div>
+
+        <ScreenshotUpload
+          includeScreenshot={includeScreenshot}
+          onIncludeScreenshotChange={setIncludeScreenshot}
+          screenshot={screenshot}
+          onScreenshotChange={setScreenshot}
+        />
+
+        <div className="flex items-start space-x-2 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg">
+          <FileText className="h-4 w-4 mt-0.5 flex-shrink-0" />
+          <p>
+            System information will be automatically included to help {
+              feedbackType === 'bug' ? 'troubleshoot the issue' : 'enhance the website'
+            }.
+          </p>
+        </div>
+
+        <div className="flex gap-3 justify-end">
+          <Button type="button" variant="outline" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Sending...' : 'Submit Feedback'}
+          </Button>
+        </div>
+      </form>
+    </>
+  );
+};
+
+export default FeedbackForm;
