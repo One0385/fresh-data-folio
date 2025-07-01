@@ -59,7 +59,7 @@ Timestamp: ${new Date().toISOString()}
         'service_0c1ga4m',
         'template_6mt0c8n',
         templateParams,
-        'J4bJcqIE4QcY7HsRH'
+        'p8FiEabIOyAQoHFBA'
       );
 
       toast({
@@ -74,6 +74,7 @@ Timestamp: ${new Date().toISOString()}
       setScreenshot(null);
       onClose();
     } catch (error) {
+      console.error('EmailJS Error:', error);
       toast({
         title: "Failed to send feedback",
         description: "Please try again later or contact directly.",

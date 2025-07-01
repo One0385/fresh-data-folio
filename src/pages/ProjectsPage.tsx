@@ -1,6 +1,8 @@
+
 import { ExternalLink, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { useState, useMemo } from 'react';
 import FloatingNavigation from '@/components/FloatingNavigation';
 import MaintenanceDialog from '@/components/MaintenanceDialog';
@@ -10,6 +12,7 @@ const ProjectsPage = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogType, setDialogType] = useState<"github" | "demo" | "nda">("github");
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  const [selectedMainTools, setSelectedMainTools] = useState<string[]>([]);
 
   const handleButtonClick = (type: "github" | "demo" | "nda", projectTitle?: string) => {
     if (projectTitle === "IT Budget Management Dashboard") {
@@ -20,37 +23,52 @@ const ProjectsPage = () => {
     setDialogOpen(true);
   };
 
+  const mainTools = ["Power BI", "Microsoft Excel", "SQL", "Tableau", "Python", "R"];
+
   const projects = [
     {
       title: "Cultural-Sensitive Speech Emotion Recognition System",
       description: "Developed cross-cultural speech emotion recognition system analyzing audio features (MFCCs) from Malaysian, USA, and German datasets using machine learning models (MLP, KNN, SVM) to address cultural bias in AI systems. Achieved optimal performance with KNN model: 82% accuracy (USA), 79% (Malaysia), demonstrating cultural adaptation capabilities, while MLP excelled for German dataset (69% accuracy). Analyzed 4,000+ MFCCs and identified key cultural linguistic patterns affecting emotion detection.",
-      tech: ["Python", "Scikit-learn", "Librosa", "MLP", "KNN", "SVM"],
+      tech: ["Scikit-learn", "Librosa", "MLP", "KNN", "SVM"],
+      mainTool: "Python",
       image: "photo-1507003211169-0a1dd7228f2d",
-      demoUrl: "", // Leave empty if no demo available
+      demoUrl: "",
       status: "Completed",
       type: "Final Year Project"
     },
     {
       title: "E-commerce Gaming Mouse Sentiment Analysis",
       description: "Scraped and analyzed 1,000 gaming mouse reviews from Amazon using web scraping techniques, creating balanced dataset (35% negative, 30% neutral, 35% positive ratings). Implemented comparative sentiment analysis using VADER lexicon-based approach and DistilBERT transformer model, achieving 85% accuracy in sentiment classification. Identified key product features driving customer satisfaction and gained actionable insights for product improvement and marketing strategies.",
-      tech: ["Python", "Transformer", "Selenium", "VADER", "DistilBERT", "NLP", "NLTK"],
+      tech: ["Transformer", "Selenium", "VADER", "DistilBERT", "NLP", "NLTK"],
+      mainTool: "Python",
       image: "photo-1460925895917-afdab827c52f",
-      demoUrl: "", // Leave empty if no demo available
+      demoUrl: "",
       status: "Completed",
       type: "Data Science Project"
     },
     {
       title: "IT Budget Management Dashboard",
       description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities. Implemented automated dashboard refresh processes, reducing report generation time by 94% (from 4 hours to 15 minutes) and ensuring real-time data accuracy for executive decision-making. Developed Excel VBA automation to verify Flexera software installation across company infrastructure.",
-      tech: ["Power BI", "Excel VBA", "Data Visualization", "Business Intelligence"],
+      tech: ["Data Visualization", "Business Intelligence"],
+      mainTool: "Power BI",
       image: "photo-1551288049-bebda4e38f71",
-      demoUrl: "", // Leave empty if no demo available
+      demoUrl: "",
       status: "Completed",
       type: "Professional Project"
+    },
+    {
+      title: "Sales Performance Analytics Dashboard",
+      description: "Created comprehensive sales analytics dashboard using Tableau to visualize quarterly performance metrics, regional sales trends, and customer segmentation analysis. Integrated multiple data sources and implemented real-time data refresh capabilities for executive reporting.",
+      tech: ["Data Visualization", "Business Intelligence", "Analytics"],
+      mainTool: "Tableau",
+      image: "photo-1551288049-bebda4e38f71",
+      demoUrl: "",
+      status: "Completed",
+      type: "Sample Project"
     }
   ];
 
-  // Get all unique technologies for filtering
+  // Get all unique technologies for advanced filtering (excluding main tools)
   const allTechnologies = useMemo(() => {
     const techs = new Set<string>();
     projects.forEach(project => {
@@ -61,11 +79,24 @@ const ProjectsPage = () => {
 
   // Filter projects based on selected filters
   const filteredProjects = useMemo(() => {
-    if (selectedFilters.length === 0) return projects;
-    return projects.filter(project =>
-      selectedFilters.some(filter => project.tech.includes(filter))
-    );
-  }, [projects, selectedFilters]);
+    let filtered = projects;
+    
+    // Filter by main tools
+    if (selectedMainTools.length > 0) {
+      filtered = filtered.filter(project =>
+        selectedMainTools.includes(project.mainTool)
+      );
+    }
+    
+    // Filter by advanced technologies
+    if (selectedFilters.length > 0) {
+      filtered = filtered.filter(project =>
+        selectedFilters.some(filter => project.tech.includes(filter))
+      );
+    }
+    
+    return filtered;
+  }, [projects, selectedFilters, selectedMainTools]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
@@ -89,6 +120,9 @@ const ProjectsPage = () => {
               technologies={allTechnologies}
               selectedFilters={selectedFilters}
               onFilterChange={setSelectedFilters}
+              mainTools={mainTools}
+              selectedMainTools={selectedMainTools}
+              onMainToolsChange={setSelectedMainTools}
             />
 
             {/* Projects Grid */}
@@ -111,10 +145,13 @@ const ProjectsPage = () => {
                         {project.status}
                       </span>
                     </div>
-                    <div className="absolute top-4 left-4">
+                    <div className="absolute top-4 left-4 flex gap-2">
                       <span className="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
                         {project.type}
                       </span>
+                      <Badge className="bg-white/90 text-gray-800 hover:bg-white/90">
+                        {project.mainTool}
+                      </Badge>
                     </div>
                   </div>
                   
