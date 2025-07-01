@@ -45,13 +45,6 @@ const Hero = () => {
               <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6">
                 Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Lokman Hakim</span>
               </h1>
-              
-              {/* Wiggling "Hi! I'm Loki" message */}
-              <div className="absolute -top-8 -right-4 md:-right-8">
-                <div className="animate-wiggle bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-medium shadow-lg border-2 border-yellow-300 dark:border-yellow-700">
-                  Hi! I'm Loki 👋
-                </div>
-              </div>
             </div>
             
             <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
@@ -60,13 +53,20 @@ const Hero = () => {
               Passionate about turning data into actionable insights
             </p>
             
-            {/* Personal Photo */}
-            <div className="mb-8">
+            {/* Personal Photo with repositioned "Call me Loki!" message */}
+            <div className="mb-8 relative inline-block">
               <img 
                 src="/lovable-uploads/b0048fe1-18bd-426b-932a-b8d6b65c8bdb.png" 
                 alt="Lokman Hakim" 
                 className="w-48 h-48 mx-auto rounded-full object-cover shadow-xl border-4 border-white dark:border-gray-700"
               />
+              
+              {/* Repositioned "Call me Loki!" message to top right of picture */}
+              <div className="absolute -top-2 -right-2">
+                <div className="animate-wiggle bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-medium shadow-lg border-2 border-yellow-300 dark:border-yellow-700">
+                  Call me Loki! 👋
+                </div>
+              </div>
             </div>
 
             {/* Ask Me Anything Button */}
@@ -74,7 +74,7 @@ const Hero = () => {
               <Button 
                 onClick={handleNGLClick}
                 variant="outline"
-                className="group relative overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
+                className="group relative overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 hover:border-purple-300 dark:hover:border-purple-600"
               >
                 <span className="relative z-10 flex items-center text-sm font-medium">
                   💬 Ask Me Anything
@@ -82,12 +82,12 @@ const Hero = () => {
               </Button>
             </div>
             
-            {/* Clean minimalist button grid */}
+            {/* Clean minimalist button grid with enhanced hover effects */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
               <ContactModal>
                 <Button 
                   variant="outline"
-                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105"
+                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105 hover:border-blue-300 dark:hover:border-blue-600 hover:text-blue-600 dark:hover:text-blue-400"
                   onClick={() => trackButtonClick('Contact')}
                 >
                   <FileText className="mr-2 h-4 w-4" />
@@ -97,7 +97,7 @@ const Hero = () => {
               <Link to="/projects">
                 <Button 
                   variant="outline"
-                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105"
+                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105 hover:border-green-300 dark:hover:border-green-600 hover:text-green-600 dark:hover:text-green-400"
                   onClick={() => trackButtonClick('View Projects')}
                 >
                   <Eye className="mr-2 h-4 w-4" />
@@ -107,7 +107,7 @@ const Hero = () => {
               <Link to="/experience">
                 <Button 
                   variant="outline"
-                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105"
+                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105 hover:border-orange-300 dark:hover:border-orange-600 hover:text-orange-600 dark:hover:text-orange-400"
                   onClick={() => trackButtonClick('View Experience')}
                 >
                   <Briefcase className="mr-2 h-4 w-4" />
@@ -117,7 +117,7 @@ const Hero = () => {
               <Link to="/training">
                 <Button 
                   variant="outline"
-                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105"
+                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105 hover:border-teal-300 dark:hover:border-teal-600 hover:text-teal-600 dark:hover:text-teal-400"
                   onClick={() => trackButtonClick('View Training')}
                 >
                   <GraduationCap className="mr-2 h-4 w-4" />
@@ -140,10 +140,10 @@ const Hero = () => {
                 href="https://github.com/One0385" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center"
+                className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
                 onClick={() => trackButtonClick('GitHub Profile')}
               >
-                <Github className="h-4 w-4 text-gray-700 dark:text-gray-300" />
+                <Github className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors duration-300" />
               </a>
               <a 
                 href="https://www.linkedin.com/in/lokman-hakim-muhd/" 

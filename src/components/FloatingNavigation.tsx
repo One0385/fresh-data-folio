@@ -1,5 +1,5 @@
 
-import { Home, Moon, Sun, MessageSquare } from 'lucide-react';
+import { Home, Moon, Sun, Flag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Link, useLocation } from 'react-router-dom';
@@ -53,7 +53,7 @@ const FloatingNavigation = () => {
           onClick={handleFeedbackClick}
           className="rounded-full w-12 h-12 shadow-lg hover:shadow-xl transition-all duration-300 bg-white/20 dark:bg-gray-800/20 backdrop-blur-md border border-white/30 dark:border-gray-700/30"
         >
-          <MessageSquare className="h-5 w-5 text-gray-700 dark:text-gray-300" />
+          <Flag className="h-5 w-5 text-gray-700 dark:text-gray-300" />
         </Button>
         
         <Button

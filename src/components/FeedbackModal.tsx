@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Bug, Lightbulb, Camera, FileText, X } from 'lucide-react';
+import { Bug, Lightbulb, Upload, FileText, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import emailjs from '@emailjs/browser';
 
@@ -19,45 +19,43 @@ const FeedbackModal = ({ isOpen, onClose }: FeedbackModalProps) => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [includeScreenshot, setIncludeScreenshot] = useState(false);
-  const [screenshot, setScreenshot] = useState<string | null>(null);
+  const [screenshot, setScreenshot] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const captureScreenshot = async () => {
-    try {
-      // Create a canvas to capture the current page
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      
-      // Set canvas size to viewport size
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      
-      // Fill with white background
-      if (ctx) {
-        ctx.fillStyle = 'white';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        // Add text indicating screenshot placeholder
-        ctx.fillStyle = '#6b7280';
-        ctx.font = '16px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText('Screenshot captured successfully!', canvas.width / 2, canvas.height / 2);
-        ctx.fillText('(Preview not available in development)', canvas.width / 2, canvas.height / 2 + 30);
-      }
-      
-      setScreenshot(canvas.toDataURL());
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setScreenshot(file);
       toast({
-        title: "Screenshot captured!",
-        description: "Screenshot has been captured successfully.",
+        title: "Screenshot uploaded!",
+        description: "Screenshot has been uploaded successfully.",
       });
-    } catch (error) {
+    }
+  };
+
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const file = event.dataTransfer.files?.[0];
+    if (file && file.type.startsWith('image/')) {
+      setScreenshot(file);
       toast({
-        title: "Screenshot failed",
-        description: "Unable to capture screenshot. Please try again.",
-        variant: "destructive",
+        title: "Screenshot uploaded!",
+        description: "Screenshot has been uploaded successfully.",
       });
+    }
+  };
+
+  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+  };
+
+  const removeScreenshot = () => {
+    setScreenshot(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
     }
   };
 
@@ -94,8 +92,8 @@ Timestamp: ${new Date().toISOString()}
       };
 
       await emailjs.send(
-        'service_cjrvf0s',
-        'template_xu7hrzs',
+        'service_0c1ga4m',
+        'template_6mt0c8n',
         templateParams,
         'J4bJcqIE4QcY7HsRH'
       );
@@ -197,24 +195,40 @@ Timestamp: ${new Date().toISOString()}
             <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-4">
               {screenshot ? (
                 <div className="relative">
-                  <img src={screenshot} alt="Screenshot preview" className="w-full max-h-40 object-cover rounded" />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={captureScreenshot}
-                    className="absolute top-2 right-2"
-                  >
-                    <Camera className="h-4 w-4" />
-                  </Button>
+                  <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded">
+                    <div className="flex items-center space-x-2">
+                      <FileText className="h-4 w-4 text-gray-500" />
+                      <span className="text-sm text-gray-700 dark:text-gray-300">{screenshot.name}</span>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={removeScreenshot}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </div>
               ) : (
-                <div className="text-center py-8">
-                  <p className="text-gray-500 mb-4">Screenshot preview</p>
-                  <Button type="button" onClick={captureScreenshot} variant="outline">
-                    <Camera className="mr-2 h-4 w-4" />
-                    Capture Screenshot
+                <div 
+                  className="text-center py-8 cursor-pointer"
+                  onDrop={handleDrop}
+                  onDragOver={handleDragOver}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Upload className="mx-auto h-8 w-8 text-gray-400 mb-4" />
+                  <p className="text-gray-500 mb-2">Drop screenshot here or click to upload</p>
+                  <Button type="button" variant="outline" size="sm">
+                    Choose File
                   </Button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileUpload}
+                    className="hidden"
+                  />
                 </div>
               )}
             </div>

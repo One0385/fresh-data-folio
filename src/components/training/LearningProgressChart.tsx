@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, LineChart, Line, XAxis, YAxis, CartesianGrid, Legend } from 'recharts';
 import ProfessionalCertifications from './ProfessionalCertifications';
 import CompletedCertifications from './CompletedCertifications';
 import FutureLearningGoals from './FutureLearningGoals';
@@ -21,14 +21,74 @@ const LearningProgressChart = () => {
     { category: "Cloud Computing", count: 1 }
   ];
 
-  // Timeline data for the bar chart
+  // Timeline data for the line chart with category breakdown
   const timelineData = [
-    { month: 'Aug 2024', count: 1 },
-    { month: 'Oct 2024', count: 2 },
-    { month: 'Jan 2025', count: 2 },
-    { month: 'Apr 2025', count: 1 },
-    { month: 'May 2025', count: 8 },
-    { month: 'Jun 2025', count: 6 }
+    { 
+      month: 'Aug 2024', 
+      total: 1,
+      'Business Intelligence': 1,
+      'Data Analytics': 0,
+      'Database': 0,
+      'Programming': 0,
+      'Data Science': 0,
+      'Soft Skill': 0,
+      'Cloud Computing': 0
+    },
+    { 
+      month: 'Oct 2024', 
+      total: 2,
+      'Business Intelligence': 0,
+      'Data Analytics': 0,
+      'Database': 0,
+      'Programming': 0,
+      'Data Science': 0,
+      'Soft Skill': 2,
+      'Cloud Computing': 0
+    },
+    { 
+      month: 'Jan 2025', 
+      total: 2,
+      'Business Intelligence': 0,
+      'Data Analytics': 2,
+      'Database': 0,
+      'Programming': 0,
+      'Data Science': 0,
+      'Soft Skill': 0,
+      'Cloud Computing': 0
+    },
+    { 
+      month: 'Apr 2025', 
+      total: 1,
+      'Business Intelligence': 1,
+      'Data Analytics': 0,
+      'Database': 0,
+      'Programming': 0,
+      'Data Science': 0,
+      'Soft Skill': 0,
+      'Cloud Computing': 0
+    },
+    { 
+      month: 'May 2025', 
+      total: 8,
+      'Business Intelligence': 0,
+      'Data Analytics': 6,
+      'Database': 1,
+      'Programming': 1,
+      'Data Science': 0,
+      'Soft Skill': 0,
+      'Cloud Computing': 0
+    },
+    { 
+      month: 'Jun 2025', 
+      total: 6,
+      'Business Intelligence': 0,
+      'Data Analytics': 4,
+      'Database': 2,
+      'Programming': 0,
+      'Data Science': 0,
+      'Soft Skill': 0,
+      'Cloud Computing': 0
+    }
   ];
 
   const categoryColors = {
@@ -59,6 +119,14 @@ const LearningProgressChart = () => {
     color: categoryColors[course.category as keyof typeof categoryColors],
     isSelected: selectedCategory === 'All' || selectedCategory === course.category
   }));
+
+  // Filter timeline data based on selected category
+  const filteredTimelineData = selectedCategory === 'All' 
+    ? timelineData.map(item => ({ ...item, value: item.total }))
+    : timelineData.map(item => ({ 
+        ...item, 
+        value: item[selectedCategory as keyof typeof item] || 0 
+      }));
 
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
@@ -118,17 +186,31 @@ const LearningProgressChart = () => {
     setSelectedCategory(data.name);
   };
 
-  const handleBarClick = (data: any) => {
-    // Could implement month-based filtering here if needed
-    console.log('Bar clicked:', data);
-  };
-
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
         Learning Journey <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Overview</span>
       </h2>
       
+      {/* Global Filter */}
+      <div className="flex flex-wrap gap-2 justify-center mb-8">
+        {categories.map((category) => (
+          <Button
+            key={category}
+            size="sm"
+            variant={selectedCategory === category ? "default" : "outline"}
+            onClick={() => setSelectedCategory(category)}
+            className={`transition-all duration-300 ${
+              selectedCategory === category 
+                ? "bg-gradient-to-r from-blue-600 to-teal-600 text-white" 
+                : "hover:bg-blue-50 dark:hover:bg-blue-900/30"
+            }`}
+          >
+            {category}
+          </Button>
+        ))}
+      </div>
+
       <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto mb-8">
         {/* Course Distribution Chart */}
         <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in">
@@ -136,25 +218,6 @@ const LearningProgressChart = () => {
             <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
               Course Distribution by Category
             </CardTitle>
-            
-            {/* Filter buttons */}
-            <div className="flex flex-wrap gap-2 mt-4">
-              {categories.map((category) => (
-                <Button
-                  key={category}
-                  size="sm"
-                  variant={selectedCategory === category ? "default" : "outline"}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`transition-all duration-300 ${
-                    selectedCategory === category 
-                      ? "bg-gradient-to-r from-blue-600 to-teal-600 text-white" 
-                      : "hover:bg-blue-50 dark:hover:bg-blue-900/30"
-                  }`}
-                >
-                  {category}
-                </Button>
-              ))}
-            </div>
           </CardHeader>
           
           <CardContent>
@@ -254,7 +317,7 @@ const LearningProgressChart = () => {
           <CardContent>
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={timelineData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                <LineChart data={filteredTimelineData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
                   <XAxis 
                     dataKey="month" 
@@ -266,29 +329,25 @@ const LearningProgressChart = () => {
                     className="text-gray-600 dark:text-gray-400"
                   />
                   <Tooltip content={<TimelineTooltip />} />
-                  <Bar 
-                    dataKey="count" 
-                    fill="url(#colorGradient)"
-                    radius={[4, 4, 0, 0]}
-                    onClick={handleBarClick}
-                    className="cursor-pointer hover:opacity-80 transition-opacity duration-200"
+                  <Line 
+                    type="monotone"
+                    dataKey="value"
+                    stroke={selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6'}
+                    strokeWidth={3}
+                    dot={{ fill: selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6', strokeWidth: 2, r: 6 }}
+                    activeDot={{ r: 8, stroke: selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6', strokeWidth: 2 }}
+                    className="drop-shadow-sm"
                   />
-                  <defs>
-                    <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#14b8a6" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#0d9488" stopOpacity={0.6}/>
-                    </linearGradient>
-                  </defs>
-                </BarChart>
+                </LineChart>
               </ResponsiveContainer>
             </div>
             
             <div className="mt-4 text-center">
               <div className="text-2xl font-bold text-teal-600 dark:text-teal-400">
-                {timelineData.reduce((sum, month) => sum + month.count, 0)}
+                {filteredTimelineData.reduce((sum, month) => sum + month.value, 0)}
               </div>
               <div className="text-sm text-gray-600 dark:text-gray-300">
-                Total Courses Completed
+                {selectedCategory === 'All' ? 'Total Courses' : `${selectedCategory} Courses`} Completed
               </div>
             </div>
           </CardContent>
