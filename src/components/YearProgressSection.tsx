@@ -1,0 +1,148 @@
+
+import { Card, CardContent } from '@/components/ui/card';
+import { Calendar, TrendingUp } from 'lucide-react';
+
+const YearProgressSection = () => {
+  // Calculate the current progress of 2025
+  const now = new Date();
+  const startOfYear = new Date(2025, 0, 1);
+  const endOfYear = new Date(2025, 11, 31);
+  const totalDays = (endOfYear.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24);
+  const daysPassed = (now.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24);
+  const progressPercent = Math.min(Math.max((daysPassed / totalDays) * 100, 0), 100);
+
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+
+  const currentMonth = now.getMonth();
+
+  return (
+    <section className="py-16 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-800 dark:to-blue-900">
+      <div className="container mx-auto px-6">
+        <Card className="max-w-4xl mx-auto shadow-xl border-0 dark:bg-gray-800/50 backdrop-blur-sm">
+          <CardContent className="p-8">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                2025: The Year of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Beautiful Chaos</span> 🎭
+              </h2>
+              <p className="text-gray-600 dark:text-gray-300 text-lg">
+                Because organized chaos is still chaos, right? 😅
+              </p>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="mb-8">
+              <div className="flex justify-between items-center mb-4">
+                <div className="flex items-center space-x-2">
+                  <Calendar className="h-5 w-5 text-blue-600" />
+                  <span className="font-semibold text-gray-900 dark:text-white">
+                    Year Progress
+                  </span>
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                    {progressPercent.toFixed(1)}%
+                  </div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400">
+                    completed
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative">
+                <div className="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-4 overflow-hidden">
+                  <div 
+                    className="bg-gradient-to-r from-blue-500 to-purple-600 h-4 rounded-full transition-all duration-1000 ease-out relative"
+                    style={{ width: `${progressPercent}%` }}
+                  >
+                    <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                  </div>
+                </div>
+                
+                {/* Current position indicator */}
+                <div 
+                  className="absolute top-0 transform -translate-x-1/2 -translate-y-1"
+                  style={{ left: `${progressPercent}%` }}
+                >
+                  <div className="bg-purple-600 text-white text-xs px-2 py-1 rounded-full shadow-lg">
+                    Currently we are here! 👋
+                  </div>
+                  <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-purple-600 mx-auto"></div>
+                </div>
+              </div>
+
+              {/* Month indicators */}
+              <div className="flex justify-between mt-6 text-xs text-gray-500 dark:text-gray-400">
+                {months.map((month, index) => (
+                  <div 
+                    key={month} 
+                    className={`text-center ${
+                      index <= currentMonth 
+                        ? 'text-blue-600 dark:text-blue-400 font-semibold' 
+                        : 'text-gray-400 dark:text-gray-600'
+                    }`}
+                  >
+                    <div className={`w-2 h-2 rounded-full mx-auto mb-1 ${
+                      index <= currentMonth 
+                        ? 'bg-blue-600 dark:bg-blue-400' 
+                        : 'bg-gray-300 dark:bg-gray-600'
+                    }`}></div>
+                    {month}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Fun Stats */}
+            <div className="grid md:grid-cols-3 gap-4 mb-8">
+              <div className="text-center p-4 bg-white/50 dark:bg-gray-700/50 rounded-lg">
+                <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+                  {Math.floor(daysPassed)}
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-300">
+                  Days Survived
+                </div>
+              </div>
+              <div className="text-center p-4 bg-white/50 dark:bg-gray-700/50 rounded-lg">
+                <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
+                  {Math.floor(totalDays - daysPassed)}
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-300">
+                  Days Remaining
+                </div>
+              </div>
+              <div className="text-center p-4 bg-white/50 dark:bg-gray-700/50 rounded-lg">
+                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                  ∞
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-300">
+                  Possibilities
+                </div>
+              </div>
+            </div>
+
+            {/* Phrases of Year 2025 */}
+            <div className="text-center">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center justify-center space-x-2">
+                <TrendingUp className="h-5 w-5 text-purple-600" />
+                <span>Phrases of Year 2025</span>
+              </h3>
+              <div className="bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 rounded-lg p-6">
+                <p className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 mb-2">
+                  "What if it all works out?"
+                </p>
+                <p className="text-gray-600 dark:text-gray-300 italic">
+                  Because optimism is the only rational response to chaos! ✨
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  );
+};
+
+export default YearProgressSection;

@@ -1,11 +1,13 @@
-
 import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
 import SpotifyModal from './SpotifyModal';
+import AskMeAnythingModal from './AskMeAnythingModal';
 
 const Hero = () => {
+  const [showAskModal, setShowAskModal] = useState(false);
+
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -22,141 +24,157 @@ const Hero = () => {
 
   const handleNGLClick = () => {
     trackButtonClick('Ask Me Anything');
-    window.open('https://ngl.link/loki20608', '_blank');
+    setShowAskModal(true);
   };
 
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-10 dark:opacity-20">
-        <div className="absolute top-20 left-20 w-32 h-32 bg-blue-600 rounded-full blur-xl"></div>
-        <div className="absolute bottom-20 right-20 w-48 h-48 bg-blue-700 rounded-full blur-xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500 rounded-full blur-2xl"></div>
-      </div>
-      
-      <div className="container mx-auto px-6 text-center relative z-10">
-        <div className="animate-fade-in">
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6">
-            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Lokman Hakim</span>
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Computer Science Graduate specializing in <span className="font-semibold text-blue-700 dark:text-blue-300">Big Data Analytics</span>
-            <br />
-            Passionate about turning data into actionable insights
-          </p>
-          
-          {/* Personal Photo */}
-          <div className="mb-8">
-            <img 
-              src="/lovable-uploads/b0048fe1-18bd-426b-932a-b8d6b65c8bdb.png" 
-              alt="Lokman Hakim" 
-              className="w-48 h-48 mx-auto rounded-full object-cover shadow-xl border-4 border-white dark:border-gray-700"
-            />
-          </div>
+    <>
+      <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900 relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0 opacity-10 dark:opacity-20">
+          <div className="absolute top-20 left-20 w-32 h-32 bg-blue-600 rounded-full blur-xl"></div>
+          <div className="absolute bottom-20 right-20 w-48 h-48 bg-blue-700 rounded-full blur-xl"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500 rounded-full blur-2xl"></div>
+        </div>
+        
+        <div className="container mx-auto px-6 text-center relative z-10">
+          <div className="animate-fade-in">
+            <div className="relative inline-block">
+              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6">
+                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Lokman Hakim</span>
+              </h1>
+              
+              {/* Wiggling "Hi! I'm Loki" message */}
+              <div className="absolute -top-8 -right-4 md:-right-8">
+                <div className="animate-wiggle bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-medium shadow-lg border-2 border-yellow-300 dark:border-yellow-700">
+                  Hi! I'm Loki 👋
+                </div>
+              </div>
+            </div>
+            
+            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+              Computer Science Graduate specializing in <span className="font-semibold text-blue-700 dark:text-blue-300">Big Data Analytics</span>
+              <br />
+              Passionate about turning data into actionable insights
+            </p>
+            
+            {/* Personal Photo */}
+            <div className="mb-8">
+              <img 
+                src="/lovable-uploads/b0048fe1-18bd-426b-932a-b8d6b65c8bdb.png" 
+                alt="Lokman Hakim" 
+                className="w-48 h-48 mx-auto rounded-full object-cover shadow-xl border-4 border-white dark:border-gray-700"
+              />
+            </div>
 
-          {/* Ask Me Anything Button - minimalist design */}
-          <div className="mb-8">
-            <Button 
-              onClick={handleNGLClick}
-              variant="outline"
-              className="group relative overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
-            >
-              <span className="relative z-10 flex items-center text-sm font-medium">
-                💬 Ask Me Anything
-              </span>
-            </Button>
-          </div>
-          
-          {/* Clean minimalist button grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
-            <ContactModal>
+            {/* Ask Me Anything Button */}
+            <div className="mb-8">
               <Button 
+                onClick={handleNGLClick}
                 variant="outline"
-                className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium"
-                onClick={() => trackButtonClick('Contact')}
+                className="group relative overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
               >
-                <FileText className="mr-2 h-4 w-4" />
-                Get In Touch
+                <span className="relative z-10 flex items-center text-sm font-medium">
+                  💬 Ask Me Anything
+                </span>
               </Button>
-            </ContactModal>
-            <Link to="/projects">
-              <Button 
-                variant="outline"
-                className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium"
-                onClick={() => trackButtonClick('View Projects')}
+            </div>
+            
+            {/* Clean minimalist button grid */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
+              <ContactModal>
+                <Button 
+                  variant="outline"
+                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105"
+                  onClick={() => trackButtonClick('Contact')}
+                >
+                  <FileText className="mr-2 h-4 w-4" />
+                  Get In Touch
+                </Button>
+              </ContactModal>
+              <Link to="/projects">
+                <Button 
+                  variant="outline"
+                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105"
+                  onClick={() => trackButtonClick('View Projects')}
+                >
+                  <Eye className="mr-2 h-4 w-4" />
+                  View My Work
+                </Button>
+              </Link>
+              <Link to="/experience">
+                <Button 
+                  variant="outline"
+                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105"
+                  onClick={() => trackButtonClick('View Experience')}
+                >
+                  <Briefcase className="mr-2 h-4 w-4" />
+                  Experience
+                </Button>
+              </Link>
+              <Link to="/training">
+                <Button 
+                  variant="outline"
+                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium hover:scale-105"
+                  onClick={() => trackButtonClick('View Training')}
+                >
+                  <GraduationCap className="mr-2 h-4 w-4" />
+                  Training
+                </Button>
+              </Link>
+            </div>
+            
+            {/* 4 circular buttons in a single line (1x4 grid) */}
+            <div className="flex justify-center gap-4 mb-8">
+              <SpotifyModal>
+                <button 
+                  className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+                  onClick={() => trackButtonClick('Spotify Profile')}
+                >
+                  <Music className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-green-500 transition-colors duration-300" />
+                </button>
+              </SpotifyModal>
+              <a 
+                href="https://github.com/One0385" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center"
+                onClick={() => trackButtonClick('GitHub Profile')}
               >
-                <Eye className="mr-2 h-4 w-4" />
-                View My Work
-              </Button>
-            </Link>
-            <Link to="/experience">
-              <Button 
-                variant="outline"
-                className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium"
-                onClick={() => trackButtonClick('View Experience')}
-              >
-                <Briefcase className="mr-2 h-4 w-4" />
-                Experience
-              </Button>
-            </Link>
-            <Link to="/training">
-              <Button 
-                variant="outline"
-                className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 text-sm font-medium"
-                onClick={() => trackButtonClick('View Training')}
-              >
-                <GraduationCap className="mr-2 h-4 w-4" />
-                Training
-              </Button>
-            </Link>
-          </div>
-          
-          {/* 4 circular buttons in a single line (1x4 grid) */}
-          <div className="flex justify-center gap-4 mb-8">
-            <SpotifyModal>
-              <button 
+                <Github className="h-4 w-4 text-gray-700 dark:text-gray-300" />
+              </a>
+              <a 
+                href="https://www.linkedin.com/in/lokman-hakim-muhd/" 
+                target="_blank" 
+                rel="noopener noreferrer"
                 className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
-                onClick={() => trackButtonClick('Spotify Profile')}
+                onClick={() => trackButtonClick('LinkedIn Profile')}
               >
-                <Music className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-green-500 transition-colors duration-300" />
-              </button>
-            </SpotifyModal>
-            <a 
-              href="https://github.com/One0385" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center"
-              onClick={() => trackButtonClick('GitHub Profile')}
-            >
-              <Github className="h-4 w-4 text-gray-700 dark:text-gray-300" />
-            </a>
-            <a 
-              href="https://www.linkedin.com/in/lokman-hakim-muhd/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
-              onClick={() => trackButtonClick('LinkedIn Profile')}
-            >
-              <Linkedin className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-blue-500 transition-colors duration-300" />
-            </a>
-            <a 
-              href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
-              onClick={() => trackButtonClick('Resume')}
-            >
-              <FileText className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-purple-500 transition-colors duration-300" />
-            </a>
-          </div>
-          
-          <div className="flex justify-center animate-bounce">
-            <ChevronDown className="h-8 w-8 text-gray-400 dark:text-gray-500" />
+                <Linkedin className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-blue-500 transition-colors duration-300" />
+              </a>
+              <a 
+                href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+                onClick={() => trackButtonClick('Resume')}
+              >
+                <FileText className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-purple-500 transition-colors duration-300" />
+              </a>
+            </div>
+            
+            <div className="flex justify-center animate-bounce">
+              <ChevronDown className="h-8 w-8 text-gray-400 dark:text-gray-500" />
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <AskMeAnythingModal 
+        isOpen={showAskModal} 
+        onClose={() => setShowAskModal(false)} 
+      />
+    </>
   );
 };
 

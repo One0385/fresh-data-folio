@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import ProfessionalCertifications from './ProfessionalCertifications';
 import CompletedCertifications from './CompletedCertifications';
 import FutureLearningGoals from './FutureLearningGoals';
@@ -12,13 +12,23 @@ const LearningProgressChart = () => {
 
   // Course data from CompletedCertifications
   const allCourses = [
-    { category: "Data Analytics", count: 10 },
-    { category: "Programming", count: 2 },
+    { category: "Data Analytics", count: 12 },
+    { category: "Database", count: 5 },
     { category: "Business Intelligence", count: 4 },
-    { category: "Database", count: 3 },
+    { category: "Programming", count: 2 },
     { category: "Data Science", count: 2 },
     { category: "Soft Skill", count: 2 },
     { category: "Cloud Computing", count: 1 }
+  ];
+
+  // Timeline data for the bar chart
+  const timelineData = [
+    { month: 'Aug 2024', count: 1 },
+    { month: 'Oct 2024', count: 2 },
+    { month: 'Jan 2025', count: 2 },
+    { month: 'Apr 2025', count: 1 },
+    { month: 'May 2025', count: 8 },
+    { month: 'Jun 2025', count: 6 }
   ];
 
   const categoryColors = {
@@ -67,6 +77,20 @@ const LearningProgressChart = () => {
     return null;
   };
 
+  const TimelineTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+          <p className="font-medium text-gray-900 dark:text-white">{label}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-300">
+            {payload[0].value} courses completed
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
   const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, name, value }: any) => {
     const RADIAN = Math.PI / 180;
     const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
@@ -94,122 +118,182 @@ const LearningProgressChart = () => {
     setSelectedCategory(data.name);
   };
 
+  const handleBarClick = (data: any) => {
+    // Could implement month-based filtering here if needed
+    console.log('Bar clicked:', data);
+  };
+
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
         Learning Journey <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Overview</span>
       </h2>
       
-      <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in max-w-4xl mx-auto">
-        <CardHeader>
-          <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-            Course Distribution by Category
-          </CardTitle>
+      <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto mb-8">
+        {/* Course Distribution Chart */}
+        <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in">
+          <CardHeader>
+            <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+              Course Distribution by Category
+            </CardTitle>
+            
+            {/* Filter buttons */}
+            <div className="flex flex-wrap gap-2 mt-4">
+              {categories.map((category) => (
+                <Button
+                  key={category}
+                  size="sm"
+                  variant={selectedCategory === category ? "default" : "outline"}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`transition-all duration-300 ${
+                    selectedCategory === category 
+                      ? "bg-gradient-to-r from-blue-600 to-teal-600 text-white" 
+                      : "hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                  }`}
+                >
+                  {category}
+                </Button>
+              ))}
+            </div>
+          </CardHeader>
           
-          {/* Filter buttons */}
-          <div className="flex flex-wrap gap-2 mt-4">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                size="sm"
-                variant={selectedCategory === category ? "default" : "outline"}
-                onClick={() => setSelectedCategory(category)}
-                className={`transition-all duration-300 ${
-                  selectedCategory === category 
-                    ? "bg-gradient-to-r from-blue-600 to-teal-600 text-white" 
-                    : "hover:bg-blue-50 dark:hover:bg-blue-900/30"
-                }`}
-              >
-                {category}
-              </Button>
-            ))}
-          </div>
-        </CardHeader>
-        
-        <CardContent>
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
-            {/* Pie Chart */}
+          <CardContent>
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              {/* Pie Chart */}
+              <div className="h-80">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={pieData}
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={100}
+                      dataKey="value"
+                      label={renderCustomLabel}
+                      labelLine={false}
+                      onClick={handlePieClick}
+                      className="cursor-pointer"
+                    >
+                      {pieData.map((entry, index) => (
+                        <Cell 
+                          key={`cell-${index}`} 
+                          fill={entry.color} 
+                          fillOpacity={entry.isSelected ? 1 : 0.3}
+                          stroke={entry.isSelected ? entry.color : 'transparent'}
+                          strokeWidth={entry.isSelected ? 2 : 0}
+                          className="hover:opacity-80 transition-opacity duration-200"
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip content={<CustomTooltip />} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+
+              {/* Statistics */}
+              <div className="space-y-4">
+                <div className="text-center mb-6">
+                  <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                    {totalCourses}
+                  </div>
+                  <div className="text-sm text-gray-600 dark:text-gray-300">
+                    {selectedCategory === 'All' ? 'Total Courses' : `${selectedCategory} Courses`}
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {allCourses.map((course, index) => {
+                    const isVisible = selectedCategory === 'All' || selectedCategory === course.category;
+                    const totalAllCourses = allCourses.reduce((sum, course) => sum + course.count, 0);
+                    
+                    return (
+                      <div 
+                        key={course.category} 
+                        className={`flex items-center justify-between p-3 rounded-lg transition-all duration-300 cursor-pointer ${
+                          isVisible 
+                            ? 'bg-gray-50 dark:bg-gray-700/50 opacity-100' 
+                            : 'bg-gray-25 dark:bg-gray-800/30 opacity-30'
+                        }`}
+                        onClick={() => setSelectedCategory(course.category)}
+                      >
+                        <div className="flex items-center space-x-3">
+                          <div 
+                            className="w-4 h-4 rounded-full"
+                            style={{ backgroundColor: categoryColors[course.category as keyof typeof categoryColors] }}
+                          ></div>
+                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {course.category}
+                          </span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <span className="text-sm font-bold text-gray-900 dark:text-white">
+                            {course.count}
+                          </span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                            ({((course.count / totalAllCourses) * 100).toFixed(1)}%)
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Learning Timeline Chart */}
+        <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in">
+          <CardHeader>
+            <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+              Learning Timeline
+            </CardTitle>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Monthly completion progress</p>
+          </CardHeader>
+          
+          <CardContent>
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={pieData}
-                    cx="50%"
-                    cy="50%"
-                    outerRadius={100}
-                    dataKey="value"
-                    label={renderCustomLabel}
-                    labelLine={false}
-                    onClick={handlePieClick}
-                    className="cursor-pointer"
-                  >
-                    {pieData.map((entry, index) => (
-                      <Cell 
-                        key={`cell-${index}`} 
-                        fill={entry.color} 
-                        fillOpacity={entry.isSelected ? 1 : 0.3}
-                        stroke={entry.isSelected ? entry.color : 'transparent'}
-                        strokeWidth={entry.isSelected ? 2 : 0}
-                        className="hover:opacity-80 transition-opacity duration-200"
-                      />
-                    ))}
-                  </Pie>
-                  <Tooltip content={<CustomTooltip />} />
-                </PieChart>
+                <BarChart data={timelineData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                  <XAxis 
+                    dataKey="month" 
+                    tick={{ fontSize: 12 }}
+                    className="text-gray-600 dark:text-gray-400"
+                  />
+                  <YAxis 
+                    tick={{ fontSize: 12 }}
+                    className="text-gray-600 dark:text-gray-400"
+                  />
+                  <Tooltip content={<TimelineTooltip />} />
+                  <Bar 
+                    dataKey="count" 
+                    fill="url(#colorGradient)"
+                    radius={[4, 4, 0, 0]}
+                    onClick={handleBarClick}
+                    className="cursor-pointer hover:opacity-80 transition-opacity duration-200"
+                  />
+                  <defs>
+                    <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#14b8a6" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#0d9488" stopOpacity={0.6}/>
+                    </linearGradient>
+                  </defs>
+                </BarChart>
               </ResponsiveContainer>
             </div>
-
-            {/* Legend and Statistics */}
-            <div className="space-y-4">
-              <div className="text-center mb-6">
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                  {totalCourses}
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
-                  {selectedCategory === 'All' ? 'Total Courses' : `${selectedCategory} Courses`}
-                </div>
+            
+            <div className="mt-4 text-center">
+              <div className="text-2xl font-bold text-teal-600 dark:text-teal-400">
+                {timelineData.reduce((sum, month) => sum + month.count, 0)}
               </div>
-
-              <div className="space-y-3">
-                {allCourses.map((course, index) => {
-                  const isVisible = selectedCategory === 'All' || selectedCategory === course.category;
-                  const totalAllCourses = allCourses.reduce((sum, course) => sum + course.count, 0);
-                  
-                  return (
-                    <div 
-                      key={course.category} 
-                      className={`flex items-center justify-between p-3 rounded-lg transition-all duration-300 cursor-pointer ${
-                        isVisible 
-                          ? 'bg-gray-50 dark:bg-gray-700/50 opacity-100' 
-                          : 'bg-gray-25 dark:bg-gray-800/30 opacity-30'
-                      }`}
-                      onClick={() => setSelectedCategory(course.category)}
-                    >
-                      <div className="flex items-center space-x-3">
-                        <div 
-                          className="w-4 h-4 rounded-full"
-                          style={{ backgroundColor: categoryColors[course.category as keyof typeof categoryColors] }}
-                        ></div>
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                          {course.category}
-                        </span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <span className="text-sm font-bold text-gray-900 dark:text-white">
-                          {course.count}
-                        </span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400">
-                          ({((course.count / totalAllCourses) * 100).toFixed(1)}%)
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="text-sm text-gray-600 dark:text-gray-300">
+                Total Courses Completed
               </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
 
       {/* Filtered sections */}
       <div className="mt-12 space-y-8">
