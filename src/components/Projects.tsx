@@ -1,4 +1,3 @@
-
 import { ExternalLink, BarChart3, Zap, Database, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -11,7 +10,6 @@ const Projects = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogType, setDialogType] = useState<"github" | "demo" | "nda">("github");
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
-  const [selectedMainTools, setSelectedMainTools] = useState<string[]>([]);
 
   const trackProjectInteraction = (action: string, projectTitle: string) => {
     if (typeof gtag !== 'undefined') {
@@ -34,14 +32,11 @@ const Projects = () => {
     setDialogOpen(true);
   };
 
-  const mainTools = ["Power BI", "Microsoft Excel", "SQL", "Tableau", "Python", "R"];
-
   const projects = [
     {
       title: "Cultural-Sensitive Speech Emotion Recognition",
       description: "Developed cross-cultural speech emotion recognition system analyzing audio features (MFCCs) from Malaysian, USA, and German datasets using machine learning models (MLP, KNN, SVM) to address cultural bias in AI systems.",
-      tech: ["Scikit-learn", "Librosa", "MLP", "KNN", "SVM"],
-      mainTool: "Python",
+      tech: ["Python", "Scikit-learn", "Librosa", "MLP", "KNN", "SVM"],
       icon: Zap,
       gradient: "from-yellow-400 to-orange-500",
       image: "photo-1507003211169-0a1dd7228f2d",
@@ -50,8 +45,7 @@ const Projects = () => {
     {
       title: "E-commerce Gaming Mouse Sentiment Analysis",
       description: "Scraped and analyzed 1,000 gaming mouse reviews from Amazon using web scraping techniques. Implemented comparative sentiment analysis using VADER lexicon-based approach and DistilBERT transformer model, achieving 85% accuracy.",
-      tech: ["Transformer", "Selenium", "VADER", "DistilBERT", "NLP", "NLTK"],
-      mainTool: "Python",
+      tech: ["Python", "Transformer", "Selenium", "VADER", "DistilBERT", "NLP", "NLTK"],
       icon: BarChart3,
       gradient: "from-blue-500 to-teal-500",
       image: "photo-1460925895917-afdab827c52f",
@@ -60,8 +54,7 @@ const Projects = () => {
     {
       title: "IT Budget Management Dashboard",
       description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities for FY2024.",
-      tech: ["Data Visualization", "Business Intelligence"],
-      mainTool: "Power BI",
+      tech: ["Power BI", "Excel VBA", "Data Visualization", "Business Intelligence"],
       icon: Database,
       gradient: "from-purple-500 to-indigo-500",
       image: "photo-1551288049-bebda4e38f71",
@@ -69,7 +62,7 @@ const Projects = () => {
     }
   ];
 
-  // Get all unique technologies for advanced filtering (excluding main tools)
+  // Get all unique technologies for filtering
   const allTechnologies = useMemo(() => {
     const techs = new Set<string>();
     projects.forEach(project => {
@@ -80,24 +73,11 @@ const Projects = () => {
 
   // Filter projects based on selected filters
   const filteredProjects = useMemo(() => {
-    let filtered = projects;
-    
-    // Filter by main tools
-    if (selectedMainTools.length > 0) {
-      filtered = filtered.filter(project =>
-        selectedMainTools.includes(project.mainTool)
-      );
-    }
-    
-    // Filter by advanced technologies
-    if (selectedFilters.length > 0) {
-      filtered = filtered.filter(project =>
-        selectedFilters.some(filter => project.tech.includes(filter))
-      );
-    }
-    
-    return filtered;
-  }, [projects, selectedFilters, selectedMainTools]);
+    if (selectedFilters.length === 0) return projects;
+    return projects.filter(project =>
+      selectedFilters.some(filter => project.tech.includes(filter))
+    );
+  }, [projects, selectedFilters]);
 
   return (
     <section id="projects" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
@@ -121,9 +101,6 @@ const Projects = () => {
             technologies={allTechnologies}
             selectedFilters={selectedFilters}
             onFilterChange={setSelectedFilters}
-            mainTools={mainTools}
-            selectedMainTools={selectedMainTools}
-            onMainToolsChange={setSelectedMainTools}
           />
           
           <div className="grid lg:grid-cols-3 gap-8">
@@ -140,11 +117,6 @@ const Projects = () => {
                     <div className={`w-12 h-12 rounded-full bg-white bg-opacity-20 flex items-center justify-center backdrop-blur-sm`}>
                       <project.icon className="h-6 w-6 text-white" />
                     </div>
-                  </div>
-                  <div className="absolute top-4 left-4">
-                    <Badge className="bg-white/90 text-gray-800 hover:bg-white/90">
-                      {project.mainTool}
-                    </Badge>
                   </div>
                 </div>
                 
