@@ -68,13 +68,13 @@ export const timelineData = [
   { 
     month: 'Jun 2025', 
     total: 6,
-    'Business Intelligence': 2,
+    'Business Intelligence': 0,
     'Data Analytics': 4,
     'Database': 2,
-    'Programming': 1,
-    'Data Science': 2,
+    'Programming': 0,
+    'Data Science': 0,
     'Soft Skill': 0,
-    'Cloud Computing': 1
+    'Cloud Computing': 0
   }
 ];
 
@@ -82,8 +82,11 @@ export const categoryColors = {
   "Programming": "#6366f1",
   "Business Intelligence": "#ef4444",
   "Data Analytics": "#14b8a6",
+  "Data Engineering": "#10b981",
   "Data Science": "#ec4899",
   "Cloud Computing": "#f59e0b",
   "Database": "#f97316",
+  "Artificial Intelligence": "#f43f5e",
+  "Machine Learning": "#8b5cf6",
   "Soft Skill": "#3b82f6"
 };

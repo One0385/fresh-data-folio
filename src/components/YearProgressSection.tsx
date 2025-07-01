@@ -3,13 +3,12 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Calendar, TrendingUp } from 'lucide-react';
 
 const YearProgressSection = () => {
-  // Calculate the current progress of 2025 using Malaysia Time (UTC+8)
+  // Calculate the current progress of 2025
   const now = new Date();
-  const malaysiaTime = new Date(now.getTime() + (8 * 60 * 60 * 1000)); // Add 8 hours for Malaysia timezone
   const startOfYear = new Date(2025, 0, 1);
   const endOfYear = new Date(2025, 11, 31);
   const totalDays = (endOfYear.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24);
-  const daysPassed = (malaysiaTime.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24);
+  const daysPassed = (now.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24);
   const progressPercent = Math.min(Math.max((daysPassed / totalDays) * 100, 0), 100);
 
   const months = [
@@ -17,7 +16,7 @@ const YearProgressSection = () => {
     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
   ];
 
-  const currentMonth = malaysiaTime.getMonth();
+  const currentMonth = now.getMonth();
 
   return (
     <section className="py-16 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-800 dark:to-blue-900">
@@ -52,11 +51,11 @@ const YearProgressSection = () => {
                 </div>
               </div>
 
-              <div className="relative mb-8">
-                {/* Current position indicator - positioned well above the progress bar */}
+              <div className="relative mb-6">
+                {/* Current position indicator - positioned above the progress bar */}
                 <div 
-                  className="absolute -top-16 md:-top-14 transform -translate-x-1/2 z-10"
-                  style={{ left: `${Math.max(10, Math.min(90, progressPercent))}%` }}
+                  className="absolute -top-12 transform -translate-x-1/2 z-10"
+                  style={{ left: `${progressPercent}%` }}
                 >
                   <div className="bg-purple-600 text-white text-xs px-2 py-1 rounded-full shadow-lg whitespace-nowrap">
                     Currently we are here! 👇🏻

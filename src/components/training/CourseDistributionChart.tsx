@@ -39,6 +39,28 @@ const CourseDistributionChart = ({ selectedCategory, onCategorySelect }: CourseD
     return null;
   };
 
+  const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, name, value }: any) => {
+    const RADIAN = Math.PI / 180;
+    const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+    const x = cx + radius * Math.cos(-midAngle * RADIAN);
+    const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+    if (window.innerWidth < 768 || value < 2) return null;
+
+    return (
+      <text 
+        x={x} 
+        y={y} 
+        fill="white" 
+        textAnchor={x > cx ? 'start' : 'end'} 
+        dominantBaseline="central"
+        className="text-xs font-medium"
+      >
+        {name}
+      </text>
+    );
+  };
+
   return (
     <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in">
       <CardHeader>
@@ -58,6 +80,8 @@ const CourseDistributionChart = ({ selectedCategory, onCategorySelect }: CourseD
                   cy="50%"
                   outerRadius={100}
                   dataKey="value"
+                  label={renderCustomLabel}
+                  labelLine={false}
                   onClick={(data) => onCategorySelect(data.name)}
                   className="cursor-pointer"
                 >
