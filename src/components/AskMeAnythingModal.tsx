@@ -1,21 +1,19 @@
-
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { MessageCircle, Clock, Instagram } from 'lucide-react';
-
 interface AskMeAnythingModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const AskMeAnythingModal = ({ isOpen, onClose }: AskMeAnythingModalProps) => {
+const AskMeAnythingModal = ({
+  isOpen,
+  onClose
+}: AskMeAnythingModalProps) => {
   const handleSendMessage = () => {
     window.open('https://ngl.link/loki20608', '_blank');
     onClose();
   };
-
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+  return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-center">
@@ -57,14 +55,12 @@ const AskMeAnythingModal = ({ isOpen, onClose }: AskMeAnythingModalProps) => {
             <Button variant="outline" onClick={onClose} className="flex-1">
               Maybe Later
             </Button>
-            <Button onClick={handleSendMessage} className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+            <Button onClick={handleSendMessage} className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-slate-50">
               Send Message Anonymously
             </Button>
           </div>
         </div>
       </DialogContent>
-    </Dialog>
-  );
+    </Dialog>;
 };
-
 export default AskMeAnythingModal;
