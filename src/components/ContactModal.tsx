@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -8,18 +7,17 @@ import { Label } from '@/components/ui/label';
 import { Mail, Loader2, AlertCircle, CheckCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import emailjs from '@emailjs/browser';
-
 interface ContactModalProps {
   children: React.ReactNode;
 }
-
 interface FormErrors {
   name?: string;
   email?: string;
   message?: string;
 }
-
-const ContactModal = ({ children }: ContactModalProps) => {
+const ContactModal = ({
+  children
+}: ContactModalProps) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -28,8 +26,9 @@ const ContactModal = ({ children }: ContactModalProps) => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-
+  const {
+    toast
+  } = useToast();
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
@@ -54,45 +53,40 @@ const ContactModal = ({ children }: ContactModalProps) => {
     } else if (formData.message.trim().length < 10) {
       newErrors.message = 'Message must be at least 10 characters long';
     }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
     if (!validateForm()) {
       return;
     }
-
     setIsLoading(true);
-
     try {
       const serviceId = 'service_43mrort';
       const templateId = 'template_nbvz7ys';
       const publicKey = 'p8FiEabIOyAQoHFBA';
-
       const templateParams = {
         from_name: formData.name,
         from_email: formData.email,
         message: formData.message,
         to_name: 'Lokman Hakim',
         name: formData.name,
-        time: new Date().toLocaleString(),
+        time: new Date().toLocaleString()
       };
-
       console.log('Sending email with template params:', templateParams);
-
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
-
       toast({
         title: "Message sent successfully!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
+        description: "Thank you for reaching out. I'll get back to you soon."
       });
 
       // Reset form and close modal
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({
+        name: '',
+        email: '',
+        message: ''
+      });
       setErrors({});
       setIsOpen(false);
 
@@ -109,15 +103,17 @@ const ContactModal = ({ children }: ContactModalProps) => {
       toast({
         title: "Failed to send message",
         description: "Please try again or contact me directly via email.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setIsLoading(false);
     }
   };
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
+    const {
+      name,
+      value
+    } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
@@ -131,9 +127,7 @@ const ContactModal = ({ children }: ContactModalProps) => {
       }));
     }
   };
-
-  return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+  return <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
@@ -147,87 +141,42 @@ const ContactModal = ({ children }: ContactModalProps) => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="name">Name *</Label>
-            <Input
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Your name"
-              disabled={isLoading}
-              className={errors.name ? 'border-red-500 focus:border-red-500' : ''}
-              aria-describedby={errors.name ? 'name-error' : undefined}
-            />
-            {errors.name && (
-              <div id="name-error" className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400">
+            <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Your name" disabled={isLoading} className={errors.name ? 'border-red-500 focus:border-red-500' : ''} aria-describedby={errors.name ? 'name-error' : undefined} />
+            {errors.name && <div id="name-error" className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400">
                 <AlertCircle className="h-3 w-3" />
                 {errors.name}
-              </div>
-            )}
+              </div>}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="email">Email *</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="your.email@example.com"
-              disabled={isLoading}
-              className={errors.email ? 'border-red-500 focus:border-red-500' : ''}
-              aria-describedby={errors.email ? 'email-error' : undefined}
-            />
-            {errors.email && (
-              <div id="email-error" className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400">
+            <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="your.email@example.com" disabled={isLoading} className={errors.email ? 'border-red-500 focus:border-red-500' : ''} aria-describedby={errors.email ? 'email-error' : undefined} />
+            {errors.email && <div id="email-error" className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400">
                 <AlertCircle className="h-3 w-3" />
                 {errors.email}
-              </div>
-            )}
+              </div>}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="message">Message *</Label>
-            <Textarea
-              id="message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Tell me about your project or opportunity..."
-              rows={4}
-              disabled={isLoading}
-              className={errors.message ? 'border-red-500 focus:border-red-500' : ''}
-              aria-describedby={errors.message ? 'message-error' : undefined}
-            />
-            {errors.message && (
-              <div id="message-error" className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400">
+            <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Tell me about your project or opportunity..." rows={4} disabled={isLoading} className={errors.message ? 'border-red-500 focus:border-red-500' : ''} aria-describedby={errors.message ? 'message-error' : undefined} />
+            {errors.message && <div id="message-error" className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400">
                 <AlertCircle className="h-3 w-3" />
                 {errors.message}
-              </div>
-            )}
+              </div>}
           </div>
 
-          <Button 
-            type="submit" 
-            className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 transition-all duration-300" 
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <>
+          <Button type="submit" disabled={isLoading} className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 transition-all duration-300 text-slate-50">
+            {isLoading ? <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Sending...
-              </>
-            ) : (
-              <>
+              </> : <>
                 <CheckCircle className="mr-2 h-4 w-4" />
                 Send Message
-              </>
-            )}
+              </>}
           </Button>
         </form>
       </DialogContent>
-    </Dialog>
-  );
+    </Dialog>;
 };
-
 export default ContactModal;
