@@ -67,8 +67,6 @@ Include Screenshot: ${includeScreenshot ? 'Yes' : 'No'}
 System Info: ${navigator.userAgent}
 Current URL: ${window.location.href}
 Timestamp: ${new Date().toISOString()}
-
-${screenshotBase64 ? `Screenshot: ${screenshotBase64}` : ''}
         `.trim(),
         screenshot_image: screenshotBase64 || '',
       };

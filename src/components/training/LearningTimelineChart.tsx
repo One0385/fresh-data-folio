@@ -1,13 +1,16 @@
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from 'recharts';
 import { timelineData, categoryColors } from './data/courseData';
 
 interface LearningTimelineChartProps {
   selectedCategory: string;
+  onMonthFilter?: (month: string, courses: string[]) => void;
 }
 
-const LearningTimelineChart = ({ selectedCategory }: LearningTimelineChartProps) => {
+const LearningTimelineChart = ({ selectedCategory, onMonthFilter }: LearningTimelineChartProps) => {
+  const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const filteredTimelineData = selectedCategory === 'All' 
     ? timelineData.map(item => ({ ...item, value: item.total }))
     : timelineData.map(item => ({ 
@@ -15,14 +18,85 @@ const LearningTimelineChart = ({ selectedCategory }: LearningTimelineChartProps)
         value: Number(item[selectedCategory as keyof typeof item]) || 0
       }));
 
+  // Define courses by month and category for filtering
+  const monthCourseDetails = {
+    'Aug 2024': {
+      'Business Intelligence': ['Microsoft Power BI Data Analyst']
+    },
+    'Oct 2024': {
+      'Soft Skill': ['Practical Leadership Skills', 'Master Confident Presentations']
+    },
+    'Jan 2025': {
+      'Data Science': ['Data Manipulation in KNIME', 'Introduction to KNIME']
+    },
+    'Apr 2025': {
+      'Business Intelligence': ['Power Query, Power Pivot & DAX']
+    },
+    'May 2025': {
+      'Data Analytics': ['Data Manipulation with pandas', 'Exploratory Data Analysis in Python', 'Introduction to Data Visualization with Seaborn', 'Introduction to Statistics in Python', 'Joining Data with pandas'],
+      'Database': ['MySQL Data Analysis'],
+      'Programming': ['Introduction to Python', 'Intermediate Python']
+    },
+    'Jun 2025': {
+      'Data Analytics': ['Data Analyst in Python Skill Track', 'Hypothesis Testing in Python', 'Sampling in Python'],
+      'Database': ['Introduction to SQL', 'Intermediate SQL', 'Joining Data in SQL']
+    }
+  };
+
+  const handleDotClick = (data: any) => {
+    const month = data.payload.month;
+    const monthData = monthCourseDetails[month as keyof typeof monthCourseDetails];
+    
+    if (monthData) {
+      let relevantCourses: string[] = [];
+      
+      if (selectedCategory === 'All') {
+        // Get all courses for that month
+        relevantCourses = Object.values(monthData).flat();
+      } else if (monthData[selectedCategory as keyof typeof monthData]) {
+        // Get courses for specific category
+        relevantCourses = monthData[selectedCategory as keyof typeof monthData] as string[];
+      }
+      
+      setSelectedMonth(month);
+      if (onMonthFilter) {
+        onMonthFilter(month, relevantCourses);
+      }
+    }
+  };
+
   const TimelineTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
+      const month = label;
+      const value = payload[0].value;
+      const monthData = monthCourseDetails[month as keyof typeof monthCourseDetails];
+      
+      let coursesList: string[] = [];
+      if (monthData) {
+        if (selectedCategory === 'All') {
+          coursesList = Object.values(monthData).flat();
+        } else if (monthData[selectedCategory as keyof typeof monthData]) {
+          coursesList = monthData[selectedCategory as keyof typeof monthData] as string[];
+        }
+      }
+      
       return (
-        <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 max-w-xs">
           <p className="font-medium text-gray-900 dark:text-white">{label}</p>
-          <p className="text-sm text-gray-600 dark:text-gray-300">
-            {payload[0].value} courses completed
+          <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+            {value} courses completed
           </p>
+          {coursesList.length > 0 && (
+            <div className="text-xs text-gray-500 dark:text-gray-400">
+              <p className="font-medium mb-1">Courses:</p>
+              <ul className="list-disc list-inside space-y-1">
+                {coursesList.map((course, index) => (
+                  <li key={index}>{course}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-blue-600 dark:text-blue-400 font-medium">Click to filter</p>
+            </div>
+          )}
         </div>
       );
     }
@@ -35,7 +109,7 @@ const LearningTimelineChart = ({ selectedCategory }: LearningTimelineChartProps)
         <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
           Learning Timeline
         </CardTitle>
-        <p className="text-sm text-gray-600 dark:text-gray-400">Monthly completion progress</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400">Monthly completion progress (completed courses only)</p>
       </CardHeader>
       
       <CardContent>
@@ -58,8 +132,19 @@ const LearningTimelineChart = ({ selectedCategory }: LearningTimelineChartProps)
                 dataKey="value"
                 stroke={selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6'}
                 strokeWidth={3}
-                dot={{ fill: selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6', strokeWidth: 2, r: 6 }}
-                activeDot={{ r: 8, stroke: selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6', strokeWidth: 2 }}
+                dot={{ 
+                  fill: selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6', 
+                  strokeWidth: 2, 
+                  r: 6,
+                  cursor: 'pointer'
+                }}
+                activeDot={{ 
+                  r: 8, 
+                  stroke: selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6', 
+                  strokeWidth: 2,
+                  cursor: 'pointer',
+                  onClick: handleDotClick
+                }}
                 className="drop-shadow-sm"
               />
             </LineChart>
@@ -72,6 +157,14 @@ const LearningTimelineChart = ({ selectedCategory }: LearningTimelineChartProps)
           </div>
           <div className="text-sm text-gray-600 dark:text-gray-300">
             {selectedCategory === 'All' ? 'Total Courses' : `${selectedCategory} Courses`} Completed
+          </div>
+          {selectedMonth && (
+            <div className="mt-2 text-xs text-blue-600 dark:text-blue-400">
+              Filtered by: {selectedMonth}
+            </div>
+          )}
+          <div className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+            💡 Click on any point to filter courses by month
           </div>
         </div>
       </CardContent>

@@ -45,6 +45,7 @@ const CourseDistributionChart = ({ selectedCategory, onCategorySelect }: CourseD
         <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
           Course Distribution by Category
         </CardTitle>
+        <p className="text-sm text-gray-600 dark:text-gray-400">Includes completed and ongoing courses</p>
       </CardHeader>
       
       <CardContent>
