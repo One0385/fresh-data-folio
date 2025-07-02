@@ -2,6 +2,7 @@
 import { ExternalLink, BarChart3, Zap, Database, Github } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
 import { useState, useMemo } from 'react';
 import MaintenanceDialog from '@/components/MaintenanceDialog';
