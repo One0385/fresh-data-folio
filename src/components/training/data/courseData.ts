@@ -67,7 +67,7 @@ export const timelineData = [
   },
   { 
     month: 'Jun 2025', 
-    total: 6,
+    total: 14,
     'Business Intelligence': 2,
     'Data Analytics': 4,
     'Database': 2,

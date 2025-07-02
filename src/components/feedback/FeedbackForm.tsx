@@ -23,6 +23,15 @@ const FeedbackForm = ({ onClose }: FeedbackFormProps) => {
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
+  const convertImageToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -38,12 +47,18 @@ const FeedbackForm = ({ onClose }: FeedbackFormProps) => {
     setIsSubmitting(true);
 
     try {
+      let screenshotBase64 = '';
+      if (includeScreenshot && screenshot) {
+        screenshotBase64 = await convertImageToBase64(screenshot);
+      }
+
       const templateParams = {
         from_title: feedbackType === 'bug' ? 'Bug Report' : 'Feature Request',
         to_name: 'Lokman Hakim',
         from_name: 'Portfolio Website Visitor',
         from_email: 'visitor@portfolio.com',
         subject: `${feedbackType === 'bug' ? 'Bug Report' : 'Feature Request'}: ${title}`,
+        time: new Date().toLocaleString(),
         message: `
 Type: ${feedbackType === 'bug' ? 'Bug Report' : 'Feature Request'}
 Title: ${title}
@@ -52,7 +67,10 @@ Include Screenshot: ${includeScreenshot ? 'Yes' : 'No'}
 System Info: ${navigator.userAgent}
 Current URL: ${window.location.href}
 Timestamp: ${new Date().toISOString()}
+
+${screenshotBase64 ? `Screenshot: ${screenshotBase64}` : ''}
         `.trim(),
+        screenshot_image: screenshotBase64 || '',
       };
 
       await emailjs.send(
