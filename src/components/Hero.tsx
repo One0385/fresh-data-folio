@@ -56,12 +56,12 @@ const Hero = () => {
             {/* Personal Photo with repositioned "Call me Loki!" message */}
             <div className="mb-8 relative inline-block">
               <img 
-                src="/lovable-uploads/b0048fe1-18bd-426b-932a-b8d6b65c8bdb.png" 
+                src="/lovable-uploads/b97139b3-4dfb-485c-a7d4-0d7106e30cd3.png" 
                 alt="Lokman Hakim" 
                 className="w-48 h-48 mx-auto rounded-full object-cover shadow-xl border-4 border-white dark:border-gray-700"
               />
               
-              {/* Repositioned "Call me Loki!" message to top right of picture */}
+              {/* Repositioned "Call me Loki!" message to top right corner of picture */}
               <div className="absolute -top-2 -right-2">
                 <div className="animate-wiggle bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-medium shadow-lg border-2 border-yellow-300 dark:border-yellow-700">
                   Call me Loki! 👋
@@ -69,14 +69,14 @@ const Hero = () => {
               </div>
             </div>
 
-            {/* Ask Me Anything Button */}
+            {/* Ask Me Anything Button with Rainbow Hover Effect */}
             <div className="mb-8">
               <Button 
                 onClick={handleNGLClick}
                 variant="outline"
-                className="group relative overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 hover:border-purple-300 dark:hover:border-purple-600"
+                className="group relative overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 hover:border-purple-300 dark:hover:border-purple-600 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-red-500 hover:via-yellow-500 hover:via-green-500 hover:via-blue-500 hover:via-indigo-500 hover:to-purple-500"
               >
-                <span className="relative z-10 flex items-center text-sm font-medium">
+                <span className="relative z-10 flex items-center text-sm font-medium group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-red-500 group-hover:via-yellow-500 group-hover:via-green-500 group-hover:via-blue-500 group-hover:via-indigo-500 group-hover:to-purple-500">
                   💬 Ask Me Anything
                 </span>
               </Button>
