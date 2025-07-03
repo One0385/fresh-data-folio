@@ -24,6 +24,14 @@ const ScreenshotUpload = ({
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
+      if (!file.type.startsWith('image/')) {
+        toast({
+          title: "Invalid file type",
+          description: "Please upload an image file.",
+          variant: "destructive",
+        });
+        return;
+      }
       onScreenshotChange(file);
       toast({
         title: "Screenshot uploaded!",
@@ -96,6 +104,7 @@ const ScreenshotUpload = ({
             >
               <Upload className="mx-auto h-8 w-8 text-gray-400 mb-4" />
               <p className="text-gray-500 mb-2">Drop screenshot here or click to upload</p>
+              <p className="text-xs text-gray-400 mb-2">Max size: 2MB • Recommended: 1920x1080 or smaller</p>
               <Button type="button" variant="outline" size="sm">
                 Choose File
               </Button>

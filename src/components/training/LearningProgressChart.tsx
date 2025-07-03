@@ -9,9 +9,15 @@ import FutureLearningGoals from './FutureLearningGoals';
 
 const LearningProgressChart = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [monthFilter, setMonthFilter] = useState<{ month: string; courses: string[] } | null>(null);
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
+    setMonthFilter(null); // Reset month filter when category changes
+  };
+
+  const handleMonthFilter = (month: string, courses: string[]) => {
+    setMonthFilter({ month, courses });
   };
 
   return (
@@ -34,13 +40,19 @@ const LearningProgressChart = () => {
         />
 
         {/* Learning Timeline Chart */}
-        <LearningTimelineChart selectedCategory={selectedCategory} />
+        <LearningTimelineChart 
+          selectedCategory={selectedCategory} 
+          onMonthFilter={handleMonthFilter}
+        />
       </div>
 
       {/* Filtered sections */}
-      <div className="mt-12 space-y-8">
+      <div className="mt-12 space-y-8" data-month-filter>
         <ProfessionalCertifications selectedCategory={selectedCategory} />
-        <CompletedCertifications selectedCategory={selectedCategory} />
+        <CompletedCertifications 
+          selectedCategory={selectedCategory} 
+          monthFilter={monthFilter}
+        />
         <FutureLearningGoals selectedCategory={selectedCategory} />
       </div>
     </div>

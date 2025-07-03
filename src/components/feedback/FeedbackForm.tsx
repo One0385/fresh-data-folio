@@ -23,6 +23,44 @@ const FeedbackForm = ({ onClose }: FeedbackFormProps) => {
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
+  const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
+  const RECOMMENDED_MAX_WIDTH = 1920;
+  const RECOMMENDED_MAX_HEIGHT = 1080;
+
+  const validateImageFile = (file: File): Promise<boolean> => {
+    return new Promise((resolve, reject) => {
+      if (file.size > MAX_FILE_SIZE) {
+        toast({
+          title: "File too large",
+          description: "Please choose an image smaller than 2MB for better email delivery.",
+          variant: "destructive",
+        });
+        resolve(false);
+        return;
+      }
+
+      const img = new Image();
+      img.onload = () => {
+        if (img.width > RECOMMENDED_MAX_WIDTH || img.height > RECOMMENDED_MAX_HEIGHT) {
+          toast({
+            title: "Large image detected",
+            description: `Image is ${img.width}x${img.height}. For best results, use images smaller than ${RECOMMENDED_MAX_WIDTH}x${RECOMMENDED_MAX_HEIGHT}.`,
+          });
+        }
+        resolve(true);
+      };
+      img.onerror = () => {
+        toast({
+          title: "Invalid image",
+          description: "Please upload a valid image file.",
+          variant: "destructive",
+        });
+        resolve(false);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  };
+
   const convertImageToBase64 = (file: File): Promise<string> => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -49,6 +87,11 @@ const FeedbackForm = ({ onClose }: FeedbackFormProps) => {
     try {
       let screenshotBase64 = '';
       if (includeScreenshot && screenshot) {
+        const isValid = await validateImageFile(screenshot);
+        if (!isValid) {
+          setIsSubmitting(false);
+          return;
+        }
         screenshotBase64 = await convertImageToBase64(screenshot);
       }
 

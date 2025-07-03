@@ -5,9 +5,10 @@ import { Course, CategoryColors } from '@/types/training';
 
 interface CompletedCertificationsProps {
   selectedCategory?: string;
+  monthFilter?: { month: string; courses: string[] } | null;
 }
 
-const CompletedCertifications = ({ selectedCategory = 'All' }: CompletedCertificationsProps) => {
+const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null }: CompletedCertificationsProps) => {
   const trackCertificateView = (certificateName: string) => {
     if (typeof gtag !== 'undefined') {
       gtag('event', 'view_certificate', {
@@ -243,14 +244,26 @@ const CompletedCertifications = ({ selectedCategory = 'All' }: CompletedCertific
     ? ongoingCourses 
     : ongoingCourses.filter(course => course.category === selectedCategory);
 
-  const filteredCompletedCourses = selectedCategory === 'All' 
+  let filteredCompletedCourses = selectedCategory === 'All' 
     ? courses 
     : courses.filter(course => course.category === selectedCategory);
+
+  // Apply month filter if active
+  if (monthFilter) {
+    filteredCompletedCourses = filteredCompletedCourses.filter(course => 
+      monthFilter.courses.includes(course.title)
+    );
+  }
 
   return (
     <div className="mb-16">
       <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
         Certifications & Courses
+        {monthFilter && (
+          <div className="text-base font-normal text-blue-600 dark:text-blue-400 mt-2">
+            Filtered by: {monthFilter.month} ({monthFilter.courses.length} courses)
+          </div>
+        )}
       </h2>
       
       {/* Ongoing Certification Cards */}

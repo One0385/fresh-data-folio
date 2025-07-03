@@ -1,12 +1,12 @@
-// COMPLETED + ONGOING COURSES (for pie chart)
+// COMPLETED COURSES ONLY (for pie chart)
 export const allCourses = [
-  { category: "Data Analytics", count: 8 }, // 7 completed + 1 ongoing
-  { category: "Database", count: 5 }, // 4 completed + 1 ongoing  
-  { category: "Business Intelligence", count: 4 }, // 2 completed + 2 ongoing
-  { category: "Programming", count: 2 }, // 2 completed + 0 ongoing
-  { category: "Data Science", count: 2 }, // 2 completed + 0 ongoing
-  { category: "Soft Skill", count: 2 }, // 2 completed + 0 ongoing
-  { category: "Cloud Computing", count: 1 } // 0 completed + 1 ongoing
+  { category: "Data Analytics", count: 8 }, // Data Analyst in Python Track, Hypothesis Testing, Sampling, Data Manipulation with pandas, Exploratory Data Analysis, Introduction to Data Visualization with Seaborn, Introduction to Statistics, Joining Data with pandas
+  { category: "Database", count: 4 }, // Introduction to SQL, Intermediate SQL, Joining Data in SQL, MySQL Data Analysis
+  { category: "Business Intelligence", count: 2 }, // Microsoft Power BI Data Analyst, Power Query Power Pivot & DAX  
+  { category: "Programming", count: 2 }, // Introduction to Python, Intermediate Python
+  { category: "Data Science", count: 2 }, // Data Manipulation in KNIME, Introduction to KNIME
+  { category: "Soft Skill", count: 2 }, // Practical Leadership Skills, Master Confident Presentations
+  { category: "Cloud Computing", count: 0 } // No completed courses yet
 ];
 
 // COMPLETED COURSES ONLY (for line chart) - Based on actual issued dates

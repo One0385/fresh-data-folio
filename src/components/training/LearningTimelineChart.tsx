@@ -43,7 +43,8 @@ const LearningTimelineChart = ({ selectedCategory, onMonthFilter }: LearningTime
     }
   };
 
-  const handleDotClick = (data: any) => {
+  const handleDotClick = (data: any, event: any) => {
+    event.stopPropagation();
     const month = data.payload.month;
     const monthData = monthCourseDetails[month as keyof typeof monthCourseDetails];
     
@@ -61,6 +62,12 @@ const LearningTimelineChart = ({ selectedCategory, onMonthFilter }: LearningTime
       setSelectedMonth(month);
       if (onMonthFilter) {
         onMonthFilter(month, relevantCourses);
+      }
+      
+      // Scroll to completed certifications section
+      const completedSection = document.querySelector('[data-month-filter]');
+      if (completedSection) {
+        completedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
   };
@@ -143,7 +150,9 @@ const LearningTimelineChart = ({ selectedCategory, onMonthFilter }: LearningTime
                   stroke: selectedCategory === 'All' ? '#14b8a6' : categoryColors[selectedCategory as keyof typeof categoryColors] || '#14b8a6', 
                   strokeWidth: 2,
                   cursor: 'pointer',
-                  onClick: handleDotClick
+                  onClick: handleDotClick,
+                  onMouseEnter: () => document.body.style.cursor = 'pointer',
+                  onMouseLeave: () => document.body.style.cursor = 'default'
                 }}
                 className="drop-shadow-sm"
               />
