@@ -111,6 +111,7 @@ const ScreenshotUpload = ({
               <input
                 ref={fileInputRef}
                 type="file"
+                name="screenshot_attachment"
                 accept="image/*"
                 onChange={handleFileUpload}
                 className="hidden"

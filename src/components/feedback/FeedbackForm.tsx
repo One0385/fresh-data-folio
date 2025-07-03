@@ -85,24 +85,41 @@ const FeedbackForm = ({ onClose }: FeedbackFormProps) => {
     setIsSubmitting(true);
 
     try {
-      let screenshotBase64 = '';
       if (includeScreenshot && screenshot) {
         const isValid = await validateImageFile(screenshot);
         if (!isValid) {
           setIsSubmitting(false);
           return;
         }
-        screenshotBase64 = await convertImageToBase64(screenshot);
       }
 
-      const templateParams = {
-        from_title: feedbackType === 'bug' ? 'Bug Report' : 'Feature Request',
-        to_name: 'Lokman Hakim',
-        from_name: 'Portfolio Website Visitor',
-        from_email: 'visitor@portfolio.com',
-        subject: `${feedbackType === 'bug' ? 'Bug Report' : 'Feature Request'}: ${title}`,
-        time: new Date().toLocaleString(),
-        message: `
+      // Use sendForm with the actual form element for file attachments
+      if (formRef.current) {
+        // Add hidden inputs for dynamic data
+        const hiddenInputs: HTMLInputElement[] = [];
+        
+        const addHiddenInput = (name: string, value: string) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          formRef.current!.appendChild(input);
+          hiddenInputs.push(input);
+        };
+
+        addHiddenInput('from_title', feedbackType === 'bug' ? 'Bug Report' : 'Feature Request');
+        addHiddenInput('to_name', 'Lokman Hakim');
+        addHiddenInput('from_name', 'Portfolio Website Visitor');
+        addHiddenInput('from_email', 'visitor@portfolio.com');
+        addHiddenInput('subject', `${feedbackType === 'bug' ? 'Bug Report' : 'Feature Request'}: ${title}`);
+        addHiddenInput('time', new Date().toLocaleString());
+        addHiddenInput('title', title);
+        addHiddenInput('description', description);
+        addHiddenInput('feedback_type', feedbackType);
+        addHiddenInput('system_info', navigator.userAgent);
+        addHiddenInput('current_url', window.location.href);
+        addHiddenInput('timestamp', new Date().toISOString());
+        addHiddenInput('message', `
 Type: ${feedbackType === 'bug' ? 'Bug Report' : 'Feature Request'}
 Title: ${title}
 Description: ${description}
@@ -110,16 +127,18 @@ Include Screenshot: ${includeScreenshot ? 'Yes' : 'No'}
 System Info: ${navigator.userAgent}
 Current URL: ${window.location.href}
 Timestamp: ${new Date().toISOString()}
-        `.trim(),
-        screenshot_image: screenshotBase64 || '',
-      };
+        `.trim());
 
-      await emailjs.send(
-        'service_0c1ga4m',
-        'template_6mt0c8n',
-        templateParams,
-        'p8FiEabIOyAQoHFBA'
-      );
+        await emailjs.sendForm(
+          'service_0c1ga4m',
+          'template_6mt0c8n',
+          formRef.current,
+          'p8FiEabIOyAQoHFBA'
+        );
+
+        // Clean up hidden inputs
+        hiddenInputs.forEach(input => input.remove());
+      }
 
       toast({
         title: "Feedback sent!",
