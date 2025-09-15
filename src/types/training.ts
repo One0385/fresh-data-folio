@@ -5,6 +5,11 @@ export interface Course {
   category: string;
   url: string;
   issuedDate?: string;
+  isPending?: boolean;
+  isPaused?: boolean;
+  description?: string;
+  endDate?: string;
+  progress?: number;
 }
 
 export interface FutureCertification {

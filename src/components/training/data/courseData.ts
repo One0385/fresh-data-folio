@@ -2,7 +2,7 @@
 export const allCourses = [
   { category: "Data Analytics", count: 8 }, // Data Analyst in Python Track, Hypothesis Testing, Sampling, Data Manipulation with pandas, Exploratory Data Analysis, Introduction to Data Visualization with Seaborn, Introduction to Statistics, Joining Data with pandas
   { category: "Database", count: 4 }, // Introduction to SQL, Intermediate SQL, Joining Data in SQL, MySQL Data Analysis
-  { category: "Business Intelligence", count: 2 }, // Microsoft Power BI Data Analyst, Power Query Power Pivot & DAX  
+  { category: "Business Intelligence", count: 3 }, // Microsoft Power BI Data Analyst, Power Query Power Pivot & DAX, Microsoft Certified Power BI Data Analyst Associate
   { category: "Programming", count: 2 }, // Introduction to Python, Intermediate Python
   { category: "Data Science", count: 2 }, // Data Manipulation in KNIME, Introduction to KNIME
   { category: "Soft Skill", count: 2 }, // Practical Leadership Skills, Master Confident Presentations
@@ -72,6 +72,17 @@ export const timelineData = [
     'Business Intelligence': 0,
     'Data Analytics': 3, // Data Analyst in Python Skill Track, Hypothesis Testing in Python, Sampling in Python
     'Database': 3, // Introduction to SQL, Intermediate SQL, Joining Data in SQL
+    'Programming': 0,
+    'Data Science': 0,
+    'Soft Skill': 0,
+    'Cloud Computing': 0
+  },
+  { 
+    month: 'Sep 2025', 
+    total: 1,
+    'Business Intelligence': 1, // Microsoft Certified Power BI Data Analyst Associate
+    'Data Analytics': 0,
+    'Database': 0,
     'Programming': 0,
     'Data Science': 0,
     'Soft Skill': 0,

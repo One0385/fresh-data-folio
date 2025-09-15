@@ -172,18 +172,18 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
       category: "Business Intelligence",
       url: "https://trainocate.com/certificate/46a0696f-f409-4189-b38c-fad486c88742",
       issuedDate: "Aug 2024"
+    },
+    {
+      title: "Microsoft Certified Power BI Data Analyst Associate",
+      provider: "MyMAHIR",
+      category: "Business Intelligence",
+      url: "#", // Will be updated when certificate is issued
+      issuedDate: "Sep 2025",
+      isPending: true
     }
   ];
 
   const ongoingCourses = [
-    {
-      title: "Microsoft Certified Power BI Data Analyst Associate",
-      provider: "Beyond4 & MyMAHIR",
-      category: "Business Intelligence",
-      description: "Currently brewing some Power BI magic! ☕✨ Stay tuned for the certificate reveal!",
-      endDate: "24th Aug 2025",
-      progress: calculateProgress('2025-06-14', '2025-08-24')
-    },
     {
       title: "AWS Certified Cloud Practitioner",
       provider: "Trainocate",
@@ -196,33 +196,28 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
       title: "Associate Data Analyst in SQL Skill Track",
       provider: "DataCamp",
       category: "Database",
-      description: "Mastering SQL skills for advanced data analysis! 🗄️",
-      endDate: "31st Dec 2025",
-      progress: calculateProgress('2025-01-01', '2025-12-31')
+      description: "🚫 PAUSED! My DataCamp membership expired and my wallet is crying! 💸 Will be back when I stop eating instant noodles! 🍜",
+      endDate: "TBD (when wallet recovers)",
+      progress: 20,
+      isPaused: true
     },
     {
       title: "Data Analyst in R Skill Track",
       provider: "DataCamp",
       category: "Data Analytics",
-      description: "Exploring the power of R for statistical analysis! 📊",
-      endDate: "31st Dec 2025",
-      progress: calculateProgress('2025-01-01', '2025-12-31')
-    },
-    {
-      title: "Data Analyst in Power BI Skill Track",
-      provider: "DataCamp",
-      category: "Business Intelligence",
-      description: "Advancing Power BI skills for better business insights! 💼",
-      endDate: "31st Dec 2025",
-      progress: calculateProgress('2025-01-01', '2025-12-31')
+      description: "🚫 PAUSED! Budget says no, but R says yes... eventually! 📊 Hibernating until funds are available! 💰",
+      endDate: "TBD (saving pennies)",
+      progress: 15,
+      isPaused: true
     },
     {
       title: "Data Analyst in Tableau Skill Track",
       provider: "DataCamp",
       category: "Data Analytics",
-      description: "Learning Tableau for stunning data visualizations! 🎨",
-      endDate: "31st Dec 2025",
-      progress: calculateProgress('2025-01-01', '2025-12-31')
+      description: "🚫 PAUSED! Tableau will have to wait while I master the art of budgeting! 🎨💸 Coming back stronger!",
+      endDate: "TBD (budget planning)",
+      progress: 10,
+      isPaused: true
     }
   ];
 
@@ -272,10 +267,10 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
           <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Currently In Progress</h3>
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             {filteredOngoingCourses.map((course, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-dashed border-yellow-300 dark:border-yellow-600 shadow-lg dark:bg-gray-800">
+              <Card key={index} className={`group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-dashed shadow-lg dark:bg-gray-800 ${course.isPaused ? 'border-red-300 dark:border-red-600' : 'border-yellow-300 dark:border-yellow-600'}`}>
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <Clock className="h-6 w-6 text-white animate-pulse" />
+                  <div className={`w-12 h-12 rounded-full bg-gradient-to-r flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 ${course.isPaused ? 'from-red-400 to-red-500' : 'from-yellow-400 to-orange-500'}`}>
+                    <Clock className={`h-6 w-6 text-white ${course.isPaused ? '' : 'animate-pulse'}`} />
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
                     {course.title}
@@ -289,12 +284,12 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
                   </p>
                   <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-2">
                     <div 
-                      className="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full transition-all duration-1000 ease-out"
+                      className={`h-2 rounded-full transition-all duration-1000 ease-out ${course.isPaused ? 'bg-gradient-to-r from-red-400 to-red-500' : 'bg-gradient-to-r from-yellow-400 to-orange-500'}`}
                       style={{ width: `${course.progress}%` }}
                     ></div>
                   </div>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {course.progress}% Complete • Ends on {course.endDate}
+                    {course.progress}% Complete • {course.isPaused ? '⏸️ Paused' : `Ends on ${course.endDate}`}
                   </p>
                 </CardContent>
               </Card>
@@ -325,16 +320,20 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
                   <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[course.category]} text-white mb-4`}>
                     <span className="font-bold">{course.category}</span>
                   </span>
-                  <Button 
+                   <Button 
                     size="sm" 
                     className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white"
                     onClick={() => {
+                      if (course.isPending) {
+                        alert("Certificate will be issued by MyMAHIR soon! 🎓 Stay tuned!");
+                        return;
+                      }
                       trackCertificateView(course.title);
                       window.open(course.url, '_blank');
                     }}
                   >
                     <ExternalLink className="mr-2 h-4 w-4 text-white" />
-                    View Certificate
+                    {course.isPending ? "Certificate Pending" : "View Certificate"}
                   </Button>
                 </CardContent>
               </Card>
