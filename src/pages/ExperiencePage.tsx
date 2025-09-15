@@ -27,11 +27,13 @@ const ExperiencePage = () => {
               <div className="relative h-48 md:h-40 bg-gradient-to-r from-blue-600 to-blue-700">
                 <div className="absolute inset-0 bg-black bg-opacity-20"></div>
                 
-                {/* Hong Leong Bank Logo Placeholder - positioned in top-right */}
+                {/* Hong Leong Bank Logo - positioned in top-right */}
                 <div className="absolute top-4 right-4 md:right-6 bg-white rounded-lg p-2 md:p-3 shadow-md">
-                  <div className="h-6 md:h-8 w-16 md:w-20 bg-gray-200 dark:bg-gray-300 rounded flex items-center justify-center text-xs font-medium text-gray-600">
-                    HLB Logo
-                  </div>
+                  <img 
+                    src="/src/assets/hong-leong-bank-logo.png"
+                    alt="Hong Leong Bank"
+                    className="h-6 md:h-8 w-auto object-contain"
+                  />
                 </div>
                 
                 {/* Company and Position Info - positioned in bottom-left */}

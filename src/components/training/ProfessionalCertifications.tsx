@@ -64,7 +64,7 @@ const ProfessionalCertifications = ({ selectedCategory = 'All' }: ProfessionalCe
             <CardContent className={`p-6 ${cert.isPassed ? '' : 'opacity-50'}`}>
               {cert.isPassed && cert.title.includes('Power BI') && (
                 <div className="flex justify-center mb-4">
-                  <img src={powerBiBadge} alt="Power BI Data Analyst Associate" className="h-16 w-16 object-contain" />
+                  <img src={powerBiBadge} alt="Power BI Data Analyst Associate" className="h-20 w-20 object-contain" />
                 </div>
               )}
               
