@@ -2,7 +2,7 @@
 import { Award, Wrench, Coffee, ExternalLink } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import microsoftBadge from '@/assets/microsoft-certified-badge.png';
+import powerBiBadge from '@/assets/power-bi-badge.png';
 
 interface ProfessionalCertificationsProps {
   selectedCategory?: string;
@@ -48,29 +48,6 @@ const ProfessionalCertifications = ({ selectedCategory = 'All' }: ProfessionalCe
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {filteredCertifications.map((cert, index) => (
           <Card key={index} className={`group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 relative overflow-hidden ${cert.isPassed ? '' : 'opacity-70'}`}>
-            {/* Success Overlay for Passed Certifications */}
-            {cert.isPassed && (
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500/10 to-blue-500/10 flex items-center justify-center z-10">
-                <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg p-6 border-2 border-dashed border-green-500 text-center">
-                  <img src={microsoftBadge} alt="Microsoft Certified" className="h-12 w-12 mx-auto mb-3" />
-                  <h4 className="font-bold text-green-800 dark:text-green-300 mb-2">CERTIFIED! 🎉</h4>
-                  <p className="text-sm text-green-700 dark:text-green-400 mb-3">
-                    {cert.description}
-                  </p>
-                  {cert.credentialUrl && (
-                    <Button 
-                      size="sm" 
-                      className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white"
-                      onClick={() => window.open(cert.credentialUrl, '_blank')}
-                    >
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      View Credential
-                    </Button>
-                  )}
-                </div>
-              </div>
-            )}
-
             {/* Under Maintenance Overlay for In Progress */}
             {!cert.isPassed && (
               <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 flex items-center justify-center z-10">
@@ -85,6 +62,12 @@ const ProfessionalCertifications = ({ selectedCategory = 'All' }: ProfessionalCe
             )}
             
             <CardContent className={`p-6 ${cert.isPassed ? '' : 'opacity-50'}`}>
+              {cert.isPassed && cert.title.includes('Power BI') && (
+                <div className="flex justify-center mb-4">
+                  <img src={powerBiBadge} alt="Power BI Data Analyst Associate" className="h-16 w-16 object-contain" />
+                </div>
+              )}
+              
               <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${cert.color} flex items-center justify-center mb-4`}>
                 <Award className="h-6 w-6 text-white" />
               </div>
@@ -97,10 +80,21 @@ const ProfessionalCertifications = ({ selectedCategory = 'All' }: ProfessionalCe
               <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${cert.color} text-white mb-4`}>
                 {cert.category}
               </span>
-              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
                 <Coffee className="mr-2 h-4 w-4" />
                 Status: {cert.status}
               </div>
+              
+              {cert.isPassed && cert.credentialUrl && (
+                <Button 
+                  size="sm" 
+                  className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white"
+                  onClick={() => window.open(cert.credentialUrl, '_blank')}
+                >
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  View Certificate
+                </Button>
+              )}
             </CardContent>
           </Card>
         ))}
