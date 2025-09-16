@@ -17,21 +17,21 @@ const About = () => {
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
           <div className="space-y-6">
-            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">My Journey</h3>
+            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">From Data Dreams to Digital Reality</h3>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              As a Computer Science graduate specializing in Big Data, I've gained comprehensive experience through 
-              my internship at Bank Islam Malaysia Berhad, where I developed automated reporting solutions and 
-              Power BI dashboards managing RM150 million in budget allocations, achieving 94% efficiency improvements.
+              What started as curiosity about how numbers tell stories has evolved into a journey of transforming complex data into meaningful business solutions. As a Computer Science graduate specializing in Big Data, I've discovered that the real magic happens when technology meets human insight.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              Currently serving as a Technology Graduate Trainee at Hong Leong Bank, I'm participating in a comprehensive 
-              2-year program across AI & Data, Cybersecurity, IT Service Management, and IT Lifecycle & Governance. 
-              This rotational experience is advancing my expertise in enterprise technology solutions and financial services innovation.
+              My adventure began at Bank Islam Malaysia Berhad, where I turned spreadsheet chaos into streamlined automated reporting solutions and Power BI dashboards. Managing RM150 million in budget allocations taught me that behind every data point is a decision that matters, and achieving 94% efficiency improvements showed me the tangible impact of good data storytelling.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              My academic journey includes achieving Dean's List recognition for 4 semesters and developing 
-              innovative projects like a cultural-sensitive speech emotion recognition system. I'm passionate 
-              about leveraging data science and machine learning to create meaningful business impact. Oh, and I'm a lasagna expert too!
+              Now, as a Technology Graduate Trainee at Hong Leong Bank, I'm diving deeper into the intersection of finance and technology through a comprehensive 2-year program spanning AI & Data, Cybersecurity, IT Service Management, and IT Lifecycle & Governance. Each rotation unveils new perspectives on how enterprise technology can drive innovation in financial services.
+            </p>
+            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              Beyond the technical achievements, like earning Dean's List recognition for 4 semesters and developing a cultural-sensitive speech emotion recognition system; I'm driven by a simple belief: data science and machine learning should create solutions that genuinely improve how businesses serve people.
+            </p>
+            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              When I'm not analyzing datasets or building dashboards, you'll find me perfecting my lasagna recipe (because even data scientists need a creative outlet that doesn't involve Python!).
             </p>
             
             <div className="space-y-3">
@@ -49,7 +49,7 @@ const About = () => {
               </div>
               <div className="flex items-center text-gray-600 dark:text-gray-300">
                 <Clock className="h-5 w-5 mr-2 text-orange-600 dark:text-orange-400" />
-                <span>Will be available for new opportunities in late 2027</span>
+                <span>Will be available for new opportunities in late 2028 or 2029</span>
               </div>
             </div>
           </div>
