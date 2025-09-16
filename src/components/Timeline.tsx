@@ -5,12 +5,21 @@ import { Card, CardContent } from '@/components/ui/card';
 const Timeline = () => {
   const timelineEvents = [
     {
+      year: "2025-Present",
+      title: "Technology Graduate Trainee",
+      description: "Participating in a comprehensive 2-year program across four core technology areas: AI & Data (Cloud Engineer), Cybersecurity, IT Service Management, and IT Lifecycle & Governance. Contributing to Hong Leong Bank's Digital-at-the-Core transformation while developing enterprise technology expertise in financial services.",
+      type: "professional",
+      icon: Briefcase,
+      color: "from-blue-500 to-blue-600",
+      organization: "Hong Leong Bank"
+    },
+    {
       year: "2025",
       title: "Graduated with Computer Science Degree",
       description: "Completed Bachelor of Computer Science (Honours) degree specializing in Big Data Analytics with second upper class (CGPA 3.48/4.00). Consistently achieved GPA above 3.5, earning Dean's List Award for 4 semesters. Final year project on cross-cultural speech emotion recognition achieved 82% accuracy.",
       type: "education",
       icon: GraduationCap,
-      color: "from-blue-500 to-blue-600"
+      color: "from-green-500 to-green-600"
     },
     {
       year: "2024-2025",
@@ -27,7 +36,7 @@ const Timeline = () => {
       description: "Developed Cultural-Sensitive Speech Emotion Recognition system achieving 82% accuracy, analyzing 4,000+ MFCCs to address cultural bias in emotion detection.",
       type: "project",
       icon: Code,
-      color: "from-green-500 to-green-600"
+      color: "from-orange-500 to-orange-600"
     }
   ];
 
