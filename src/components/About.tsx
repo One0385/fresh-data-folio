@@ -1,5 +1,6 @@
 
 import { MapPin, Search, Clock } from 'lucide-react';
+import animatedPhoto from '@/assets/animated-photo.png';
 
 const About = () => {
   return (
@@ -49,11 +50,11 @@ const About = () => {
           </div>
           
           <div className="relative">
-            <div className="w-full h-96 rounded-2xl overflow-hidden shadow-2xl">
+            <div className="w-full rounded-2xl overflow-hidden shadow-2xl bg-gray-100 dark:bg-gray-800">
               <img 
-                src="/src/assets/animated-photo.png" 
+                src={animatedPhoto} 
                 alt="One of my favorite moments"
-                className="w-full h-full object-cover"
+                className="w-full h-auto object-contain"
               />
             </div>
             <div className="mt-4 text-center">
