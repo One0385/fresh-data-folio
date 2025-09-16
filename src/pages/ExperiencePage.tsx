@@ -2,6 +2,7 @@
 import { Calendar, MapPin, Building2, TrendingUp, Clock, Zap } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import FloatingNavigation from '@/components/FloatingNavigation';
+import hongLeongBankLogo from '@/assets/hong-leong-bank-logo.png';
 
 const ExperiencePage = () => {
   return (
@@ -30,7 +31,7 @@ const ExperiencePage = () => {
                 {/* Hong Leong Bank Logo - positioned in top-right */}
                 <div className="absolute top-4 right-4 md:right-6 bg-white rounded-lg p-2 md:p-3 shadow-md">
                   <img 
-                    src="/src/assets/hong-leong-bank-logo.png"
+                    src={hongLeongBankLogo}
                     alt="Hong Leong Bank"
                     className="h-6 md:h-8 w-auto object-contain"
                   />

@@ -51,14 +51,14 @@ const About = () => {
           <div className="relative">
             <div className="w-full h-96 rounded-2xl overflow-hidden shadow-2xl">
               <img 
-                src="/lovable-uploads/2bb64bc4-92a9-4ee7-905b-f644500ce7d7.png" 
-                alt="Sky view representing endless possibilities"
+                src="/src/assets/animated-photo.png" 
+                alt="One of my favorite moments"
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="mt-4 text-center">
               <p className="text-sm text-gray-600 dark:text-gray-400 italic leading-relaxed">
-                "This sky's got nothin' on your eyes... let's ditch this digital canvas and find a real-life view... preferably one where I can actually see those eyes sparkle. Coffee & arts, photography, foodie, conquering the world – your call." ✨
+                "One of my fav moments. Anyone can love a thing because. That's as easy as putting a penny in your pocket. But to love something despite. To know the flaws and love them too. That is rare and pure and perfect."
               </p>
             </div>
           </div>
