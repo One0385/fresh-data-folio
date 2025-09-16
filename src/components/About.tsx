@@ -19,9 +19,14 @@ const About = () => {
           <div className="space-y-6">
             <h3 className="text-3xl font-bold text-gray-900 dark:text-white">My Journey</h3>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              As a Computer Science graduate specializing in Big Data, I've gained practical experience through 
-              internships at Bank Islam Malaysia Berhad, where I developed automated reporting solutions and 
-              Power BI dashboards managing RM150 million in budget allocations.
+              As a Computer Science graduate specializing in Big Data, I've gained comprehensive experience through 
+              my internship at Bank Islam Malaysia Berhad, where I developed automated reporting solutions and 
+              Power BI dashboards managing RM150 million in budget allocations, achieving 94% efficiency improvements.
+            </p>
+            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              Currently serving as a Technology Graduate Trainee at Hong Leong Bank, I'm participating in a comprehensive 
+              2-year program across AI & Data, Cybersecurity, IT Service Management, and IT Lifecycle & Governance. 
+              This rotational experience is advancing my expertise in enterprise technology solutions and financial services innovation.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
               My academic journey includes achieving Dean's List recognition for 4 semesters and developing 
@@ -36,7 +41,7 @@ const About = () => {
               </div>
               <div className="flex items-center text-gray-600 dark:text-gray-300">
                 <Search className="h-5 w-5 mr-2 text-green-600 dark:text-green-400" />
-                <span>Currently seeking entry-level permanent or contract position in data analytics and data science</span>
+                <span>Currently employed at Hong Leong Bank, upskilling expertise in data analytics and data science</span>
               </div>
               <div className="flex items-center text-gray-600 dark:text-gray-300">
                 <MapPin className="h-5 w-5 mr-2 text-purple-600 dark:text-purple-400" />
@@ -44,7 +49,7 @@ const About = () => {
               </div>
               <div className="flex items-center text-gray-600 dark:text-gray-300">
                 <Clock className="h-5 w-5 mr-2 text-orange-600 dark:text-orange-400" />
-                <span>Available: Immediately</span>
+                <span>Will be available for new opportunities in late 2027</span>
               </div>
             </div>
           </div>
