@@ -10,7 +10,7 @@ const AskMeAnythingModal = ({
   onClose
 }: AskMeAnythingModalProps) => {
   const handleSendMessage = () => {
-    window.open('https://ngl.link/loki20608', '_blank');
+    window.open('https://ngl.link/loki31692', '_blank');
     onClose();
   };
   return <Dialog open={isOpen} onOpenChange={onClose}>

@@ -180,6 +180,13 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
       url: "#", // Will be updated when certificate is issued
       issuedDate: "Sep 2025",
       isPending: true
+    },
+    {
+      title: "AWS Cloud Practitioner Essentials",
+      provider: "Trainocate",
+      category: "Cloud Computing",
+      url: "https://trainocate.com/certificate/2d2480db-45bf-437a-bdcf-c591eb9cec02",
+      issuedDate: "Dec 2025"
     }
   ];
 
