@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music } from 'lucide-react';
+import { ChevronDown, Github, Linkedin, FileText, GraduationCap, Eye, Briefcase, Music, Link2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
@@ -126,8 +126,16 @@ const Hero = () => {
               </Link>
             </div>
             
-            {/* 4 circular buttons in a single line (1x4 grid) */}
+            {/* 5 circular buttons in a single line (1x5 grid) */}
             <div className="flex justify-center gap-4 mb-8">
+              <Link to="/links">
+                <button 
+                  className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+                  onClick={() => trackButtonClick('Links Page')}
+                >
+                  <Link2 className="h-4 w-4 text-gray-700 dark:text-gray-300 group-hover:text-orange-500 transition-colors duration-300" />
+                </button>
+              </Link>
               <SpotifyModal>
                 <button 
                   className="w-12 h-12 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 flex items-center justify-center group"
