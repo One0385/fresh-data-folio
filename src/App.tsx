@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,6 +8,7 @@ import Index from "./pages/Index";
 import ProjectsPage from "./pages/ProjectsPage";
 import TrainingPage from "./pages/TrainingPage";
 import ExperiencePage from "./pages/ExperiencePage";
+import LinksPage from "./pages/LinksPage";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +24,7 @@ const App = () => (
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/training" element={<TrainingPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
+            <Route path="/links" element={<LinksPage />} />
           </Routes>
         </BrowserRouter>
       </TooltipProvider>

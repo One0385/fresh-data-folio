@@ -28,6 +28,16 @@ const ProfessionalCertifications = ({ selectedCategory = 'All' }: ProfessionalCe
       description: "Currently studying for CLF-C02... Cloud computing here I come! ☁️",
       color: "from-amber-500 to-amber-600",
       isPassed: false
+    },
+    {
+      title: "AZ-104: Microsoft Azure Administrator",
+      provider: "Microsoft",
+      category: "Cloud Computing",
+      status: "Coming Soon! 🔮",
+      description: "🏗️ Under construction! The architect is still learning how to read blueprints! 📐 Check back when Azure stops asking me 'Are you sure?' 😅",
+      color: "from-blue-500 to-blue-600",
+      isPassed: false,
+      isComingSoon: true
     }
   ];
 
@@ -51,9 +61,12 @@ const ProfessionalCertifications = ({ selectedCategory = 'All' }: ProfessionalCe
             {/* Under Maintenance Overlay for In Progress */}
             {!cert.isPassed && (
               <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 flex items-center justify-center z-10">
-                <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg p-6 border-2 border-dashed border-yellow-500 text-center">
+                <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg p-6 border-2 border-dashed border-yellow-500 text-center max-w-xs">
                   <Wrench className="h-8 w-8 text-yellow-600 mx-auto mb-3 animate-pulse" />
-                  <h4 className="font-bold text-yellow-800 dark:text-yellow-300 mb-2">Under Construction 🚧</h4>
+                  <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-1">
+                    {cert.title.split(':')[0]}
+                  </h4>
+                  <h5 className="font-semibold text-yellow-800 dark:text-yellow-300 mb-2">Under Construction 🚧</h5>
                   <p className="text-sm text-yellow-700 dark:text-yellow-400">
                     {cert.description}
                   </p>

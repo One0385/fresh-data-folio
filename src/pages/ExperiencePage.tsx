@@ -65,42 +65,61 @@ const ExperiencePage = () => {
                 <div className="space-y-6">
                   {/* Description */}
                   <div>
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
                       Starting a comprehensive 2-year program designed to develop well-rounded technology professionals within Hong Leong Bank's Group Technology Division. Gaining hands-on experience across four core areas through structured rotations:
                     </p>
                     
-                    <div className="space-y-3">
-                      <div className="flex gap-3 items-start">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
-                        <div>
-                          <span className="font-semibold text-gray-900 dark:text-white">AI & Data</span>
-                          <span className="text-gray-600 dark:text-gray-300"> (Sep 2025 - Nov 2025 - Cloud Engineer)</span>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {/* Cloud Engineer - Current Role */}
+                      <div className="bg-gradient-to-r from-blue-50 to-teal-50 dark:from-blue-900/30 dark:to-teal-900/30 p-4 rounded-xl border border-blue-200 dark:border-blue-700">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600 animate-pulse">
+                            Cloud Engineer
+                          </span>
+                          <span className="px-2 py-0.5 text-xs font-medium bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 rounded-full">Current</span>
                         </div>
+                        <p className="font-medium text-gray-800 dark:text-gray-200">AI & Data</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Sep 2025 - Nov 2025</p>
                       </div>
-                      <div className="flex gap-3 items-start">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
-                        <div>
-                          <span className="font-semibold text-gray-900 dark:text-white">IT Security Management/Cybersecurity</span>
-                          <span className="text-gray-600 dark:text-gray-300"> (Dec 2025 - Feb 2026)</span>
+                      
+                      {/* Solution Architecture - Active */}
+                      <div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 p-4 rounded-xl border border-purple-200 dark:border-purple-700">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
+                            Solution Architecture
+                          </span>
+                          <span className="px-2 py-0.5 text-xs font-medium bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full">Active</span>
                         </div>
+                        <p className="font-medium text-gray-800 dark:text-gray-200">IT Security Management/Cybersecurity</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Dec 2025 - Feb 2026</p>
                       </div>
-                      <div className="flex gap-3 items-start">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
-                        <div>
-                          <span className="font-semibold text-gray-900 dark:text-white">IT Service Management</span>
-                          <span className="text-gray-600 dark:text-gray-300"> (Mar 2026 - May 2026)</span>
+                      
+                      {/* Coming Soon - IT Service Management */}
+                      <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-dashed border-gray-300 dark:border-gray-600 opacity-60">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="text-lg font-bold text-gray-400 dark:text-gray-500">
+                            Coming Soon
+                          </span>
+                          <Clock className="h-4 w-4 text-gray-400" />
                         </div>
+                        <p className="font-medium text-gray-600 dark:text-gray-400">IT Service Management</p>
+                        <p className="text-sm text-gray-400 dark:text-gray-500">Mar 2026 - May 2026</p>
                       </div>
-                      <div className="flex gap-3 items-start">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
-                        <div>
-                          <span className="font-semibold text-gray-900 dark:text-white">IT Lifecycle & Governance</span>
-                          <span className="text-gray-600 dark:text-gray-300"> (Jun 2026 - Aug 2026)</span>
+                      
+                      {/* Coming Soon - IT Lifecycle & Governance */}
+                      <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-dashed border-gray-300 dark:border-gray-600 opacity-60">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="text-lg font-bold text-gray-400 dark:text-gray-500">
+                            Coming Soon
+                          </span>
+                          <Clock className="h-4 w-4 text-gray-400" />
                         </div>
+                        <p className="font-medium text-gray-600 dark:text-gray-400">IT Lifecycle & Governance</p>
+                        <p className="text-sm text-gray-400 dark:text-gray-500">Jun 2026 - Aug 2026</p>
                       </div>
                     </div>
                     
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed mt-4">
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed mt-6">
                       Applying academic foundation in Computer Science and Data Science to contribute to Hong Leong Bank's Digital-at-the-Core transformation while developing enterprise technology expertise in financial services.
                     </p>
                   </div>
