@@ -28,6 +28,15 @@ const ProfessionalCertifications = ({ selectedCategory = 'All' }: ProfessionalCe
       description: "Currently studying for CLF-C02... Cloud computing here I come! ☁️",
       color: "from-amber-500 to-amber-600",
       isPassed: false
+    },
+    {
+      title: "AZ-104: Microsoft Azure Administrator",
+      provider: "Microsoft",
+      category: "Cloud Computing",
+      status: "Coming Soon™ (still negotiating with my calendar!)",
+      description: "Azure is calling... but my schedule said 'new phone, who dis?' 📞☁️ Will answer eventually!",
+      color: "from-sky-500 to-sky-600",
+      isPassed: false
     }
   ];
 
