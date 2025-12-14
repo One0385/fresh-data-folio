@@ -34,13 +34,6 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
 
   const courses: Course[] = [
     {
-      title: "AWS Cloud Practitioner Essentials",
-      provider: "Trainocate",
-      category: "Cloud Computing",
-      url: "https://trainocate.com/certificate/2d2480db-45bf-437a-bdcf-c591eb9cec02",
-      issuedDate: "Dec 2024"
-    },
-    {
       title: "Data Analyst in Python Skill Track",
       provider: "DataCamp",
       category: "Data Analytics",

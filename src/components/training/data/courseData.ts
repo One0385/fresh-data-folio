@@ -6,7 +6,7 @@ export const allCourses = [
   { category: "Programming", count: 2 }, // Introduction to Python, Intermediate Python
   { category: "Data Science", count: 2 }, // Data Manipulation in KNIME, Introduction to KNIME
   { category: "Soft Skill", count: 2 }, // Practical Leadership Skills, Master Confident Presentations
-  { category: "Cloud Computing", count: 1 } // AWS Cloud Practitioner Essentials
+  { category: "Cloud Computing", count: 0 } // No completed courses yet
 ];
 
 // COMPLETED COURSES ONLY (for line chart) - Based on actual issued dates
@@ -32,17 +32,6 @@ export const timelineData = [
     'Data Science': 0,
     'Soft Skill': 2, // Practical Leadership Skills + Master Confident Presentations
     'Cloud Computing': 0
-  },
-  { 
-    month: 'Dec 2024', 
-    total: 1,
-    'Business Intelligence': 0,
-    'Data Analytics': 0,
-    'Database': 0,
-    'Programming': 0,
-    'Data Science': 0,
-    'Soft Skill': 0,
-    'Cloud Computing': 1 // AWS Cloud Practitioner Essentials
   },
   { 
     month: 'Jan 2025', 
