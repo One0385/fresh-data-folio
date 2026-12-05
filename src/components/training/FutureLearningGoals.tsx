@@ -10,6 +10,18 @@ interface FutureLearningGoalsProps {
 const FutureLearningGoals = ({ selectedCategory = 'All' }: FutureLearningGoalsProps) => {
   const futureCertifications: FutureCertification[] = [
     {
+      title: "Google Cloud Associate Cloud Engineer",
+      provider: "Google Cloud",
+      category: "Cloud Computing",
+      priority: "High"
+    },
+    {
+      title: "Google Cloud Professional Cloud Architect",
+      provider: "Google Cloud",
+      category: "Cloud Computing",
+      priority: "High"
+    },
+    {
       title: "Microsoft Certified: Azure Fundamentals",
       provider: "Microsoft",
       category: "Cloud Computing",

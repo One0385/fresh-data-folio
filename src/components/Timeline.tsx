@@ -5,38 +5,49 @@ import { Card, CardContent } from '@/components/ui/card';
 const Timeline = () => {
   const timelineEvents = [
     {
-      year: "2025-Present",
-      title: "Technology Graduate Trainee",
-      description: "Participating in a comprehensive 2-year program across four core technology areas: AI & Data (Cloud Engineer), Cybersecurity, IT Service Management, and IT Lifecycle & Governance. Contributing to Hong Leong Bank's Digital-at-the-Core transformation while developing enterprise technology expertise in financial services.",
+      year: "Aug 2026 – Present",
+      title: "Cloud Engineer",
+      description: "Driving two core pillars—Infrastructure/Platform Engineering and Development—leveraging Google Cloud Platform (GCP) and scalable cloud infrastructure to power enterprise banking operations.",
       type: "professional",
       icon: Briefcase,
-      color: "from-blue-500 to-blue-600",
-      organization: "Hong Leong Bank"
+      color: "from-blue-600 to-indigo-600",
+      organization: "Hong Leong Bank Berhad"
     },
     {
-      year: "2025",
-      title: "Graduated with Computer Science Degree",
-      description: "Completed Bachelor of Computer Science (Honours) degree specializing in Big Data Analytics with second upper class (CGPA 3.48/4.00). Consistently achieved GPA above 3.5, earning Dean's List Award for 4 semesters. Final year project on cross-cultural speech emotion recognition achieved 82% accuracy.",
+      year: "Sep 2025 – Sep 2026",
+      title: "Cloud, AI & Automation Engineer (Graduate Trainee)",
+      description: "Completed rotations across Cloud & AI Automation, Security Engineering, ITSM/AIOps, and IT Governance: architected a Gemini-powered Knowledge Error Database (KEDB), deployed a Loan Origination LLM chatbot, built Google Flows and Cisco ISE 100% SLA email agents, assessed global WAF vendors against BNM RMIT & MAS TPRM, and governed APAC GLPi rollout.",
+      type: "professional",
+      icon: Briefcase,
+      color: "from-blue-500 to-teal-500",
+      organization: "Hong Leong Bank Berhad"
+    },
+    {
+      year: "Sep 2025",
+      title: "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
+      description: "Earned Microsoft PL-300 certification alongside completing the MyMahir Data Analytics program and DataCamp's Data Analyst in Python Skill Track.",
       type: "education",
-      icon: GraduationCap,
-      color: "from-green-500 to-green-600"
+      icon: Award,
+      color: "from-amber-500 to-orange-500",
+      organization: "Microsoft"
     },
     {
-      year: "2024-2025",
+      year: "Sep 2024 – Jan 2025",
       title: "Digital Intern",
-      description: "Built interactive Power BI dashboards tracking RM150 million budget allocations. Reduced report generation time by 94% from 4 hours to 15 minutes.",
+      description: "Built interactive Power BI dashboards tracking RM150 million CAPEX/OPEX allocations—reducing report generation time by 94% (4 hours to 15 minutes)—and automated Flexera software audits with Excel VBA (98% time reduction).",
       type: "professional",
       icon: Briefcase,
       color: "from-purple-500 to-purple-600",
       organization: "Bank Islam Malaysia Berhad"
     },
     {
-      year: "2023-2024",
-      title: "Final Year Project Achievement",
-      description: "Developed Cultural-Sensitive Speech Emotion Recognition system achieving 82% accuracy, analyzing 4,000+ MFCCs to address cultural bias in emotion detection.",
-      type: "project",
-      icon: Code,
-      color: "from-orange-500 to-orange-600"
+      year: "Oct 2021 – Jan 2025",
+      title: "B.Sc. (Hons.) Computer Science — Big Data Analytics",
+      description: "Graduated with CGPA 3.48/4.00 and earned 4x Dean's List Awards (GPA > 3.5). Served as Secretary of the Computer Science Club (coordinating 5 events for 50+ attendees and mentoring 20 members) and built an 82%-accuracy Cross-Cultural Speech Emotion Recognition FYP.",
+      type: "education",
+      icon: GraduationCap,
+      color: "from-green-500 to-green-600",
+      organization: "Universiti Teknologi MARA (UiTM)"
     }
   ];
 

@@ -48,9 +48,9 @@ const Hero = () => {
             </div>
             
             <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Computer Science Graduate specializing in <span className="font-semibold text-blue-700 dark:text-blue-300">Big Data Analytics</span>
+              Cloud Engineer at <span className="font-semibold text-blue-700 dark:text-blue-300">Hong Leong Bank</span>
               <br />
-              Passionate about turning data into actionable insights
+              AIOps, GenAI Integrations &amp; Serverless Architecture
             </p>
             
             {/* Personal Photo with repositioned "Call me Loki!" message */}

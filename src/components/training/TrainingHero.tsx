@@ -12,7 +12,7 @@ const TrainingHero = () => {
           Continuous <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Learning</span>
         </h1>
         <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-          My commitment to professional development and staying current with evolving data technologies
+          My commitment to professional development and staying current with evolving cloud, AI, and data technologies
         </p>
       </div>
     </section>

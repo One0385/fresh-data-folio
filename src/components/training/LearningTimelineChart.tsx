@@ -29,8 +29,12 @@ const LearningTimelineChart = ({ selectedCategory, onMonthFilter }: LearningTime
     'Jan 2025': {
       'Data Science': ['Data Manipulation in KNIME', 'Introduction to KNIME']
     },
+    'Feb 2025': {
+      'Artificial Intelligence': ['BERSAMA MALAYSIA: Microsoft AI For All']
+    },
     'Apr 2025': {
-      'Business Intelligence': ['Power Query, Power Pivot & DAX']
+      'Business Intelligence': ['Power Query, Power Pivot & DAX'],
+      'Database': ['SQL (Basic)']
     },
     'May 2025': {
       'Data Analytics': ['Data Manipulation with pandas', 'Exploratory Data Analysis in Python', 'Introduction to Data Visualization with Seaborn', 'Introduction to Statistics in Python', 'Joining Data with pandas'],
@@ -40,6 +44,15 @@ const LearningTimelineChart = ({ selectedCategory, onMonthFilter }: LearningTime
     'Jun 2025': {
       'Data Analytics': ['Data Analyst in Python Skill Track', 'Hypothesis Testing in Python', 'Sampling in Python'],
       'Database': ['Introduction to SQL', 'Intermediate SQL', 'Joining Data in SQL']
+    },
+    'Jul 2025': {
+      'Database': ['SQL (Advanced)', 'SQL (Intermediate)', 'Data Manipulation in SQL']
+    },
+    'Sep 2025': {
+      'Business Intelligence': ['Microsoft Certified Power BI Data Analyst Associate']
+    },
+    'Dec 2025': {
+      'Cloud Computing': ['AWS Cloud Practitioner Essentials']
     }
   };
 

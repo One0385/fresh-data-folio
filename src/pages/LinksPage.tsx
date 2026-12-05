@@ -25,10 +25,10 @@ const LinksPage = () => {
         {/* Profile Text */}
         <div className="space-y-2">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-            Solution Architecture
+            Lokman Hakim (Loki)
           </h1>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            IT full timer, takaful & cooking part timer
+            Cloud Engineer @ Hong Leong Bank · Takaful &amp; Lasagna part-timer
           </p>
         </div>
 

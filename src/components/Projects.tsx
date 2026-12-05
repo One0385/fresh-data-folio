@@ -24,49 +24,58 @@ const Projects = () => {
     }
   };
 
-  const handleButtonClick = (type: "github" | "demo" | "nda", projectTitle?: string) => {
-    if (projectTitle === "IT Budget Management Dashboard") {
+  const handleButtonClick = (type: "github" | "demo" | "nda", projectTitle?: string, isNDA?: boolean, githubUrl?: string) => {
+    if (isNDA) {
       setDialogType("nda");
-      trackProjectInteraction('NDA Dialog', projectTitle);
-    } else {
-      setDialogType(type);
-      trackProjectInteraction(type === "github" ? 'GitHub Button' : 'Demo Button', projectTitle || 'Unknown Project');
+      trackProjectInteraction('NDA Dialog', projectTitle || 'Confidential Project');
+      setDialogOpen(true);
+      return;
     }
+    if (type === "github" && githubUrl) {
+      trackProjectInteraction('GitHub Link', projectTitle || 'Project');
+      window.open(githubUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setDialogType(type);
+    trackProjectInteraction(type === "github" ? 'GitHub Button' : 'Demo Button', projectTitle || 'Unknown Project');
     setDialogOpen(true);
   };
 
-  const mainTools = ["Power BI", "Microsoft Excel", "SQL", "Tableau", "Python", "R"];
+  const mainTools = ["GenAI & Apps Script", "Python", "Power BI", "SQL"];
 
   const projects = [
+    {
+      title: "AI-Powered Knowledge Error Database (KEDB)",
+      description: "Architected a Google Gemini-powered KEDB on Apps Script enabling natural-language search across historical incidents to surface verified workarounds and cut high-severity resolution times, paired with a multi-stage validation & approval portal.",
+      tech: ["Google Gemini", "Google Apps Script", "AIOps", "LLM Retrieval", "ITSM Automation"],
+      mainTool: "GenAI & Apps Script",
+      icon: Zap,
+      gradient: "from-blue-600 to-indigo-600",
+      image: "photo-1460925895917-afdab827c52f",
+      demoUrl: "",
+      isNDA: true
+    },
+    {
+      title: "IT Budget Management Dashboard",
+      description: "Built interactive Power BI dashboards tracking RM150 million CAPEX/OPEX allocations—accelerating reporting by 94% (4 hours to 15 minutes)—plus Excel VBA automation that reduced Flexera software audit time by 98%.",
+      tech: ["Power BI", "Excel VBA", "Data Visualization", "Business Intelligence"],
+      mainTool: "Power BI",
+      icon: Database,
+      gradient: "from-purple-500 to-indigo-500",
+      image: "photo-1551288049-bebda4e38f71",
+      demoUrl: "",
+      isNDA: true
+    },
     {
       title: "Cultural-Sensitive Speech Emotion Recognition",
       description: "Developed cross-cultural speech emotion recognition system analyzing audio features (MFCCs) from Malaysian, USA, and German datasets using machine learning models (MLP, KNN, SVM) to address cultural bias in AI systems.",
       tech: ["Scikit-learn", "Librosa", "MLP", "KNN", "SVM"],
       mainTool: "Python",
-      icon: Zap,
+      icon: BarChart3,
       gradient: "from-yellow-400 to-orange-500",
       image: "photo-1507003211169-0a1dd7228f2d",
-      demoUrl: ""
-    },
-    {
-      title: "E-commerce Gaming Mouse Sentiment Analysis",
-      description: "Scraped and analyzed 1,000 gaming mouse reviews from Amazon using web scraping techniques. Implemented comparative sentiment analysis using VADER lexicon-based approach and DistilBERT transformer model, achieving 85% accuracy.",
-      tech: ["Transformer", "Selenium", "VADER", "DistilBERT", "NLP", "NLTK"],
-      mainTool: "Python",
-      icon: BarChart3,
-      gradient: "from-blue-500 to-teal-500",
-      image: "photo-1460925895917-afdab827c52f",
-      demoUrl: ""
-    },
-    {
-      title: "IT Budget Management Dashboard",
-      description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities for FY2024.",
-      tech: ["Data Visualization", "Business Intelligence"],
-      mainTool: "Power BI",
-      icon: Database,
-      gradient: "from-purple-500 to-indigo-500",
-      image: "photo-1551288049-bebda4e38f71",
-      demoUrl: ""
+      demoUrl: "",
+      isNDA: false
     }
   ];
 
@@ -108,7 +117,7 @@ const Projects = () => {
             Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Projects</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
-            Real-world applications showcasing data science expertise and problem-solving skills
+            Real-world cloud, AIOps, generative AI, and data analytics solutions built for impact
           </p>
           <Link to="/projects">
             <Button variant="outline" className="hover:bg-gray-50 dark:hover:bg-gray-800">
@@ -176,7 +185,7 @@ const Projects = () => {
                       size="sm" 
                       variant="outline"
                       className="flex-1 hover:bg-gray-50 dark:hover:bg-gray-700"
-                      onClick={() => handleButtonClick("github", project.title)}
+                      onClick={() => handleButtonClick("github", project.title, project.isNDA)}
                     >
                       <Github className="mr-2 h-4 w-4" />
                       Code
@@ -184,7 +193,7 @@ const Projects = () => {
                     <Button 
                       size="sm" 
                       className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white"
-                      onClick={() => handleButtonClick("demo", project.title)}
+                      onClick={() => handleButtonClick("demo", project.title, project.isNDA)}
                     >
                       <ExternalLink className="mr-2 h-4 w-4 text-white" />
                       Demo

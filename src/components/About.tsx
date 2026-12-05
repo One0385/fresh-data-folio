@@ -1,5 +1,5 @@
 
-import { MapPin, Search, Clock } from 'lucide-react';
+import { MapPin, Briefcase, Cloud, Users } from 'lucide-react';
 import animatedPhoto from '@/assets/animated-photo.png';
 
 const About = () => {
@@ -11,45 +11,42 @@ const About = () => {
             About <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Me</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Computer Science graduate with hands-on experience in data analytics, business intelligence, and machine learning, passionate about solving real-world problems through innovative technology solutions.
+            I engineer custom AI, cloud, and serverless solutions that eliminate manual overhead, enforce strict banking compliance, and scale enterprise efficiency.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
           <div className="space-y-6">
-            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">From Data Dreams to Digital Reality</h3>
+            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">From Data Analytics to Cloud &amp; AIOps Engineering</h3>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              What started as curiosity about how numbers tell stories has evolved into a journey of transforming complex data into meaningful business solutions. As a Computer Science graduate specializing in Big Data, I've discovered that the real magic happens when technology meets human insight.
+              I specialize in bridging the gap between IT operations and strategic automation within highly regulated financial environments. As a Computer Science graduate from UiTM (Big Data Analytics, 4x Dean&apos;s List), I don&apos;t just maintain infrastructure—I architect automated workflows and generative AI integrations that slash turnaround times, neutralize human error, and guarantee SLA compliance.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              My adventure began at Bank Islam Malaysia Berhad, where I turned spreadsheet chaos into streamlined automated reporting solutions and Power BI dashboards. Managing RM150 million in budget allocations taught me that behind every data point is a decision that matters, and achieving 94% efficiency improvements showed me the tangible impact of good data storytelling.
+              My industry journey began at Bank Islam Malaysia Berhad, where I built Power BI dashboards tracking RM150 million in CAPEX/OPEX allocations (94% faster reporting) and automated Flexera software audits with Excel VBA (98% time saved).
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              Now, as a Technology Graduate Trainee at Hong Leong Bank, I'm diving deeper into the intersection of finance and technology through a comprehensive 2-year program spanning AI & Data, Cybersecurity, IT Service Management, and IT Lifecycle & Governance. Each rotation unveils new perspectives on how enterprise technology can drive innovation in financial services.
+              At Hong Leong Bank Berhad, I rotated across Cloud Engineering, Security Engineering, ITSM/AIOps, and IT Governance—delivering a Google Gemini-powered Knowledge Error Database (KEDB), a Loan Origination LLM chatbot, Cisco ISE automated anomaly alerts (100% SLA compliance), BNM RMIT &amp; MAS TPRM WAF assessments, and APAC GLPi governance rollout.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              Beyond the technical achievements, like earning Dean's List recognition for 4 semesters and developing a cultural-sensitive speech emotion recognition system; I'm driven by a simple belief: data science and machine learning should create solutions that genuinely improve how businesses serve people.
-            </p>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              When I'm not analyzing datasets or building dashboards, you'll find me perfecting my lasagna recipe (because even data scientists need a creative outlet that doesn't involve Python!).
+              Today, as a Cloud Engineer at Hong Leong Bank, I focus on Infrastructure/Platform Engineering and Development on Google Cloud Platform (GCP)—and when I&apos;m away from the terminal, you&apos;ll still find me perfecting my lasagna recipe.
             </p>
             
             <div className="space-y-3">
               <div className="flex items-center text-gray-600 dark:text-gray-300">
-                <MapPin className="h-5 w-5 mr-2 text-blue-600 dark:text-blue-400" />
+                <MapPin className="h-5 w-5 mr-2 text-blue-600 dark:text-blue-400 flex-shrink-0" />
                 <span>Kuala Lumpur, Malaysia</span>
               </div>
               <div className="flex items-center text-gray-600 dark:text-gray-300">
-                <Search className="h-5 w-5 mr-2 text-green-600 dark:text-green-400" />
-                <span>Currently employed at Hong Leong Bank, upskilling expertise in data analytics and data science</span>
+                <Briefcase className="h-5 w-5 mr-2 text-green-600 dark:text-green-400 flex-shrink-0" />
+                <span>Cloud Engineer at Hong Leong Bank — Infrastructure/Platform Engineering &amp; Development</span>
               </div>
               <div className="flex items-center text-gray-600 dark:text-gray-300">
-                <MapPin className="h-5 w-5 mr-2 text-purple-600 dark:text-purple-400" />
-                <span>Preferred Work Area: Kuala Lumpur or Selangor, Malaysia</span>
+                <Cloud className="h-5 w-5 mr-2 text-purple-600 dark:text-purple-400 flex-shrink-0" />
+                <span>Focus: Google Cloud Platform (GCP), AIOps, GenAI Integrations &amp; Serverless Architecture</span>
               </div>
               <div className="flex items-center text-gray-600 dark:text-gray-300">
-                <Clock className="h-5 w-5 mr-2 text-orange-600 dark:text-orange-400" />
-                <span>Will be available for new opportunities in late 2028 or 2029</span>
+                <Users className="h-5 w-5 mr-2 text-orange-600 dark:text-orange-400 flex-shrink-0" />
+                <span>Always keen to connect with cloud architects, software engineers &amp; tech leaders</span>
               </div>
             </div>
           </div>

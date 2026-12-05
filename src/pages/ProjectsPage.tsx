@@ -14,18 +14,56 @@ const ProjectsPage = () => {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [selectedMainTools, setSelectedMainTools] = useState<string[]>([]);
 
-  const handleButtonClick = (type: "github" | "demo" | "nda", projectTitle?: string) => {
-    if (projectTitle === "IT Budget Management Dashboard") {
+  const handleButtonClick = (type: "github" | "demo" | "nda", projectTitle?: string, isNDA?: boolean, githubUrl?: string) => {
+    if (isNDA) {
       setDialogType("nda");
-    } else {
-      setDialogType(type);
+      setDialogOpen(true);
+      return;
     }
+    if (type === "github" && githubUrl) {
+      window.open(githubUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setDialogType(type);
     setDialogOpen(true);
   };
 
-  const mainTools = ["Power BI", "Microsoft Excel", "SQL", "Tableau", "Python", "R"];
+  const mainTools = ["GenAI & Apps Script", "Python", "Power BI", "SQL"];
 
   const projects = [
+    {
+      title: "AI-Powered Knowledge Error Database (KEDB)",
+      description: "Architected an enterprise Gemini-powered KEDB on Google Apps Script enabling natural-language search across historical incidents to surface validated workarounds and permanent fixes. Standardized LLM output templates, cleansed historical records, implemented a multi-stage validation & approval portal, and trained Incident Management and Application Support teams.",
+      tech: ["Google Gemini", "Google Apps Script", "AIOps", "LLM Retrieval", "ITSM Automation"],
+      mainTool: "GenAI & Apps Script",
+      image: "photo-1460925895917-afdab827c52f",
+      demoUrl: "",
+      isNDA: true,
+      status: "Completed",
+      type: "Enterprise AIOps"
+    },
+    {
+      title: "Enterprise GenAI & Workflow Automation Suite",
+      description: "Engineered custom LLM assistants and serverless workflow automations across Group Technology: deployed an LLM chatbot for the Loan Origination System (adopted globally to eliminate external training fees), built Google Flows agents for email labelling/summaries/trackers, automated Cisco ISE wireless anomaly email notifications with 100% SLA compliance, and delivered a real-time Problem Management Dashboard.",
+      tech: ["LLMs", "Google Flows", "Cisco ISE", "AIOps", "Problem Management"],
+      mainTool: "GenAI & Apps Script",
+      image: "photo-1551288049-bebda4e38f71",
+      demoUrl: "",
+      isNDA: true,
+      status: "Completed",
+      type: "Cloud & AI"
+    },
+    {
+      title: "IT Budget Management Dashboard & Audit Automation",
+      description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities. Implemented automated dashboard refresh processes, reducing report generation time by 94% (4 hours to 15 minutes), and developed Excel VBA automation reducing Flexera audit time by 98% (5 hours to 5 minutes).",
+      tech: ["Power BI", "Excel VBA", "Data Visualization", "Business Intelligence"],
+      mainTool: "Power BI",
+      image: "photo-1551288049-bebda4e38f71",
+      demoUrl: "",
+      isNDA: true,
+      status: "Completed",
+      type: "Professional Project"
+    },
     {
       title: "Cultural-Sensitive Speech Emotion Recognition System",
       description: "Developed cross-cultural speech emotion recognition system analyzing audio features (MFCCs) from Malaysian, USA, and German datasets using machine learning models (MLP, KNN, SVM) to address cultural bias in AI systems. Achieved optimal performance with KNN model: 82% accuracy (USA), 79% (Malaysia), demonstrating cultural adaptation capabilities, while MLP excelled for German dataset (69% accuracy). Analyzed 4,000+ MFCCs and identified key cultural linguistic patterns affecting emotion detection.",
@@ -33,6 +71,7 @@ const ProjectsPage = () => {
       mainTool: "Python",
       image: "photo-1507003211169-0a1dd7228f2d",
       demoUrl: "",
+      isNDA: false,
       status: "Completed",
       type: "Final Year Project"
     },
@@ -43,28 +82,10 @@ const ProjectsPage = () => {
       mainTool: "Python",
       image: "photo-1460925895917-afdab827c52f",
       demoUrl: "",
+      githubUrl: "https://github.com/One0385/Sentiment-Analysis-with-Product-Review-Data",
+      isNDA: false,
       status: "Completed",
       type: "Data Science Project"
-    },
-    {
-      title: "IT Budget Management Dashboard",
-      description: "Built interactive Power BI dashboards to track and visualize annual CAPEX and OPEX performance, enabling stakeholders to monitor RM150 million budget allocations and identify cost optimization opportunities. Implemented automated dashboard refresh processes, reducing report generation time by 94% (from 4 hours to 15 minutes) and ensuring real-time data accuracy for executive decision-making. Developed Excel VBA automation to verify Flexera software installation across company infrastructure.",
-      tech: ["Data Visualization", "Business Intelligence"],
-      mainTool: "Power BI",
-      image: "photo-1551288049-bebda4e38f71",
-      demoUrl: "",
-      status: "Completed",
-      type: "Professional Project"
-    },
-    {
-      title: "Sales Performance Analytics Dashboard",
-      description: "Created comprehensive sales analytics dashboard using Tableau to visualize quarterly performance metrics, regional sales trends, and customer segmentation analysis. Integrated multiple data sources and implemented real-time data refresh capabilities for executive reporting.",
-      tech: ["Data Visualization", "Business Intelligence", "Analytics"],
-      mainTool: "Tableau",
-      image: "photo-1551288049-bebda4e38f71",
-      demoUrl: "",
-      status: "Completed",
-      type: "Sample Project"
     }
   ];
 
@@ -110,8 +131,7 @@ const ProjectsPage = () => {
               My <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Projects</span>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              A collection of data science and machine learning projects showcasing real-world applications, 
-              from cultural-sensitive AI systems to business intelligence solutions.
+              A collection of cloud engineering, AIOps, generative AI, data science, and business intelligence solutions delivering measurable impact.
             </p>
           </div>
 
@@ -182,7 +202,7 @@ const ProjectsPage = () => {
                         size="sm" 
                         variant="outline"
                         className="flex-1 hover:bg-gray-50 dark:hover:bg-gray-700"
-                        onClick={() => handleButtonClick("github", project.title)}
+                        onClick={() => handleButtonClick("github", project.title, project.isNDA, project.githubUrl)}
                       >
                         <Github className="mr-2 h-4 w-4" />
                         Code
@@ -190,7 +210,7 @@ const ProjectsPage = () => {
                       <Button 
                         size="sm" 
                         className="flex-1 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white"
-                        onClick={() => handleButtonClick("demo", project.title)}
+                        onClick={() => handleButtonClick("demo", project.title, project.isNDA, project.githubUrl)}
                       >
                         <ExternalLink className="mr-2 h-4 w-4 text-white" />
                         Demo

@@ -5,28 +5,28 @@ import { Card, CardContent } from '@/components/ui/card';
 const Skills = () => {
   const skillCategories = [
     {
-      icon: Code,
-      title: "Programming Languages",
-      skills: ["Python", "R", "C", "C++", "C#", "Java", "JavaScript"],
-      color: "from-indigo-500 to-indigo-600"
-    },
-    {
-      icon: Database,
-      title: "Data Management & Databases",
-      skills: ["SQL", "MySQL", "PostgreSQL", "MongoDB"],
+      icon: Cloud,
+      title: "Cloud & Infrastructure",
+      skills: ["Google Cloud Platform (GCP)", "Cloud Infrastructure", "Serverless Architecture", "Google Apps Script", "Cloud Computing", "Git & GitHub", "Microsoft Azure", "AWS"],
       color: "from-blue-500 to-blue-600"
     },
     {
-      icon: BarChart3,
-      title: "Analytics & BI Tools",
-      skills: ["Microsoft Power BI", "Microsoft Excel", "VBA Excel", "RapidMiner", "KNIME", "Google Analytics"],
-      color: "from-teal-500 to-teal-600"
+      icon: Brain,
+      title: "AIOps, GenAI & Automation",
+      skills: ["AIOps", "Google Gemini", "Large Language Models (LLM)", "Generative AI", "Workflow Automation", "OpenAI API", "Microsoft Copilot", "Machine Learning"],
+      color: "from-purple-500 to-purple-600"
     },
     {
-      icon: Cloud,
-      title: "Cloud & Development Tools",
-      skills: ["AWS", "Microsoft Azure", "GCP", "Git & GitHub", "Hugging Face", "Office 365", "Google Suite"],
-      color: "from-purple-500 to-purple-600"
+      icon: Code,
+      title: "Programming & Data Engineering",
+      skills: ["Python", "SQL", "JavaScript", "PostgreSQL", "PySpark", "ETL & Data Pipelines", "Pandas & NumPy", "MongoDB", "VBA"],
+      color: "from-indigo-500 to-indigo-600"
+    },
+    {
+      icon: BarChart3,
+      title: "BI, Governance & Security",
+      skills: ["Microsoft Power BI", "DAX & Power Query", "Microsoft Fabric", "GLPi Asset Management", "Cisco ISE Log Diagnostics", "BNM RMIT & MAS TPRM", "KNIME", "Microsoft Excel"],
+      color: "from-teal-500 to-teal-600"
     }
   ];
 
@@ -38,7 +38,7 @@ const Skills = () => {
             Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Skills</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Proficient in data analytics, machine learning, and business intelligence tools
+            Engineering cloud infrastructure, AIOps &amp; GenAI solutions, workflow automation, and data analytics
           </p>
         </div>
         

@@ -3,21 +3,22 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Calendar, TrendingUp } from 'lucide-react';
 
 const YearProgressSection = () => {
-  // Calculate the current progress of 2025 using Malaysia Time (UTC+8)
-  const now = new Date();
-  const malaysiaTime = new Date(now.getTime() + (8 * 60 * 60 * 1000)); // Add 8 hours for Malaysia timezone
-  const startOfYear = new Date(2025, 0, 1);
-  const endOfYear = new Date(2025, 11, 31);
-  const totalDays = (endOfYear.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24);
-  const daysPassed = (malaysiaTime.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24);
-  const progressPercent = Math.min(Math.max((daysPassed / totalDays) * 100, 0), 100);
+  // Calculate the current year progress using Malaysia Time (UTC+8)
+  const malaysiaTime = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  const currentYear = malaysiaTime.getUTCFullYear();
+  const currentMonth = malaysiaTime.getUTCMonth();
+  const startOfYear = Date.UTC(currentYear, 0, 1);
+  const endOfYear = Date.UTC(currentYear + 1, 0, 1);
+  const totalDays = (endOfYear - startOfYear) / 86400000;
+  const elapsedDays = (malaysiaTime.getTime() - startOfYear) / 86400000;
+  const daysPassed = Math.floor(elapsedDays);
+  const daysRemaining = Math.max(0, Math.ceil((endOfYear - malaysiaTime.getTime()) / 86400000));
+  const progressPercent = Math.min(Math.max((elapsedDays / totalDays) * 100, 0), 100);
 
   const months = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
   ];
-
-  const currentMonth = malaysiaTime.getMonth();
 
   return (
     <section className="py-16 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-800 dark:to-blue-900">
@@ -26,7 +27,7 @@ const YearProgressSection = () => {
           <CardContent className="p-6 md:p-8">
             <div className="text-center mb-8">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                2025: The Year of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Beautiful Chaos</span> 🎭
+                {currentYear}: The Year of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Beautiful Chaos</span> 🎭
               </h2>
               <p className="text-gray-600 dark:text-gray-300 text-base md:text-lg">
                 Because organized chaos is still chaos, right? 😅
@@ -100,7 +101,7 @@ const YearProgressSection = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
               <div className="text-center p-4 bg-white/50 dark:bg-gray-700/50 rounded-lg">
                 <div className="text-xl md:text-2xl font-bold text-green-600 dark:text-green-400">
-                  {Math.floor(daysPassed)}
+                  {daysPassed}
                 </div>
                 <div className="text-sm text-gray-600 dark:text-gray-300">
                   Days Survived
@@ -108,7 +109,7 @@ const YearProgressSection = () => {
               </div>
               <div className="text-center p-4 bg-white/50 dark:bg-gray-700/50 rounded-lg">
                 <div className="text-xl md:text-2xl font-bold text-orange-600 dark:text-orange-400">
-                  {Math.floor(totalDays - daysPassed)}
+                  {daysRemaining}
                 </div>
                 <div className="text-sm text-gray-600 dark:text-gray-300">
                   Days Remaining
@@ -124,11 +125,11 @@ const YearProgressSection = () => {
               </div>
             </div>
 
-            {/* Phrases of Year 2025 */}
+            {/* Phrases of Year */}
             <div className="text-center">
               <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center justify-center space-x-2">
                 <TrendingUp className="h-5 w-5 text-purple-600" />
-                <span>Phrases of Year 2025</span>
+                <span>Phrase of {currentYear}</span>
               </h3>
               <div className="bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 rounded-lg p-4 md:p-6">
                 <p className="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 mb-2">

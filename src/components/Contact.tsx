@@ -42,7 +42,7 @@ const Contact = () => {
             Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">Connect</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            I'm always interested in discussing new opportunities, data science projects, or just having a chat about technology
+            Always keen to connect with fellow software engineers, cloud architects, and tech leaders building scalable systems and generative AI workflows
           </p>
         </div>
 
@@ -69,10 +69,10 @@ const Contact = () => {
 
           <div className="text-center">
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Ready to Get Started?</h3>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Let&apos;s Build Something Scalable</h3>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
-                Whether you're looking for a fresh perspective on data analytics or want to discuss potential opportunities, 
-                I'd love to hear from you.
+                Whether you want to collaborate on cloud architecture, AIOps &amp; GenAI workflows, or data automation, 
+                I&apos;d love to hear from you.
               </p>
               <ContactModal>
                 <Button 

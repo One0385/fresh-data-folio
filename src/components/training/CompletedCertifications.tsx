@@ -19,20 +19,42 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
     }
   };
 
-  // Calculate progress for ongoing certifications
-  const calculateProgress = (startDate: string, endDate: string) => {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    const current = new Date();
-    
-    const totalDuration = end.getTime() - start.getTime();
-    const elapsed = current.getTime() - start.getTime();
-    
-    const progress = Math.min(Math.max((elapsed / totalDuration) * 100, 0), 100);
-    return Math.round(progress);
-  };
-
   const courses: Course[] = [
+    {
+      title: "AWS Cloud Practitioner Essentials",
+      provider: "Trainocate",
+      category: "Cloud Computing",
+      url: "https://trainocate.com/certificate/2d2480db-45bf-437a-bdcf-c591eb9cec02",
+      issuedDate: "Dec 2025"
+    },
+    {
+      title: "Microsoft Certified Power BI Data Analyst Associate",
+      provider: "Microsoft",
+      category: "Business Intelligence",
+      url: "https://learn.microsoft.com/api/credentials/share/en-us/LokmanHakimMuhd-0198/37660A29D83E910E?sharingId=1A076AD3E2600219",
+      issuedDate: "Sep 2025"
+    },
+    {
+      title: "SQL (Advanced)",
+      provider: "HackerRank",
+      category: "Database",
+      url: "https://www.hackerrank.com/certificates/c3e7f68da4ce",
+      issuedDate: "Jul 2025"
+    },
+    {
+      title: "SQL (Intermediate)",
+      provider: "HackerRank",
+      category: "Database",
+      url: "https://www.hackerrank.com/certificates/109935ca70f7",
+      issuedDate: "Jul 2025"
+    },
+    {
+      title: "Data Manipulation in SQL",
+      provider: "DataCamp",
+      category: "Database",
+      url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/3f9bca60b973fc976c39cc7456021a81b88f7ac8",
+      issuedDate: "Jul 2025"
+    },
     {
       title: "Data Analyst in Python Skill Track",
       provider: "DataCamp",
@@ -132,11 +154,25 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
       issuedDate: "May 2025"
     },
     {
+      title: "SQL (Basic)",
+      provider: "HackerRank",
+      category: "Database",
+      url: "https://www.hackerrank.com/certificates/iframe/0007b8681877",
+      issuedDate: "Apr 2025"
+    },
+    {
       title: "Power Query, Power Pivot & DAX",
       provider: "Maven Analytics",
       category: "Business Intelligence",
       url: "https://certificates.mavenanalytics.io/efbe0570-ef93-41d3-9f59-42b375e2e7e1#acc.OfABc4Dr",
       issuedDate: "Apr 2025"
+    },
+    {
+      title: "BERSAMA MALAYSIA: Microsoft AI For All",
+      provider: "Microsoft",
+      category: "Artificial Intelligence",
+      url: "https://pepper-s-site-1c7b.thinkific.com/certificates/tguvhcciuq",
+      issuedDate: "Feb 2025"
     },
     {
       title: "Data Manipulation in KNIME",
@@ -172,33 +208,10 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
       category: "Business Intelligence",
       url: "https://trainocate.com/certificate/46a0696f-f409-4189-b38c-fad486c88742",
       issuedDate: "Aug 2024"
-    },
-    {
-      title: "Microsoft Certified Power BI Data Analyst Associate",
-      provider: "MyMAHIR",
-      category: "Business Intelligence",
-      url: "#", // Will be updated when certificate is issued
-      issuedDate: "Sep 2025",
-      isPending: true
-    },
-    {
-      title: "AWS Cloud Practitioner Essentials",
-      provider: "Trainocate",
-      category: "Cloud Computing",
-      url: "https://trainocate.com/certificate/2d2480db-45bf-437a-bdcf-c591eb9cec02",
-      issuedDate: "Dec 2025"
     }
   ];
 
   const ongoingCourses = [
-    {
-      title: "AWS Certified Cloud Practitioner",
-      provider: "Trainocate",
-      category: "Cloud Computing",
-      description: "Diving into the cloud fundamentals! ☁️ Ready to master AWS basics!",
-      endDate: "9th Dec 2025",
-      progress: calculateProgress('2025-07-03', '2025-12-09')
-    },
     {
       title: "Associate Data Analyst in SQL Skill Track",
       provider: "DataCamp",

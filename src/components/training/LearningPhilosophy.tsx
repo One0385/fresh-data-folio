@@ -14,7 +14,7 @@ const LearningPhilosophy = () => {
         </CardHeader>
         <CardContent className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed space-y-4">
           <p className="mb-12">
-            In the rapidly evolving field of data science and analytics, staying current with new technologies, 
+            In the rapidly evolving fields of cloud engineering, generative AI, and data analytics, staying current with new technologies, 
             methodologies, and best practices is not just beneficial—it's essential. My commitment to continuous 
             learning stems from several key beliefs:
           </p>
@@ -24,24 +24,24 @@ const LearningPhilosophy = () => {
                 <TrendingUp className="h-8 w-8 text-white" />
               </div>
               <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Innovation-Driven</h4>
-              <p className="text-sm">Data science is constantly evolving. New tools and techniques emerge regularly, 
-              and staying updated ensures I can leverage the most effective solutions.</p>
+              <p className="text-sm">Cloud and AI technologies evolve constantly. New tools and architectures emerge regularly, 
+              and staying updated ensures I can engineer the most effective solutions.</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-teal-500 to-teal-600 flex items-center justify-center">
                 <Award className="h-8 w-8 text-white" />
               </div>
               <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Excellence Pursuit</h4>
-              <p className="text-sm">Every new skill acquired enhances my ability to deliver higher quality 
-              insights and more impactful data-driven solutions.</p>
+              <p className="text-sm">Every new skill acquired enhances my ability to deliver resilient, compliant, 
+              and impactful cloud and data-driven solutions.</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-indigo-500 to-indigo-600 flex items-center justify-center">
                 <GraduationCap className="h-8 w-8 text-white" />
               </div>
               <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Career Growth</h4>
-              <p className="text-sm">Continuous learning positions me to take on more challenging projects 
-              and advance in my career as a data professional.</p>
+              <p className="text-sm">Continuous learning positions me to architect larger systems 
+              and grow as a Cloud, AIOps, and Data professional.</p>
             </div>
           </div>
         </CardContent>
