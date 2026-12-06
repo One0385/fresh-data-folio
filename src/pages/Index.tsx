@@ -39,7 +39,7 @@ const Index = () => {
       role: 'Cloud Engineer',
       org: 'Hong Leong Bank Berhad · Hybrid',
       detail:
-        'Infrastructure/Platform Engineering & Development on Google Cloud Platform (GCP), building scalable, compliant foundations.',
+        'Spearheading migration from Jira to self-hosted open-source Multica to reduce licensing cost and enable AI-native SDLC (planning, coding & QC/QA), alongside GCP Infrastructure/Platform Engineering & Development.',
     },
     {
       period: 'Sep 2025 – Aug 2026',
@@ -68,7 +68,7 @@ const Index = () => {
     {
       group: 'Cloud & Platform',
       items:
-        'Google Cloud Platform (GCP) · Cloud Infrastructure · Serverless · Google Apps Script · Azure · AWS · Git',
+        'Google Cloud Platform (GCP) · Cloud Infrastructure · Serverless · Multica (AI SDLC) · Docker · Google Apps Script · Azure · AWS · Git',
     },
     {
       group: 'AIOps & GenAI',

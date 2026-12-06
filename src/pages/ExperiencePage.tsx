@@ -82,12 +82,20 @@ const ExperiencePage = () => {
             </div>
           </div>
 
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Focused on two core pillars: <strong>Infrastructure / Platform Engineering</strong> and <strong>Development</strong>—architecting reliable, compliant, and scalable enterprise cloud foundations on Google Cloud Platform (GCP).
-          </p>
+          <ul className="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+            <li>
+              Spearheading enterprise migration from Jira to self-hosted open-source <strong>Multica</strong> to reduce tooling licensing costs while centralizing engineering execution.
+            </li>
+            <li>
+              Enabling AI-native SDLC workflows where developers leverage managed AI agents for technical planning, code development, and QC/QA validation with traceable human-in-the-loop review gates.
+            </li>
+            <li>
+              Driving <strong>Infrastructure / Platform Engineering</strong> and <strong>Development</strong>—architecting reliable, compliant, and scalable enterprise cloud foundations on Google Cloud Platform (GCP).
+            </li>
+          </ul>
 
           <div className="flex flex-wrap gap-1.5">
-            {['Google Cloud Platform (GCP)', 'Cloud Infrastructure', 'Platform Engineering', 'AIOps', 'GenAI Integrations', 'Serverless Architecture'].map(
+            {['Google Cloud Platform (GCP)', 'Multica (AI SDLC)', 'Docker', 'Cloud Infrastructure', 'Platform Engineering', 'AIOps', 'GenAI Integrations', 'Serverless Architecture'].map(
               (skill) => (
                 <span
                   key={skill}

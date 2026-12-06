@@ -30,6 +30,43 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    id: 'multica-sdlc',
+    title: 'AI-Native SDLC Platform Migration (Jira → Multica)',
+    org: 'Hong Leong Bank Berhad',
+    role: 'Cloud Engineer',
+    category: 'Platform Engineering & AI SDLC',
+    metricHighlight: 'Lower licensing cost & AI-accelerated SDLC',
+    summary:
+      'Replacing Jira with self-hosted open-source Multica to cut tooling overhead while equipping engineering teams with AI-assisted planning, coding, and QC/QA workflows.',
+    problem:
+      'Commercial issue-tracking licensing scales steeply across engineering squads, while traditional ticketing tools isolate work tracking from AI-assisted planning, implementation, and quality validation.',
+    architectureNodes: [
+      {
+        label: 'Ticket & Spec Intake',
+        detail: 'Normalized backlog structure and human-in-the-loop task definitions',
+      },
+      {
+        label: 'Self-Hosted Multica Core',
+        detail: 'Containerized Go, Next.js & PostgreSQL workspace replacing commercial per-seat licensing',
+      },
+      {
+        label: 'AI Agent Execution',
+        detail: 'Managed coding agents assisting with technical planning, code development & QC/QA checks',
+      },
+      {
+        label: 'Review & Delivery Gate',
+        detail: 'Live run transcripts, diff inspection, and engineer sign-off before merge or release',
+      },
+    ],
+    impactBullets: [
+      'Spearheading migration from Jira to self-hosted open-source Multica to reduce enterprise tooling licensing costs.',
+      'Enabling end-to-end AI-assisted SDLC workflows across technical planning, code development, and QC/QA verification.',
+      'Preserving engineering governance with traceable agent execution transcripts and mandatory human review gates.',
+    ],
+    tech: ['Multica (AI SDLC)', 'Docker', 'PostgreSQL', 'Google Cloud Platform (GCP)', 'AI Coding Agents', 'Platform Engineering'],
+    isConfidential: true,
+  },
+  {
     id: 'kedb',
     title: 'AI-Powered Knowledge Error Database (KEDB)',
     org: 'Hong Leong Bank Berhad',
