@@ -9,6 +9,7 @@ import ProjectsPage from "./pages/ProjectsPage";
 import TrainingPage from "./pages/TrainingPage";
 import ExperiencePage from "./pages/ExperiencePage";
 import LinksPage from "./pages/LinksPage";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
             <Route path="/training" element={<TrainingPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
             <Route path="/links" element={<LinksPage />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
       </TooltipProvider>
