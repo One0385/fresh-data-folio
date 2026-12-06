@@ -149,7 +149,7 @@ const ContactModal = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-white">Email *</Label>
+            <Label htmlFor="email">Email *</Label>
             <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="your.email@example.com" disabled={isLoading} className={errors.email ? 'border-red-500 focus:border-red-500' : ''} aria-describedby={errors.email ? 'email-error' : undefined} />
             {errors.email && <div id="email-error" className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400">
                 <AlertCircle className="h-3 w-3" />

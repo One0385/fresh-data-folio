@@ -40,7 +40,7 @@ const CourseDistributionChart = ({ selectedCategory, onCategorySelect }: CourseD
   };
 
   return (
-    <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg dark:bg-gray-800 animate-fade-in">
+    <Card className="group hover:shadow-md transition-all duration-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm animate-fade-in">
       <CardHeader>
         <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
           Course Distribution by Category

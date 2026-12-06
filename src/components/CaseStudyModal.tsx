@@ -1,0 +1,335 @@
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { ArrowRight, CheckCircle2, Lock, Sparkles, Github } from 'lucide-react';
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  org: string;
+  role: string;
+  category: string;
+  metricHighlight: string;
+  summary: string;
+  problem: string;
+  architectureNodes: {
+    label: string;
+    detail: string;
+  }[];
+  impactBullets: string[];
+  tech: string[];
+  isConfidential: boolean;
+  githubUrl?: string;
+}
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: 'kedb',
+    title: 'AI-Powered Knowledge Error Database (KEDB)',
+    org: 'Hong Leong Bank Berhad',
+    role: 'Cloud, AI & Automation Engineer',
+    category: 'AIOps & GenAI',
+    metricHighlight: 'Faster high-severity incident turnaround',
+    summary:
+      'Natural-language incident search powered by Google Gemini and a multi-stage Google Apps Script governance portal.',
+    problem:
+      'During high-severity outages, Incident Managers and support teams had to dig manually through fragmented historical incident logs to locate proven workarounds and permanent fixes.',
+    architectureNodes: [
+      {
+        label: 'Historical Incident Logs',
+        detail: 'Cleansed records & mapped affected systems into standardized baselines',
+      },
+      {
+        label: 'Google Gemini Search',
+        detail: 'Natural-language keyword retrieval with standardized LLM output templates',
+      },
+      {
+        label: 'Governance Portal',
+        detail: 'Google Apps Script submission, validation & multi-stage approval workflow',
+      },
+      {
+        label: 'Live Incident Response',
+        detail: 'Actionable workarounds surfaced in seconds for Incident & Support teams',
+      },
+    ],
+    impactBullets: [
+      'Enabled natural-language search across historical incidents to cut high-severity resolution times.',
+      'Enforced knowledge quality via a multi-stage approval portal before publishing into the live KEDB repository.',
+      'Delivered structured enablement training across Incident Management and Application Support teams.',
+      'Highlighted by the Head of IT Operations (Problem Management) as a go-to AI platform across Technology.',
+    ],
+    tech: ['Google Gemini', 'Google Apps Script', 'AIOps', 'LLM Retrieval', 'ITSM Governance'],
+    isConfidential: true,
+  },
+  {
+    id: 'genai-automation',
+    title: 'Enterprise GenAI & Network Workflow Automation',
+    org: 'Hong Leong Bank Berhad',
+    role: 'Cloud, AI & Automation Engineer',
+    category: 'Cloud, Security & AIOps',
+    metricHighlight: '100% SLA compliance · Zero external training fees',
+    summary:
+      'Loan Origination LLM chatbot, Group Technology Google Flows agents, Cisco ISE automated anomaly updates, and real-time Problem Management visibility.',
+    problem:
+      'Repetitive administrative workflows, external training expenses for the Loan Origination System, and manual wireless network anomaly follow-ups slowed operations and risked SLA breaches.',
+    architectureNodes: [
+      {
+        label: 'Operational Signals',
+        detail: 'LOS user queries, Group Tech emails & Cisco ISE wireless anomaly logs',
+      },
+      {
+        label: 'AI & Agent Layer',
+        detail: 'LOS LLM chatbot + Google Flows labelling/summary agents + ISE diagnostic agent',
+      },
+      {
+        label: 'Automated Delivery',
+        detail: 'Real-time Problem/CAPA dashboard & automated SLA-compliant user updates',
+      },
+    ],
+    impactBullets: [
+      'Deployed a Loan Origination System LLM chatbot adopted globally by the AI Program team, eliminating external training fees.',
+      'Built automated wireless anomaly diagnostics from Cisco ISE logs with an email agent achieving 100% SLA compliance.',
+      'Delivered a real-time Problem Management Dashboard tracking open Problems and CAPAs for leadership.',
+      'Assessed global WAF vendors against BNM RMIT & MAS TPRM compliance frameworks.',
+    ],
+    tech: ['LLMs', 'Google Flows', 'Cisco ISE', 'BNM RMIT & MAS TPRM', 'Problem Management'],
+    isConfidential: true,
+  },
+  {
+    id: 'bank-islam-bi',
+    title: 'RM150M IT Budget BI & Flexera Audit Automation',
+    org: 'Bank Islam Malaysia Berhad',
+    role: 'Digital Intern · IT Planning & Asset Management',
+    category: 'BI & Process Automation',
+    metricHighlight: '94% faster reporting · 98% less audit time',
+    summary:
+      'Interactive Power BI budget dashboards tracking RM150M CAPEX/OPEX allocations paired with Excel VBA software audit automation.',
+    problem:
+      'Compiling IT CAPEX/OPEX budget reports took 4 hours of manual spreadsheet work, and verifying Flexera software installations across infrastructure required 5 hours of manual auditing.',
+    architectureNodes: [
+      {
+        label: 'CAPEX/OPEX & Flexera',
+        detail: 'Raw financial allocations and infrastructure software inventory exports',
+      },
+      {
+        label: 'Automated Transform',
+        detail: 'Power Query data models + Excel VBA Flexera cross-verification scripts',
+      },
+      {
+        label: 'Executive Decisions',
+        detail: 'Real-time RM150M Power BI cost-optimization dashboards (15m refresh, 5m audit)',
+      },
+    ],
+    impactBullets: [
+      'Accelerated monthly/executive report generation by 94% (from 4 hours down to 15 minutes).',
+      'Eliminated 98% of manual audit time (from 5 hours down to 5 minutes) with Excel VBA automation.',
+      'Tracked RM150 million in CAPEX/OPEX allocations directly alongside the Head of IT Planning Innovation.',
+    ],
+    tech: ['Microsoft Power BI', 'DAX & Power Query', 'Excel VBA', 'Flexera Verification'],
+    isConfidential: true,
+  },
+  {
+    id: 'speech-emotion',
+    title: 'Cultural-Sensitive Speech Emotion Recognition',
+    org: 'Universiti Teknologi MARA (UiTM) · Final Year Project',
+    role: 'Data Science & ML Researcher',
+    category: 'Machine Learning',
+    metricHighlight: '82% cross-cultural accuracy · 4,000+ MFCCs',
+    summary:
+      'Machine learning pipeline analyzing acoustic MFCC features across Malaysian, US, and German speech datasets to reduce cultural bias.',
+    problem:
+      'Speech emotion models trained on a single region misclassify emotional tone across different accents and linguistic cultures.',
+    architectureNodes: [
+      {
+        label: 'Multi-Culture Audio',
+        detail: 'Malaysian, USA & German speech emotion corpora',
+      },
+      {
+        label: 'Feature Extraction',
+        detail: '4,000+ MFCC acoustic features extracted with Librosa',
+      },
+      {
+        label: 'Model Benchmarking',
+        detail: 'MLP, KNN & SVM evaluation (82% USA, 79% Malaysia, 69% German)',
+      },
+    ],
+    impactBullets: [
+      'Achieved 82% classification accuracy on USA and 79% on Malaysian datasets with KNN, and 69% on German with MLP.',
+      'Identified key cross-cultural linguistic patterns contributing to emotion misclassification.',
+    ],
+    tech: ['Python', 'Scikit-learn', 'Librosa', 'MLP / KNN / SVM'],
+    isConfidential: false,
+  },
+  {
+    id: 'sentiment-analysis',
+    title: 'E-commerce Gaming Mouse Sentiment Analysis',
+    org: 'Universiti Teknologi MARA (UiTM) · Data Science Project',
+    role: 'Data Science & NLP Developer',
+    category: 'Machine Learning',
+    metricHighlight: '85% accuracy · 1,000 Amazon reviews',
+    summary:
+      'Automated Amazon review scraping and comparative NLP sentiment modeling using VADER and DistilBERT transformers.',
+    problem:
+      'Raw customer reviews on e-commerce listings are unstructured and noisy, making it hard for product and marketing teams to isolate which hardware features drive positive or negative sentiment.',
+    architectureNodes: [
+      {
+        label: 'Amazon Reviews Scraping',
+        detail: 'Collected 1,000 balanced reviews via Selenium web scraping',
+      },
+      {
+        label: 'VADER & DistilBERT NLP',
+        detail: 'Lexicon vs. transformer classification achieving 85% accuracy',
+      },
+      {
+        label: 'Feature Sentiment Insights',
+        detail: 'Mapped key product attributes driving customer satisfaction',
+      },
+    ],
+    impactBullets: [
+      'Built a balanced 1,000-review dataset (35% negative, 30% neutral, 35% positive) from Amazon.',
+      'Achieved 85% sentiment classification accuracy comparing VADER and DistilBERT.',
+    ],
+    tech: ['Python', 'DistilBERT', 'VADER', 'Selenium', 'NLTK'],
+    isConfidential: false,
+    githubUrl: 'https://github.com/One0385/Sentiment-Analysis-with-Product-Review-Data',
+  },
+];
+
+interface CaseStudyModalProps {
+  study: CaseStudy | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+const CaseStudyModal = ({ study, open, onOpenChange }: CaseStudyModalProps) => {
+  if (!study) return null;
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader className="space-y-2 text-left">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="secondary" className="text-xs font-medium">
+              {study.category}
+            </Badge>
+            <span className="text-xs text-muted-foreground">{study.org}</span>
+          </div>
+          <DialogTitle className="text-2xl font-bold leading-snug">
+            {study.title}
+          </DialogTitle>
+          <DialogDescription className="text-sm text-muted-foreground">
+            {study.role} ·{' '}
+            <span className="font-semibold text-blue-600 dark:text-blue-400">
+              {study.metricHighlight}
+            </span>
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-6 pt-2">
+          {/* Problem */}
+          <div className="rounded-xl bg-slate-50 dark:bg-slate-900/60 p-4 border border-slate-200 dark:border-slate-800">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              The Problem
+            </h4>
+            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              {study.problem}
+            </p>
+          </div>
+
+          {/* Visual Architecture Flow */}
+          <div>
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-blue-500" />
+              Solution Architecture
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {study.architectureNodes.map((node, index) => (
+                <div
+                  key={node.label}
+                  className="relative rounded-xl border border-blue-200/80 dark:border-blue-800/70 bg-blue-50/60 dark:bg-blue-950/30 p-3"
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-bold text-blue-700 dark:text-blue-300">
+                      0{index + 1}
+                    </span>
+                    {index < study.architectureNodes.length - 1 && (
+                      <ArrowRight className="h-3.5 w-3.5 text-blue-400 hidden lg:block" />
+                    )}
+                  </div>
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white mb-1">
+                    {node.label}
+                  </p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-snug">
+                    {node.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Measurable Impact */}
+          <div>
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+              Measurable Impact
+            </h4>
+            <ul className="space-y-2">
+              {study.impactBullets.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Tech */}
+          <div className="flex flex-wrap gap-2">
+            {study.tech.map((item) => (
+              <span
+                key={item}
+                className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+
+          {/* Footer / Confidentiality Note */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+            {study.isConfidential ? (
+              <p className="text-xs text-muted-foreground flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5 flex-shrink-0" />
+                Architecture &amp; impact shown at an NDA-safe summary level; proprietary code and internal datasets are omitted.
+              </p>
+            ) : study.githubUrl ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.open(study.githubUrl, '_blank', 'noopener,noreferrer')}
+              >
+                <Github className="h-4 w-4 mr-2" />
+                View on GitHub
+              </Button>
+            ) : (
+              <span className="text-xs text-muted-foreground">Academic research project · UiTM</span>
+            )}
+            <Button size="sm" onClick={() => onOpenChange(false)}>
+              Close
+            </Button>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default CaseStudyModal;

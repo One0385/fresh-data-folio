@@ -1,47 +1,47 @@
-
 import { BookOpen, TrendingUp, Award, GraduationCap } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const LearningPhilosophy = () => {
   return (
-    <div className="max-w-4xl mx-auto mb-16">
-      <Card className="shadow-xl border-0 dark:bg-gray-800">
+    <div className="mb-14">
+      <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-blue-600" />
+          <CardTitle className="text-xl font-bold text-slate-900 dark:text-white flex items-center">
+            <BookOpen className="mr-2.5 h-5 w-5 text-blue-600 dark:text-blue-400" />
             Why I Pursue Continuous Learning
           </CardTitle>
         </CardHeader>
-        <CardContent className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed space-y-4">
-          <p className="mb-12">
-            In the rapidly evolving fields of cloud engineering, generative AI, and data analytics, staying current with new technologies, 
-            methodologies, and best practices is not just beneficial—it's essential. My commitment to continuous 
-            learning stems from several key beliefs:
+        <CardContent className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed space-y-6">
+          <p>
+            In cloud engineering, generative AI, and data analytics, staying current with evolving tools and architectures is essential. My learning approach centers on three principles:
           </p>
-          <div className="grid md:grid-cols-3 gap-6 mt-8">
-            <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
-                <TrendingUp className="h-8 w-8 text-white" />
+          <div className="grid md:grid-cols-3 gap-5">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 p-4">
+              <div className="w-10 h-10 mb-3 rounded-lg bg-blue-600 flex items-center justify-center">
+                <TrendingUp className="h-5 w-5 text-white" />
               </div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Innovation-Driven</h4>
-              <p className="text-sm">Cloud and AI technologies evolve constantly. New tools and architectures emerge regularly, 
-              and staying updated ensures I can engineer the most effective solutions.</p>
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-1">Innovation-Driven</h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Staying sharp on GCP, LLMs, and serverless workflows ensures I can engineer practical solutions quickly.
+              </p>
             </div>
-            <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-teal-500 to-teal-600 flex items-center justify-center">
-                <Award className="h-8 w-8 text-white" />
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 p-4">
+              <div className="w-10 h-10 mb-3 rounded-lg bg-teal-600 flex items-center justify-center">
+                <Award className="h-5 w-5 text-white" />
               </div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Excellence Pursuit</h4>
-              <p className="text-sm">Every new skill acquired enhances my ability to deliver resilient, compliant, 
-              and impactful cloud and data-driven solutions.</p>
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-1">Excellence Pursuit</h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Every verified skill strengthens my ability to ship resilient, compliant, and measurable systems.
+              </p>
             </div>
-            <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-indigo-500 to-indigo-600 flex items-center justify-center">
-                <GraduationCap className="h-8 w-8 text-white" />
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 p-4">
+              <div className="w-10 h-10 mb-3 rounded-lg bg-indigo-600 flex items-center justify-center">
+                <GraduationCap className="h-5 w-5 text-white" />
               </div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Career Growth</h4>
-              <p className="text-sm">Continuous learning positions me to architect larger systems 
-              and grow as a Cloud, AIOps, and Data professional.</p>
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-1">Career Growth</h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Structured study builds the foundation to architect larger enterprise cloud platforms.
+              </p>
             </div>
           </div>
         </CardContent>

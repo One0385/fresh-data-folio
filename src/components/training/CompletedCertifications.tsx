@@ -1,4 +1,4 @@
-import { Award, ExternalLink, Clock, Calendar } from 'lucide-react';
+import { Award, ExternalLink, Calendar } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Course, CategoryColors } from '@/types/training';
@@ -211,36 +211,6 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
     }
   ];
 
-  const ongoingCourses = [
-    {
-      title: "Associate Data Analyst in SQL Skill Track",
-      provider: "DataCamp",
-      category: "Database",
-      description: "🚫 PAUSED! My DataCamp membership expired and my wallet is crying! 💸 Will be back when I stop eating instant noodles! 🍜",
-      endDate: "TBD (when wallet recovers)",
-      progress: 20,
-      isPaused: true
-    },
-    {
-      title: "Data Analyst in R Skill Track",
-      provider: "DataCamp",
-      category: "Data Analytics",
-      description: "🚫 PAUSED! Budget says no, but R says yes... eventually! 📊 Hibernating until funds are available! 💰",
-      endDate: "TBD (saving pennies)",
-      progress: 15,
-      isPaused: true
-    },
-    {
-      title: "Data Analyst in Tableau Skill Track",
-      provider: "DataCamp",
-      category: "Data Analytics",
-      description: "🚫 PAUSED! Tableau will have to wait while I master the art of budgeting! 🎨💸 Coming back stronger!",
-      endDate: "TBD (budget planning)",
-      progress: 10,
-      isPaused: true
-    }
-  ];
-
   const categoryColors: CategoryColors = {
     "Programming": "from-indigo-500 to-indigo-600",
     "Business Intelligence": "from-red-500 to-red-600",
@@ -254,11 +224,6 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
     "Soft Skill": "from-blue-500 to-blue-600"
   };
 
-  // Filter courses based on selected category
-  const filteredOngoingCourses = selectedCategory === 'All' 
-    ? ongoingCourses 
-    : ongoingCourses.filter(course => course.category === selectedCategory);
-
   let filteredCompletedCourses = selectedCategory === 'All' 
     ? courses 
     : courses.filter(course => course.category === selectedCategory);
@@ -271,95 +236,59 @@ const CompletedCertifications = ({ selectedCategory = 'All', monthFilter = null 
   }
 
   return (
-    <div className="mb-16">
-      <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-        Certifications & Courses
+    <div className="mb-14">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+          Completed Certifications &amp; Courses ({filteredCompletedCourses.length})
+        </h2>
         {monthFilter && (
-          <div className="text-base font-normal text-blue-600 dark:text-blue-400 mt-2">
+          <div className="text-sm font-medium text-blue-600 dark:text-blue-400 mt-1">
             Filtered by: {monthFilter.month} ({monthFilter.courses.length} courses)
           </div>
         )}
-      </h2>
-      
-      {/* Ongoing Certification Cards */}
-      {filteredOngoingCourses.length > 0 && (
-        <div className="mb-8">
-          <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Currently In Progress</h3>
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            {filteredOngoingCourses.map((course, index) => (
-              <Card key={index} className={`group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-dashed shadow-lg dark:bg-gray-800 ${course.isPaused ? 'border-red-300 dark:border-red-600' : 'border-yellow-300 dark:border-yellow-600'}`}>
-                <CardContent className="p-6">
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-r flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 ${course.isPaused ? 'from-red-400 to-red-500' : 'from-yellow-400 to-orange-500'}`}>
-                    <Clock className={`h-6 w-6 text-white ${course.isPaused ? '' : 'animate-pulse'}`} />
-                  </div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-                    {course.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{course.provider}</p>
-                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[course.category]} text-white mb-3`}>
-                    <span className="font-bold">{course.category}</span>
-                  </span>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 italic mb-4">
-                    {course.description}
-                  </p>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-2">
-                    <div 
-                      className={`h-2 rounded-full transition-all duration-1000 ease-out ${course.isPaused ? 'bg-gradient-to-r from-red-400 to-red-500' : 'bg-gradient-to-r from-yellow-400 to-orange-500'}`}
-                      style={{ width: `${course.progress}%` }}
-                    ></div>
-                  </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {course.progress}% Complete • {course.isPaused ? '⏸️ Paused' : `Ends on ${course.endDate}`}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      )}
+      </div>
 
       {/* Completed Certifications */}
       {filteredCompletedCourses.length > 0 && (
-        <>
-          <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Completed</h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCompletedCourses.map((course, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg dark:bg-gray-800">
-                <CardContent className="p-6">
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${categoryColors[course.category]} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                    <Award className="h-6 w-6 text-white" />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredCompletedCourses.map((course, index) => (
+            <Card key={index} className="group hover:shadow-md transition-all duration-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
+              <CardContent className="p-6 flex flex-col justify-between h-full">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-r ${categoryColors[course.category]} flex items-center justify-center`}>
+                      <Award className="h-5 w-5 text-white" />
+                    </div>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center">
+                      <Calendar className="mr-1 h-3 w-3" />
+                      {course.issuedDate}
+                    </span>
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     {course.title}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{course.provider}</p>
-                  <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-3">
-                    <Calendar className="mr-1 h-3 w-3" />
-                    Issued: {course.issuedDate}
-                  </div>
-                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${categoryColors[course.category]} text-white mb-4`}>
-                    <span className="font-bold">{course.category}</span>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">{course.provider}</p>
+                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-gradient-to-r ${categoryColors[course.category]} text-white mb-4`}>
+                    {course.category}
                   </span>
-                   <Button 
-                    size="sm" 
-                    className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white"
-                    onClick={() => {
-                      if (course.isPending) {
-                        alert("Certificate will be issued by MyMAHIR soon! 🎓 Stay tuned!");
-                        return;
-                      }
-                      trackCertificateView(course.title);
-                      window.open(course.url, '_blank');
-                    }}
-                  >
-                    <ExternalLink className="mr-2 h-4 w-4 text-white" />
-                    {course.isPending ? "Certificate Pending" : "View Certificate"}
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </>
+                </div>
+
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-full rounded-xl text-xs"
+                  onClick={() => {
+                    trackCertificateView(course.title);
+                    window.open(course.url, '_blank', 'noopener,noreferrer');
+                  }}
+                >
+                  <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                  View Certificate
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       )}
     </div>
   );
