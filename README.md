@@ -1,73 +1,38 @@
-# Welcome to your Lovable project
+# Lokman Hakim Muhd — Engineering Portfolio
 
-## Project info
+Live site: **[lokmanportfolio.netlify.app](https://lokmanportfolio.netlify.app)**
 
-**URL**: https://lovable.dev/projects/7c4a0120-c1c9-4fa9-9bf6-f97cd45fbb38
+Human-centric **Editorial Story** portfolio highlighting enterprise work across **Google Cloud Platform (GCP)**, **AIOps**, **AI-Native SDLC (Multica)**, **GenAI integrations**, and **Regulated Banking Automation**—built for 30-second recruiter clarity and NDA-safe architecture storytelling (*Problem → Architecture → Outcome*).
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## Routes & Architecture
 
-**Use Lovable**
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Editorial homepage: outcome hero, key impact strip (`RM150M` BI, `94%` faster reporting, `98%` audit cut, `100%` SLA), clickable **Case Study** modals, manager recommendation, and focused career/stack timeline |
+| `/projects` | Detailed Problem → Architecture → Outcome cards for Multica AI SDLC, Gemini KEDB, Enterprise GenAI/Cisco ISE, and Bank Islam BI automation |
+| `/experience` | Full enterprise timeline (Cloud Engineer, Graduate Trainee 4 rotations, Digital Intern) + UiTM honors |
+| `/training` | Verified industry certifications (**Microsoft PL-300**, HackerRank SQL, DataCamp) & active GCP roadmap |
+| `/links` | Dedicated **Off the Clock** hub (cleanly separated from engineering work): PruBSN Takaful guide & Homemade Baked Lasagna order links |
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/7c4a0120-c1c9-4fa9-9bf6-f97cd45fbb38) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech Stack
 
-**Use your preferred IDE**
+- **Frontend:** React 18 · TypeScript · Vite · Tailwind CSS · shadcn/ui · Lucide Icons
+- **Routing & Hosting:** React Router (`netlify.toml` SPA rewrite `/* -> /index.html 200`) · Auto-deployed on Netlify
+- **Repo Discipline:** [`AGENTS.md`](AGENTS.md) enforces strict type-check & build verification before pushing and zero internal employer disclosures.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Local Development
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
+npx tsc --noEmit
+npm run build
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/7c4a0120-c1c9-4fa9-9bf6-f97cd45fbb38) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+*(Note: Frontend contact/feedback forms use client-side EmailJS keys configured for `lokmanportfolio.netlify.app`.)*
