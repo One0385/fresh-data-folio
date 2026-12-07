@@ -39,14 +39,14 @@ const Index = () => {
       role: 'Cloud Engineer',
       org: 'Hong Leong Bank Berhad · Hybrid',
       detail:
-        'Spearheading migration from Jira to self-hosted open-source Multica to reduce licensing cost and enable AI-native SDLC (planning, coding & QC/QA), alongside GCP Infrastructure/Platform Engineering & Development.',
+        'Spearheading migration for 200+ engineering seats from Jira to self-hosted open-source Multica to reduce licensing cost and enable AI-native SDLC (planning, coding & QC/QA), alongside GCP Infrastructure/Platform Engineering & Development.',
     },
     {
       period: 'Sep 2025 – Aug 2026',
       role: 'Cloud, AI & Automation Engineer (Graduate Trainee)',
       org: 'Hong Leong Bank Berhad · Group Technology',
       detail:
-        'Delivered Gemini-powered KEDB, Loan Origination LLM chatbot, Cisco ISE 100% SLA agent, BNM RMIT/MAS TPRM WAF blueprint, and APAC GLPi governance rollout.',
+        'Delivered Gemini-powered KEDB (1,000+ incidents, 40+ staff, ~15–20m → <3m triage lookup), Loan Origination LLM chatbot (20+ users), Cisco ISE 100% SLA agent, BNM RMIT/MAS TPRM WAF blueprint, and APAC GLPi governance rollout.',
     },
     {
       period: 'Sep 2024 – Jan 2025',

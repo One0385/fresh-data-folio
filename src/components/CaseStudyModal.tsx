@@ -35,11 +35,11 @@ export const caseStudies: CaseStudy[] = [
     org: 'Hong Leong Bank Berhad',
     role: 'Cloud Engineer',
     category: 'Platform Engineering & AI SDLC',
-    metricHighlight: 'Lower licensing cost & AI-accelerated SDLC',
+    metricHighlight: '200+ seats · Lower licensing cost & AI SDLC',
     summary:
-      'Replacing Jira with self-hosted open-source Multica to cut tooling overhead while equipping engineering teams with AI-assisted planning, coding, and QC/QA workflows.',
+      'Migrating 200+ engineering seats from Jira to self-hosted open-source Multica to cut tooling overhead while equipping teams with AI-assisted planning, coding, and QC/QA workflows.',
     problem:
-      'Commercial issue-tracking licensing scales steeply across engineering squads, while traditional ticketing tools isolate work tracking from AI-assisted planning, implementation, and quality validation.',
+      'Commercial issue-tracking licensing scales steeply across 200+ engineering seats, while traditional ticketing tools isolate work tracking from AI-assisted planning, implementation, and quality validation.',
     architectureNodes: [
       {
         label: 'Ticket & Spec Intake',
@@ -59,7 +59,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     impactBullets: [
-      'Spearheading migration from Jira to self-hosted open-source Multica to reduce enterprise tooling licensing costs.',
+      'Spearheading migration for 200+ engineering seats from Jira to self-hosted open-source Multica to reduce enterprise tooling licensing costs.',
       'Enabling end-to-end AI-assisted SDLC workflows across technical planning, code development, and QC/QA verification.',
       'Preserving engineering governance with traceable agent execution transcripts and mandatory human review gates.',
     ],
@@ -72,15 +72,15 @@ export const caseStudies: CaseStudy[] = [
     org: 'Hong Leong Bank Berhad',
     role: 'Cloud, AI & Automation Engineer',
     category: 'AIOps & GenAI',
-    metricHighlight: 'Faster high-severity incident turnaround',
+    metricHighlight: '1,000+ incidents · ~15–20m → <3m triage lookup',
     summary:
-      'Natural-language incident search powered by Google Gemini and a multi-stage Google Apps Script governance portal.',
+      'Natural-language incident search across 1,000+ records powered by Google Gemini and a multi-stage Apps Script governance portal—cutting triage lookup to <3 mins.',
     problem:
-      'During high-severity outages, Incident Managers and support teams had to dig manually through fragmented historical incident logs to locate proven workarounds and permanent fixes.',
+      'During incident triage, 40+ Incident, Problem & Support staff spent ~15–20 mins manually digging through fragmented historical logs for proven workarounds, while commercial ITSM AI add-ons carry steep per-agent licensing fees (USD 55–160+/agent/month).',
     architectureNodes: [
       {
         label: 'Historical Incident Logs',
-        detail: 'Cleansed records & mapped affected systems into standardized baselines',
+        detail: '1,000+ cleansed records & mapped affected systems into standardized baselines',
       },
       {
         label: 'Google Gemini Search',
@@ -91,14 +91,14 @@ export const caseStudies: CaseStudy[] = [
         detail: 'Google Apps Script submission, validation & multi-stage approval workflow',
       },
       {
-        label: 'Live Incident Response',
-        detail: 'Actionable workarounds surfaced in seconds for Incident & Support teams',
+        label: 'Live Triage Response',
+        detail: 'Known workarounds surfaced in <3 mins for 40+ Incident, Problem & Support staff',
       },
     ],
     impactBullets: [
-      'Enabled natural-language search across historical incidents to cut high-severity resolution times.',
+      'Indexed 1,000+ historical incidents for 40+ Incident, Problem & Support staff, cutting known-error workaround lookup during triage from ~15–20 mins to under 3 mins.',
+      'Delivered commercial-grade AI knowledge retrieval without recurring enterprise ITSM AI add-on licensing (comparable to USD 55–160+/agent/month suites).',
       'Enforced knowledge quality via a multi-stage approval portal before publishing into the live KEDB repository.',
-      'Delivered structured enablement training across Incident Management and Application Support teams.',
       'Highlighted by the Head of IT Operations (Problem Management) as a go-to AI platform across Technology.',
     ],
     tech: ['Google Gemini', 'Google Apps Script', 'AIOps', 'LLM Retrieval', 'ITSM Governance'],
@@ -130,7 +130,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     impactBullets: [
-      'Deployed a Loan Origination System LLM chatbot adopted globally by the AI Program team, eliminating external training fees.',
+      'Deployed a Loan Origination System LLM chatbot supporting 20+ users (adopted globally by the AI Program team), eliminating external training fees.',
       'Built automated wireless anomaly diagnostics from Cisco ISE logs with an email agent achieving 100% SLA compliance.',
       'Delivered a real-time Problem Management Dashboard tracking open Problems and CAPAs for leadership.',
       'Assessed global WAF vendors against BNM RMIT & MAS TPRM compliance frameworks.',

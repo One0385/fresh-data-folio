@@ -8,7 +8,7 @@ const ExperiencePage = () => {
       title: '#1 Cloud & Workflow Automation',
       pillar: 'AI & Data',
       bullets: [
-        'Deployed an LLM chatbot for the Loan Origination System, adopted globally by the AI Program team to eliminate external training fees.',
+        'Deployed an LLM chatbot for the Loan Origination System supporting 20+ users, adopted globally by the AI Program team to eliminate external training fees.',
         'Architected Google Flows agents (email labelling, summaries, trackers) across Group Technology.',
       ],
     },
@@ -24,7 +24,7 @@ const ExperiencePage = () => {
       title: '#3 ITSM, GenAI & AIOps',
       pillar: 'Problem Management',
       bullets: [
-        'Built a Google Gemini-powered KEDB on Apps Script with standardized LLM templates & multi-stage approval portal.',
+        'Built a Google Gemini-powered KEDB on Apps Script indexing 1,000+ incidents for 40+ staff—cutting known-error triage lookup from ~15–20 mins to under 3 mins while avoiding USD 55–160+/agent/month commercial ITSM AI suites.',
         'Delivered a real-time Problem Management Dashboard and trained Incident & Support teams.',
       ],
     },
@@ -84,7 +84,7 @@ const ExperiencePage = () => {
 
           <ul className="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
             <li>
-              Spearheading enterprise migration from Jira to self-hosted open-source <strong>Multica</strong> to reduce tooling licensing costs while centralizing engineering execution.
+              Spearheading enterprise migration for 200+ engineering seats from Jira to self-hosted open-source <strong>Multica</strong> to reduce tooling licensing costs while centralizing engineering execution.
             </li>
             <li>
               Enabling AI-native SDLC workflows where developers leverage managed AI agents for technical planning, code development, and QC/QA validation with traceable human-in-the-loop review gates.
