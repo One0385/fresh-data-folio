@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import ContactModal from './ContactModal';
 import SpotifyModal from './SpotifyModal';
 import AskMeAnythingModal from './AskMeAnythingModal';
+import mainProfilePhoto from '@/assets/main_profile_picture.jpg';
 
 const Hero = () => {
   const [showAskModal, setShowAskModal] = useState(false);
@@ -56,9 +57,9 @@ const Hero = () => {
             {/* Personal Photo with repositioned "Call me Loki!" message */}
             <div className="mb-8 relative inline-block">
               <img 
-                src="/lovable-uploads/b97139b3-4dfb-485c-a7d4-0d7106e30cd3.png" 
+                src={mainProfilePhoto} 
                 alt="Lokman Hakim" 
-                className="w-48 h-48 mx-auto rounded-full object-cover shadow-xl border-4 border-white dark:border-gray-700"
+                className="w-48 h-48 mx-auto rounded-full object-cover object-[46%_18%] shadow-xl border-4 border-white dark:border-gray-700"
               />
               
               {/* Repositioned "Call me Loki!" message to top right corner of picture */}

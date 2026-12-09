@@ -1,6 +1,6 @@
 
 import { MapPin, Briefcase, Cloud, Users } from 'lucide-react';
-import animatedPhoto from '@/assets/animated-photo.png';
+import secondaryPhoto from '@/assets/secondary_picture.jpg';
 
 const About = () => {
   return (
@@ -54,7 +54,7 @@ const About = () => {
           <div className="relative">
             <div className="w-full rounded-2xl overflow-hidden shadow-2xl bg-gray-100 dark:bg-gray-800">
               <img 
-                src={animatedPhoto} 
+                src={secondaryPhoto} 
                 alt="One of my favorite moments"
                 className="w-full h-auto object-contain"
               />

@@ -20,6 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import SiteHeader from '@/components/SiteHeader';
 import SpotifyModal from '@/components/SpotifyModal';
 import AskMeAnythingModal from '@/components/AskMeAnythingModal';
+import mainProfilePhoto from '@/assets/main_profile_picture.jpg';
 
 const LinksPage = () => {
   const [showAskModal, setShowAskModal] = useState(false);
@@ -66,9 +67,9 @@ const LinksPage = () => {
         <section className="text-center space-y-4">
           <div className="relative inline-block">
             <img
-              src="/lovable-uploads/b97139b3-4dfb-485c-a7d4-0d7106e30cd3.png"
+              src={mainProfilePhoto}
               alt="Lokman Hakim"
-              className="w-24 h-24 rounded-full object-cover shadow-md border-4 border-white dark:border-slate-800 mx-auto"
+              className="w-24 h-24 rounded-full object-cover object-[46%_18%] shadow-md border-4 border-white dark:border-slate-800 mx-auto"
             />
             <span
               className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-950"

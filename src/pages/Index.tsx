@@ -20,7 +20,8 @@ import ContactModal from '@/components/ContactModal';
 import SpotifyModal from '@/components/SpotifyModal';
 import AskMeAnythingModal from '@/components/AskMeAnythingModal';
 import CaseStudyModal, { CaseStudy, caseStudies } from '@/components/CaseStudyModal';
-import animatedPhoto from '@/assets/animated-photo.png';
+import mainProfilePhoto from '@/assets/main_profile_picture.jpg';
+import secondaryPhoto from '@/assets/secondary_picture.jpg';
 
 const Index = () => {
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
@@ -91,9 +92,9 @@ const Index = () => {
         <section className="pt-14 pb-14 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-4 mb-6">
             <img
-              src="/lovable-uploads/b97139b3-4dfb-485c-a7d4-0d7106e30cd3.png"
+              src={mainProfilePhoto}
               alt="Lokman Hakim"
-              className="w-16 h-16 rounded-full object-cover border-2 border-white dark:border-slate-800 shadow-md"
+              className="w-16 h-16 rounded-full object-cover object-[46%_18%] border-2 border-white dark:border-slate-800 shadow-md"
             />
             <div>
               <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
@@ -316,9 +317,9 @@ const Index = () => {
         <section className="py-12 border-b border-slate-200 dark:border-slate-800">
           <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center">
             <img
-              src={animatedPhoto}
+              src={secondaryPhoto}
               alt="Lokman Hakim off the clock"
-              className="w-28 h-28 rounded-xl object-cover flex-shrink-0 shadow-sm"
+              className="w-28 h-28 rounded-xl object-cover object-[48%_55%] flex-shrink-0 shadow-sm"
             />
             <div className="flex-1 text-center sm:text-left">
               <p className="text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400 mb-1">
