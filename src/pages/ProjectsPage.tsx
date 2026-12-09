@@ -3,10 +3,12 @@ import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SiteHeader from '@/components/SiteHeader';
 import CaseStudyModal, { CaseStudy, caseStudies } from '@/components/CaseStudyModal';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 const ProjectsPage = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
+  const { trackCaseStudyOpen, trackSocialClick } = useAnalytics();
 
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(caseStudies.map((s) => s.category)))],
@@ -92,6 +94,7 @@ const ProjectsPage = () => {
                       href={study.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackSocialClick('github_repo', study.id)}
                       className="inline-flex items-center text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
                     >
                       <Github className="mr-1.5 h-3.5 w-3.5" />
@@ -102,7 +105,10 @@ const ProjectsPage = () => {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => setSelectedStudy(study)}
+                    onClick={() => {
+                      trackCaseStudyOpen(study.id, study.title, 'projects_page');
+                      setSelectedStudy(study);
+                    }}
                     className="text-blue-600 dark:text-blue-400 hover:text-blue-700 px-0 font-semibold"
                   >
                     Read Case Study &amp; Architecture

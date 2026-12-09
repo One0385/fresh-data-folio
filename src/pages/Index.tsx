@@ -20,12 +20,14 @@ import ContactModal from '@/components/ContactModal';
 import SpotifyModal from '@/components/SpotifyModal';
 import AskMeAnythingModal from '@/components/AskMeAnythingModal';
 import CaseStudyModal, { CaseStudy, caseStudies } from '@/components/CaseStudyModal';
+import { useAnalytics } from '@/hooks/useAnalytics';
 import mainProfilePhoto from '@/assets/main_profile_picture.jpg';
 import secondaryPhoto from '@/assets/secondary_picture.jpg';
 
 const Index = () => {
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
   const [showAskModal, setShowAskModal] = useState(false);
+  const { trackCaseStudyOpen, trackResumeClick, trackSocialClick, trackEvent } = useAnalytics();
 
   const metrics = [
     { value: 'RM150M', label: 'IT Budget Tracked in BI' },
@@ -135,6 +137,7 @@ const Index = () => {
                 href="https://www.linkedin.com/in/lokman-hakim-muhd/"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackSocialClick('linkedin', 'home_hero')}
                 className="p-2 rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-800 hover:text-blue-600 transition-colors"
                 title="LinkedIn"
               >
@@ -144,6 +147,7 @@ const Index = () => {
                 href="https://github.com/One0385"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackSocialClick('github', 'home_hero')}
                 className="p-2 rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
                 title="GitHub"
               >
@@ -153,6 +157,7 @@ const Index = () => {
                 href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackResumeClick('home_hero')}
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-800 text-xs font-medium transition-colors"
               >
                 <FileText className="h-3.5 w-3.5" />
@@ -218,7 +223,10 @@ const Index = () => {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => setSelectedStudy(study)}
+                    onClick={() => {
+                      trackCaseStudyOpen(study.id, study.title, 'home');
+                      setSelectedStudy(study);
+                    }}
                     className="text-blue-600 dark:text-blue-400 hover:text-blue-700 px-0 font-semibold"
                   >
                     Read Case Study &amp; Architecture
@@ -249,6 +257,7 @@ const Index = () => {
               href="https://www.linkedin.com/in/lokman-hakim-muhd/details/recommendations/"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSocialClick('linkedin_recommendation', 'home')}
               className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center text-xs font-medium"
             >
               Verify on LinkedIn <ExternalLink className="ml-1 h-3 w-3" />
@@ -342,12 +351,18 @@ const Index = () => {
                   variant="outline"
                   size="sm"
                   className="rounded-full text-xs"
-                  onClick={() => setShowAskModal(true)}
+                  onClick={() => {
+                    trackEvent('ask_me_anything_open', 'engagement', 'home');
+                    setShowAskModal(true);
+                  }}
                 >
                   <MessageCircle className="mr-1.5 h-3.5 w-3.5 text-blue-500" />
                   Ask Me Anything
                 </Button>
-                <Link to="/links">
+                <Link
+                  to="/links"
+                  onClick={() => trackEvent('links_page_cta_click', 'navigation', 'home_off_the_clock')}
+                >
                   <Button variant="outline" size="sm" className="rounded-full text-xs">
                     <UtensilsCrossed className="mr-1.5 h-3.5 w-3.5 text-orange-500" />
                     Lasagna &amp; Takaful Links

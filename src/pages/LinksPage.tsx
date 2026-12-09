@@ -20,16 +20,20 @@ import { Badge } from '@/components/ui/badge';
 import SiteHeader from '@/components/SiteHeader';
 import SpotifyModal from '@/components/SpotifyModal';
 import AskMeAnythingModal from '@/components/AskMeAnythingModal';
+import { useAnalytics } from '@/hooks/useAnalytics';
 import mainProfilePhoto from '@/assets/main_profile_picture.jpg';
 
 const LinksPage = () => {
   const [showAskModal, setShowAskModal] = useState(false);
+  const { trackSideBrandClick, trackSocialClick, trackResumeClick, trackEvent } = useAnalytics();
 
   const handleWhatsAppTakaful = () => {
+    trackSideBrandClick('takaful', 'links_page');
     window.open('https://www.wasap.my/601136127501/', '_blank', 'noopener,noreferrer');
   };
 
   const handleOrderLasagna = () => {
+    trackSideBrandClick('lasagna', 'links_page');
     window.open(
       'https://www.wasap.my/601172673485/NakOrderLasagna',
       '_blank',
@@ -93,6 +97,7 @@ const LinksPage = () => {
               href="https://www.linkedin.com/in/lokman-hakim-muhd/"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSocialClick('linkedin', 'links_page')}
               className="p-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-colors shadow-xs"
               aria-label="LinkedIn"
               title="LinkedIn"
@@ -103,6 +108,7 @@ const LinksPage = () => {
               href="https://github.com/One0385"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSocialClick('github', 'links_page')}
               className="p-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors shadow-xs"
               aria-label="GitHub"
               title="GitHub"
@@ -111,6 +117,7 @@ const LinksPage = () => {
             </a>
             <a
               href="mailto:lokman.hakim0385@gmail.com"
+              onClick={() => trackSocialClick('email', 'links_page')}
               className="p-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition-colors shadow-xs"
               aria-label="Email"
               title="Email"
@@ -121,6 +128,7 @@ const LinksPage = () => {
               href="https://drive.google.com/drive/folders/1aZVOXOJXHOmLLunE5V4oxFf9lmi-VjX8?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackResumeClick('links_page')}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-300 transition-colors shadow-xs"
             >
               <FileText className="h-3.5 w-3.5" />
@@ -206,7 +214,10 @@ const LinksPage = () => {
 
           <button
             type="button"
-            onClick={() => setShowAskModal(true)}
+            onClick={() => {
+              trackEvent('ask_me_anything_open', 'engagement', 'links_page');
+              setShowAskModal(true);
+            }}
             className="text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-blue-400 dark:hover:border-blue-700 transition-colors shadow-xs"
           >
             <MessageCircle className="h-5 w-5 text-blue-500 mb-2" />
