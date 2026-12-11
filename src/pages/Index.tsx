@@ -27,7 +27,7 @@ import secondaryPhoto from '@/assets/secondary_picture.jpg';
 const Index = () => {
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
   const [showAskModal, setShowAskModal] = useState(false);
-  const { trackCaseStudyOpen, trackResumeClick, trackSocialClick, trackEvent } = useAnalytics();
+  const { trackCaseStudyOpen, trackOutboundLink, trackResumeClick, trackSocialClick, trackEvent } = useAnalytics();
 
   const metrics = [
     { value: 'RM150M', label: 'IT Budget Tracked in BI' },
@@ -220,18 +220,33 @@ const Index = () => {
                       </span>
                     ))}
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      trackCaseStudyOpen(study.id, study.title, 'home');
-                      setSelectedStudy(study);
-                    }}
-                    className="text-blue-600 dark:text-blue-400 hover:text-blue-700 px-0 font-semibold"
-                  >
-                    Read Case Study &amp; Architecture
-                    <ArrowRight className="ml-1.5 h-4 w-4" />
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-4">
+                    {study.liveDemoUrl && (
+                      <a
+                        href={study.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Opens public synthetic starter demo on Render (may take ~45s to wake from sleep)"
+                        onClick={() => trackOutboundLink(study.liveDemoUrl!, `Home Live Demo: ${study.id}`)}
+                        className="inline-flex items-center text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-sm py-1"
+                      >
+                        <ExternalLink className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                        {study.liveDemoLabel || 'Try Live Demo'}
+                      </a>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        trackCaseStudyOpen(study.id, study.title, 'home');
+                        setSelectedStudy(study);
+                      }}
+                      className="text-blue-600 dark:text-blue-400 hover:text-blue-700 px-0 font-semibold"
+                    >
+                      Read Case Study &amp; Architecture
+                      <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </div>
                 </div>
               </article>
             ))}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SiteHeader from '@/components/SiteHeader';
 import CaseStudyModal, { CaseStudy, caseStudies } from '@/components/CaseStudyModal';
@@ -8,7 +8,7 @@ import { useAnalytics } from '@/hooks/useAnalytics';
 const ProjectsPage = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
-  const { trackCaseStudyOpen, trackSocialClick } = useAnalytics();
+  const { trackCaseStudyOpen, trackOutboundLink, trackSocialClick } = useAnalytics();
 
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(caseStudies.map((s) => s.category)))],
@@ -88,18 +88,31 @@ const ProjectsPage = () => {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  {study.liveDemoUrl && (
+                    <a
+                      href={study.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Opens public synthetic starter demo on Render (may take ~45s to wake from sleep)"
+                      onClick={() => trackOutboundLink(study.liveDemoUrl!, `Projects Live Demo: ${study.id}`)}
+                      className="inline-flex items-center text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-sm py-1"
+                    >
+                      <ExternalLink className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                      {study.liveDemoLabel || 'Try Live Demo'}
+                    </a>
+                  )}
                   {study.githubUrl && (
                     <a
                       href={study.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackSocialClick('github_repo', study.id)}
-                      className="inline-flex items-center text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
+                      className="inline-flex items-center text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-sm py-1"
                     >
-                      <Github className="mr-1.5 h-3.5 w-3.5" />
-                      View Code
-                      <ArrowUpRight className="ml-0.5 h-3.5 w-3.5" />
+                      <Github className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                      {study.githubLabel || 'View Code'}
+                      <ArrowUpRight className="ml-0.5 h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}
                   <Button
@@ -112,7 +125,7 @@ const ProjectsPage = () => {
                     className="text-blue-600 dark:text-blue-400 hover:text-blue-700 px-0 font-semibold"
                   >
                     Read Case Study &amp; Architecture
-                    <ArrowRight className="ml-1.5 h-4 w-4" />
+                    <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                   </Button>
                 </div>
               </div>

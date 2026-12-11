@@ -7,7 +7,8 @@ import {
 } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, CheckCircle2, Lock, Sparkles, Github } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ExternalLink, Lock, Sparkles, Github } from 'lucide-react';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 export interface CaseStudy {
   id: string;
@@ -26,6 +27,9 @@ export interface CaseStudy {
   tech: string[];
   isConfidential: boolean;
   githubUrl?: string;
+  githubLabel?: string;
+  liveDemoUrl?: string;
+  liveDemoLabel?: string;
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -103,6 +107,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     tech: ['Google Gemini', 'Google Apps Script', 'AIOps', 'LLM Retrieval', 'ITSM Governance'],
     isConfidential: true,
+    liveDemoUrl: 'https://gemini-kedb-starter.onrender.com',
+    liveDemoLabel: 'Try Live Demo',
+    githubUrl: 'https://github.com/One0385/gemini-kedb-starter',
+    githubLabel: 'Starter Repo',
   },
   {
     id: 'genai-automation',
@@ -245,6 +253,8 @@ interface CaseStudyModalProps {
 }
 
 const CaseStudyModal = ({ study, open, onOpenChange }: CaseStudyModalProps) => {
+  const { trackOutboundLink, trackSocialClick } = useAnalytics();
+
   if (!study) return null;
 
   return (
@@ -343,25 +353,58 @@ const CaseStudyModal = ({ study, open, onOpenChange }: CaseStudyModalProps) => {
           {/* Footer / Confidentiality Note */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
             {study.isConfidential ? (
-              <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <Lock className="h-3.5 w-3.5 flex-shrink-0" />
-                Architecture &amp; impact shown at an NDA-safe summary level; proprietary code and internal datasets are omitted.
+              <p className="text-xs text-muted-foreground flex items-start gap-1.5">
+                <Lock className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <span>
+                  {study.liveDemoUrl || study.githubUrl
+                    ? 'NDA-safe summary: internal bank code and data are omitted. The live demo and starter repo use 100% synthetic data (Render Free tier may take ~45s to wake).'
+                    : 'Architecture & impact shown at an NDA-safe summary level; proprietary code and internal datasets are omitted.'}
+                </span>
               </p>
-            ) : study.githubUrl ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => window.open(study.githubUrl, '_blank', 'noopener,noreferrer')}
-              >
-                <Github className="h-4 w-4 mr-2" />
-                View on GitHub
-              </Button>
-            ) : (
+            ) : !study.githubUrl && !study.liveDemoUrl ? (
               <span className="text-xs text-muted-foreground">Academic research project · UiTM</span>
+            ) : (
+              <span className="text-xs text-muted-foreground">Public case study · UiTM</span>
             )}
-            <Button size="sm" onClick={() => onOpenChange(false)}>
-              Close
-            </Button>
+            <div className="flex flex-wrap items-center gap-2 sm:justify-end flex-shrink-0">
+              {study.liveDemoUrl && (
+                <Button
+                  asChild
+                  size="sm"
+                  className="bg-blue-600 hover:bg-blue-700 text-white focus-visible:ring-2 focus-visible:ring-blue-500"
+                >
+                  <a
+                    href={study.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackOutboundLink(study.liveDemoUrl!, `Case Study Live Demo: ${study.id}`)}
+                  >
+                    <ExternalLink className="h-4 w-4 mr-1.5" aria-hidden="true" />
+                    {study.liveDemoLabel || 'Try Live Demo'}
+                  </a>
+                </Button>
+              )}
+              {study.githubUrl && (
+                <Button asChild variant="outline" size="sm">
+                  <a
+                    href={study.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackSocialClick('github_repo', study.id)}
+                  >
+                    <Github className="h-4 w-4 mr-1.5" aria-hidden="true" />
+                    {study.githubLabel === 'Starter Repo' ? 'View Starter Repo' : 'View on GitHub'}
+                  </a>
+                </Button>
+              )}
+              <Button
+                variant={study.liveDemoUrl ? 'secondary' : 'default'}
+                size="sm"
+                onClick={() => onOpenChange(false)}
+              >
+                Close
+              </Button>
+            </div>
           </div>
         </div>
       </DialogContent>
