@@ -6,6 +6,7 @@ import {
   Briefcase,
   FileText,
   FolderGit2,
+  Gamepad2,
   Github,
   Linkedin,
   Mail,
@@ -19,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import SiteHeader from '@/components/SiteHeader';
 import SpotifyModal from '@/components/SpotifyModal';
+import CodmModal from '@/components/CodmModal';
 import AskMeAnythingModal from '@/components/AskMeAnythingModal';
 import { useAnalytics } from '@/hooks/useAnalytics';
 import mainProfilePhoto from '@/assets/main_profile_picture.jpg';
@@ -226,6 +228,24 @@ const LinksPage = () => {
               Send an anonymous question
             </p>
           </button>
+
+          <CodmModal source="links_page">
+            <button
+              type="button"
+              className="col-span-2 flex items-center justify-between gap-3 text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-amber-400 dark:hover:border-amber-600 transition-colors shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <Gamepad2 className="h-5 w-5 text-amber-600 dark:text-amber-400 flex-shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-sm">Add Me on CODM (Garena)</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    X7 • MoonSamosa · Remark: &ldquo;From your portfolio website.&rdquo;
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-slate-400 flex-shrink-0" aria-hidden="true" />
+            </button>
+          </CodmModal>
         </section>
 
         {/* Career & Engineering Quick Links */}
