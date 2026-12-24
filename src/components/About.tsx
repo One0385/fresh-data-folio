@@ -28,7 +28,7 @@ const About = () => {
               At Hong Leong Bank Berhad, I rotated across Cloud Engineering, Security Engineering, ITSM/AIOps, and IT Governance—delivering a Google Gemini-powered Knowledge Error Database (KEDB), a Loan Origination LLM chatbot, Cisco ISE automated anomaly alerts (100% SLA compliance), BNM RMIT &amp; MAS TPRM WAF assessments, and APAC GLPi governance rollout.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              Today, as a Cloud Engineer at Hong Leong Bank, I focus on Infrastructure/Platform Engineering and Development on Google Cloud Platform (GCP)—and when I&apos;m away from the terminal, you&apos;ll still find me perfecting my lasagna recipe.
+              Today, as a Cloud Engineer at Hong Leong Bank, I focus on Infrastructure/Platform Engineering and Development on Google Cloud Platform (GCP).
             </p>
             
             <div className="space-y-3">

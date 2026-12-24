@@ -13,7 +13,6 @@ import {
   MessageCircle,
   Music,
   Quote,
-  UtensilsCrossed,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SiteHeader from '@/components/SiteHeader';
@@ -355,7 +354,7 @@ const Index = () => {
                 When I&apos;m not automating cloud workflows...
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                You&apos;ll find me perfecting my homemade lasagna recipe, hiking around Selangor, bowling, queueing Call of Duty: Mobile (Garena), or sharing Malaysian personal-finance &amp; Takaful tips.
+                You&apos;ll find me hiking around Selangor, bowling, queueing Call of Duty: Mobile (Garena), or curating new Spotify playlists.
               </p>
               <div className="flex flex-wrap justify-center sm:justify-start gap-2">
                 <SpotifyModal>
@@ -382,15 +381,6 @@ const Index = () => {
                   <MessageCircle className="mr-1.5 h-3.5 w-3.5 text-blue-500" />
                   Ask Me Anything
                 </Button>
-                <Link
-                  to="/links"
-                  onClick={() => trackEvent('links_page_cta_click', 'navigation', 'home_off_the_clock')}
-                >
-                  <Button variant="outline" size="sm" className="rounded-full text-xs">
-                    <UtensilsCrossed className="mr-1.5 h-3.5 w-3.5 text-orange-500" />
-                    Lasagna &amp; Takaful Links
-                  </Button>
-                </Link>
               </div>
             </div>
           </div>

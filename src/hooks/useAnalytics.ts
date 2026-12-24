@@ -89,15 +89,6 @@ export const useAnalytics = () => {
     });
   }, []);
 
-  const trackSideBrandClick = useCallback((brand: 'takaful' | 'lasagna', source: string) => {
-    if (!isAnalyticsEnabled()) return;
-    gtag('event', 'side_brand_click', {
-      event_category: 'conversion',
-      brand,
-      source,
-    });
-  }, []);
-
   return {
     trackEvent,
     trackPageView,
@@ -107,6 +98,5 @@ export const useAnalytics = () => {
     trackResumeClick,
     trackCaseStudyOpen,
     trackSocialClick,
-    trackSideBrandClick,
   };
 };

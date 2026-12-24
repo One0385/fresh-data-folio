@@ -14,7 +14,7 @@ Human-centric **Editorial Story** portfolio highlighting enterprise work across 
 | `/projects` | Detailed Problem → Architecture → Outcome cards for Multica AI SDLC, Gemini KEDB, Enterprise GenAI/Cisco ISE, and Bank Islam BI automation |
 | `/experience` | Full enterprise timeline (Cloud Engineer, Graduate Trainee 4 rotations, Digital Intern) + UiTM honors |
 | `/training` | Verified industry certifications (**Microsoft PL-300**, HackerRank SQL, DataCamp) & active GCP roadmap |
-| `/links` | Dedicated **Off the Clock** hub (cleanly separated from engineering work): PruBSN Takaful guide & Homemade Baked Lasagna order links |
+| `/links` | Quick links hub: engineering profile shortcuts, Spotify playlists, Ask Me Anything, and CODM (Garena) |
 
 ---
 

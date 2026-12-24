@@ -20,7 +20,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/projects": "Projects & Case Studies | Lokman Hakim",
   "/experience": "Experience & Education | Lokman Hakim",
   "/training": "Certifications & Training | Lokman Hakim",
-  "/links": "Links, Takaful & Lasagna | Lokman Hakim",
+  "/links": "Links & Off the Clock | Lokman Hakim",
 };
 
 const RouteAnalytics = () => {
