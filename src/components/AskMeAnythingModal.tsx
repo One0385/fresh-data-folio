@@ -134,16 +134,10 @@ const AskMeAnythingModal = ({ isOpen, onClose }: AskMeAnythingModalProps) => {
 
     setSubmitting(true);
     try {
-      const body = new URLSearchParams({
-        'form-name': 'anonymous-ama',
-        'bot-field': botField,
-        message: trimmed,
-      }).toString();
-
-      const res = await fetch('/__forms.html', {
+      const res = await fetch('/api/ama-submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: trimmed, botField }),
       });
 
       const contentType = res.headers.get('content-type') ?? '';
@@ -153,11 +147,11 @@ const AskMeAnythingModal = ({ isOpen, onClose }: AskMeAnythingModalProps) => {
         setMessage('');
         setBotField('');
         setSubmitted(true);
-        trackEvent('ama_submit', 'engagement', 'netlify_forms');
+        trackEvent('ama_submit', 'engagement', 'netlify_blobs');
         setQuota((prev) => {
           if (!prev) return prev;
-          const nextUsed = prev.used + 1;
-          const nextRemaining = Math.max(0, prev.limit - nextUsed);
+          const nextUsed = Number(payload?.used ?? prev.used + 1);
+          const nextRemaining = Number(payload?.remaining ?? Math.max(0, prev.limit - nextUsed));
           return {
             ...prev,
             used: nextUsed,
@@ -287,8 +281,7 @@ const AskMeAnythingModal = ({ isOpen, onClose }: AskMeAnythingModalProps) => {
             </div>
           )}
 
-          <form name="anonymous-ama" method="POST" onSubmit={handleSubmit} className="space-y-3">
-            <input type="hidden" name="form-name" value="anonymous-ama" />
+          <form method="POST" onSubmit={handleSubmit} className="space-y-3">
             <p className="hidden" aria-hidden="true">
               <label>
                 Leave blank

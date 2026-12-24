@@ -11,6 +11,7 @@ import ProjectsPage from "./pages/ProjectsPage";
 import TrainingPage from "./pages/TrainingPage";
 import ExperiencePage from "./pages/ExperiencePage";
 import LinksPage from "./pages/LinksPage";
+import AmaAdminPage from "./pages/AmaAdminPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -21,6 +22,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/experience": "Experience & Education | Lokman Hakim",
   "/training": "Certifications & Training | Lokman Hakim",
   "/links": "Links & Off the Clock | Lokman Hakim",
+  "/ama-admin": "AMA Admin | Lokman Hakim",
 };
 
 const RouteAnalytics = () => {
@@ -30,7 +32,9 @@ const RouteAnalytics = () => {
   useEffect(() => {
     const title = ROUTE_TITLES[location.pathname] ?? ROUTE_TITLES["/"];
     document.title = title;
-    trackPageView(location.pathname + location.search, title);
+    if (!location.pathname.startsWith("/ama-admin")) {
+      trackPageView(location.pathname + location.search, title);
+    }
   }, [location.pathname, location.search, trackPageView]);
 
   return null;
@@ -50,6 +54,7 @@ const App = () => (
             <Route path="/training" element={<TrainingPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
             <Route path="/links" element={<LinksPage />} />
+            <Route path="/ama-admin" element={<AmaAdminPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

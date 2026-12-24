@@ -1,6 +1,7 @@
 import type { Config, Context } from "@netlify/edge-functions";
 import {
   MONTHLY_LIMIT,
+  getKillswitchConfig,
   getMonthlyUsage,
   getQuotaStore,
   getUtcDateInfo,
@@ -10,17 +11,21 @@ import {
 
 export default async (_request: Request, context: Context) => {
   const { monthKey, resetsAt } = getUtcDateInfo();
-  const disabled = isManuallyDisabled();
+  const envDisabled = isManuallyDisabled();
 
   try {
     const store = getQuotaStore(context.deploy?.context);
-    const used = await getMonthlyUsage(store, monthKey);
+    const [used, killswitch] = await Promise.all([
+      getMonthlyUsage(store, monthKey),
+      getKillswitchConfig(store),
+    ]);
+    const paused = envDisabled || killswitch.paused;
     const remaining = Math.max(0, MONTHLY_LIMIT - used);
-    const open = !disabled && used < MONTHLY_LIMIT;
+    const open = !paused && used < MONTHLY_LIMIT;
 
     return jsonResponse({
       open,
-      disabled,
+      disabled: paused,
       used,
       limit: MONTHLY_LIMIT,
       remaining,
@@ -31,7 +36,7 @@ export default async (_request: Request, context: Context) => {
     return jsonResponse(
       {
         open: false,
-        disabled,
+        disabled: envDisabled,
         limit: MONTHLY_LIMIT,
         resetsAt,
         error: "Unable to verify monthly quota right now.",
